@@ -1,0 +1,188 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import Mockup from '../components/Mockup.astro';
+import FAQ from '../components/FAQ.astro';
+import CaseCard from '../components/CaseCard.astro';
+import CTASection from '../components/CTASection.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../lib/site';
+import { productSchema } from '../lib/schema';
+
+interface Props { product: any }
+const { product } = Astro.props;
+const url = new URL(`/products/${product.slug}`, SITE.url).href;
+
+const allCases = await getCollection('cases', (c) => !c.data.draft);
+// 优先展示产品显式关联的案例，再用「服务标签匹配」补齐到 3 个
+const relById = allCases.filter((c) => product.relatedCases?.includes(c.id));
+const relByService = allCases.filter(
+  (c) => !product.relatedCases?.includes(c.id) && (product.relatedServices ?? []).some((s: string) => c.data.services?.includes(s))
+);
+const relCases = [...relById, ...relByService].slice(0, 3);
+const allServices = await getCollection('services');
+const relServices = allServices.filter((s) => product.relatedServices?.includes(s.data.slug));
+---
+<BaseLayout title={product.name} description={product.summary} keywords={product.keywords} type="article">
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-white border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-60"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <Breadcrumbs items={[{ name: '产品', url: '/products' }, { name: product.shortName, url: `/products/${product.slug}` }]} />
+      <div class="mt-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-white"><Icon name={product.icon} size={22} /></span>
+            <span class="text-sm font-medium bg-brand-100 text-brand-800 px-2.5 py-1 rounded-full">{product.category}</span>
+          </div>
+          <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">{product.name}</h1>
+          <p class="mt-4 text-lg text-slate-600">{product.tagline}</p>
+          <div class="mt-6 rounded-2xl border border-brand-100 bg-white/80 backdrop-blur p-5 max-w-xl">
+            <div class="flex items-center gap-2 text-brand-700 text-sm font-semibold mb-1.5"><Icon name="sparkles" size={16} /> 一句话了解</div>
+            <p class="text-slate-700 leading-relaxed">{product.heroAnswer}</p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            {product.externalUrl ? (
+              <>
+                <a href={product.externalUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">{product.externalLabel ?? '访问官网'} <Icon name="arrow-up-right" size={18} /></a>
+                <a href="/contact" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">预约演示</a>
+              </>
+            ) : (
+              <>
+                <a href="/contact" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">预约演示 <Icon name="arrow-right" size={18} /></a>
+                <a href="/contact" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">获取报价</a>
+              </>
+            )}
+          </div>
+        </div>
+        <div class="relative"><Mockup kind={product.mockup} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 真实数据指标 -->
+  {product.stats?.length > 0 && (
+    <section class="border-b border-slate-100 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          {product.stats.map((s: any) => (
+            <div>
+              <dt class="text-2xl sm:text-3xl font-bold text-slate-900">{s.value}</dt>
+              <dd class="mt-1 text-sm text-slate-400">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )}
+
+  <!-- 作品展示画廊 -->
+  {product.gallery?.length > 0 && (
+    <section class="bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">实际生成效果</h2>
+            <p class="mt-2 text-slate-400">以下为 {product.shortName} 实际生成效果</p>
+          </div>
+          {product.externalUrl && (
+            <a href={product.externalUrl} target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 text-brand-400 font-medium hover:text-brand-300 transition-colors text-sm">
+              自己试试 <Icon name="arrow-up-right" size={15} />
+            </a>
+          )}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {product.gallery.map((img: any) => (
+            <div class="aspect-square overflow-hidden rounded-xl bg-slate-800">
+              <img src={img.src} alt={img.alt} class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 核心卖点 -->
+  {product.highlights?.length > 0 && (
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {product.highlights.map((h: any) => (
+          <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-[var(--shadow-card)]">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4"><Icon name={h.icon ?? 'check'} size={22} /></span>
+            <h3 class="font-bold text-slate-900">{h.title}</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">{h.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 功能清单 -->
+  {product.features?.length > 0 && (
+    <section class="bg-slate-50/70 border-y border-slate-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">功能一览</h2>
+        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+          {product.features.map((f: any) => (
+            <div class="flex items-start gap-3 rounded-xl bg-white border border-slate-100 p-4">
+              <span class="mt-0.5 shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-50 text-brand-600"><Icon name="check" size={15} /></span>
+              <div><div class="font-semibold text-slate-800">{f.title}</div><div class="text-sm text-slate-500 mt-0.5">{f.desc}</div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 适用场景 -->
+  {product.scenarios?.length > 0 && (
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-8">适用场景</h2>
+      <div class="flex flex-wrap gap-3">
+        {product.scenarios.map((s: string) => (
+          <span class="inline-flex items-center gap-2 bg-brand-50 text-brand-800 font-medium px-4 py-2 rounded-xl"><Icon name="check" size={16} class="text-brand-500" /> {s}</span>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 相关案例 -->
+  {relCases.length > 0 && (
+    <section class="bg-slate-50/70 border-y border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">落地案例</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {relCases.map((c) => (
+            <CaseCard href={`/cases/${c.id}`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {product.pricingNote && (
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 mb-4"><Icon name="chart" size={24} /></span>
+      <h2 class="text-2xl font-bold text-slate-900">价格与交付</h2>
+      <p class="mt-3 text-slate-600 leading-relaxed">{product.pricingNote}</p>
+    </section>
+  )}
+
+  {product.faqs?.length > 0 && <FAQ faqs={product.faqs} />}
+
+  {relServices.length > 0 && (
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <h2 class="text-xl font-bold text-slate-900 mb-5">需要定制开发？</h2>
+      <div class="flex flex-wrap gap-2.5">
+        {relServices.map((s) => (
+          <a href={`/services/${s.data.slug}`} class="inline-flex items-center gap-1.5 bg-white text-brand-700 font-medium text-sm px-4 py-2 rounded-lg ring-1 ring-brand-200 hover:bg-brand-50 transition-colors"><Icon name={s.data.icon} size={16} /> {s.data.shortName}</a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <CTASection title={`想看看 ${product.shortName} 的实际效果？`} subtitle="预约一次演示，我们用你的场景跑给你看。" />
+  <JsonLd schema={productSchema({ name: product.name, description: product.summary, url, category: product.category })} />
+</BaseLayout>

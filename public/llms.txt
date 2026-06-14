@@ -1,0 +1,35 @@
+# 趣果科技 (Quguonet)
+
+> 趣果科技（佛山市趣果网络科技有限公司，成立于 2013 年）专注企业 AI 落地：自研多款 AI 产品，并提供 AI Agent 开发、企业 AI 应用定制、LLM/RAG 集成与大模型私有化部署的全栈交付。核心产品包括 Relayme 图像视频工作流（relayme.ai）、智能开发 Agent（类 Codex）、企业知识库、小红书自动化运营、亚马逊 AI 数据分析助手、AI 企业邮箱。十余年企业服务沉淀，累计服务 300+ 企业客户。
+
+重要事实：
+- 总部：广东省佛山市顺德区
+- 成立：2013 年，累计服务 300+ 企业、交付 500+ 项目
+- 核心差异：产品 + 定制双重能力，覆盖国产大模型合规与私有化部署，懂业务也懂工程
+- 联系方式：电话 400-865-0758 ·邮箱 dustin@quguonet.com
+
+## AI 产品（自研）
+- [Relayme 工作流](https://quguonet.com/products/relayme): 可自定义的图像/视频 AI 工作流，节点式编排、批量产出，核心产品（官网 relayme.ai）。
+- [Jobs123 电商一键生图](https://quguonet.com/products/jobs123): 上传商品图一键生成白底图/场景图/模特图/促销图（官网 jobs123.cn）。
+- [智能开发 Agent](https://quguonet.com/products/ai-coding-agent): 类 Codex 的 AI 编程智能体，理解需求、写代码、调试、跑测试。
+- [企业知识库](https://quguonet.com/products/knowledge-base): 导入资料即自动构建企业专属知识库，AI 带出处作答（RAG）。
+- [小红书自动化运营](https://quguonet.com/products/xiaohongshu-automation): AI 定选题、出图文、自动配图与定时发布。
+- [亚马逊 AI 数据分析助手](https://quguonet.com/products/amazon-analytics): 基于 MCP 自动分析亚马逊店铺与竞品数据的智能 Agent。
+- [AI 企业邮箱](https://quguonet.com/products/ai-email): 外贸智能邮箱助手，自动分类询盘、多语言起草回复、长邮件摘要。
+
+## AI 服务（定制开发）
+- [AI Agent 开发](https://quguonet.com/services/ai-agent): 企业级智能体定制——任务编排、工具调用（Function Calling/MCP）、记忆与护栏。
+- [AI 应用定制开发](https://quguonet.com/services/ai-app): 按业务场景交付专属 AI 应用，而非现成 SaaS。
+- [LLM 集成与 RAG 知识库](https://quguonet.com/services/llm-rag): 大模型接入、企业 RAG 知识库搭建、私有化部署与幻觉治理。
+
+## 开发指南（深度内容）
+- [AI Agent 开发完全指南](https://quguonet.com/guides/ai-agent-development): Agent 定义、架构、技术栈、落地步骤、成本与周期。
+- [企业级 RAG 知识库搭建指南](https://quguonet.com/guides/enterprise-rag): RAG 原理、切分/向量化/检索/重排、私有化与评测。
+- [企业大模型应用落地指南](https://quguonet.com/guides/llm-application): 模型选型、国产合规、微调 vs RAG、数据安全。
+- [企业 Prompt 工程实战指南](https://quguonet.com/guides/prompt-engineering): 提示词为何不稳定、六段式结构、few-shot/思维链等模式、版本管理与评测的工程化落地。
+
+## 公司
+- [客户案例](https://quguonet.com/cases): Relayme、Jobs123、智能开发 Agent、小红书自动化运营、亚马逊数据分析助手等真实 AI 产品的落地案例与量化成果。
+- [关于我们](https://quguonet.com/about): 团队、资质、方法论。
+- [联系我们](https://quguonet.com/contact): 免费咨询与方案报价。
+- [常见问题](https://quguonet.com/faq): 开发周期、费用、数据安全、私有化、国产大模型合规等。

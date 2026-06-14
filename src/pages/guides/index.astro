@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const guides = (await getCollection('guides', (g) => !g.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+<BaseLayout
+  title="开发指南 · AI Agent / RAG / 大模型落地"
+  description="趣果科技深度开发指南：AI Agent 开发、企业级 RAG 知识库、大模型应用落地与私有化部署，从原理到落地一文讲透。"
+  keywords="AI Agent 怎么开发, 企业 RAG, 大模型应用落地, 大模型私有化部署"
+>
+  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+      <Breadcrumbs items={[{ name: '开发指南', url: '/guides' }]} />
+      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">开发指南</h1>
+      <p class="mt-4 text-lg text-slate-600 max-w-2xl">从原理到落地，把企业关心的 AI 话题讲清楚。这些是我们做项目时反复用到的方法论。</p>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    {guides.length > 0 ? (
+      <div class="grid sm:grid-cols-2 gap-6">
+        {guides.map((g) => (
+          <a href={`/guides/${g.id}`} class="group rounded-2xl border border-slate-100 bg-white p-7 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white mb-4"><Icon name="compass" size={24} /></span>
+            <h2 class="text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors">{g.data.title}</h2>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed line-clamp-3">{g.data.description}</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-brand-700">阅读指南 <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" /></span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="text-slate-500">指南陆续更新中。</p>
+    )}
+  </section>
+
+  <CTASection />
+</BaseLayout>

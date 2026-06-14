@@ -1,0 +1,46 @@
+---
+import { SITE, FOOTER_LINKS } from '../lib/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="bg-slate-900 text-slate-400">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-8 md:gap-10">
+      <!-- Brand -->
+      <div class="col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <img src="/brand/logo.png" alt="趣果科技" width="102" height="30" class="h-7 w-auto brightness-0 invert" />
+        </div>
+        <p class="text-sm leading-relaxed mb-5 max-w-xs">
+          专注企业 AI 落地：AI Agent、AI 应用定制与大模型集成，既有开箱即用产品，也做深度定制。
+        </p>
+        <ul class="space-y-2.5 text-sm">
+          <li class="flex items-start gap-2.5"><Icon name="location" size={16} class="mt-0.5 shrink-0 text-brand-500" /><span>{SITE.address}</span></li>
+          <li class="flex items-start gap-2.5"><Icon name="location" size={16} class="mt-0.5 shrink-0 text-brand-500" /><span class="text-xs leading-relaxed">{SITE.addressHK}</span></li>
+          <li class="flex items-center gap-2.5"><Icon name="phone" size={16} class="shrink-0 text-brand-500" /><a href={`tel:${SITE.phone}`} class="hover:text-white transition-colors">{SITE.phone}</a></li>
+          <li class="flex items-center gap-2.5"><Icon name="mail" size={16} class="shrink-0 text-brand-500" /><a href={`mailto:${SITE.email}`} class="hover:text-white transition-colors">{SITE.email}</a></li>
+          <li class="flex items-center gap-2.5"><Icon name="clock" size={16} class="shrink-0 text-brand-500" /><span>{SITE.hours}</span></li>
+        </ul>
+      </div>
+
+      {Object.entries(FOOTER_LINKS).map(([category, items]) => (
+        <div>
+          <h3 class="text-white font-semibold text-sm mb-4">{category}</h3>
+          <ul class="space-y-2.5">
+            {items.map((item) => (
+              <li><a href={item.href} class="text-sm hover:text-brand-400 transition-colors">{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-xs text-slate-500">
+        © {year} {SITE.legalName} · 保留所有权利 ·
+        <a href={SITE.icpUrl} target="_blank" rel="nofollow noopener" class="hover:text-slate-300">{SITE.icp}</a>
+      </p>
+      <p class="text-xs text-slate-600">AI Agent 开发 · 企业 AI 应用 · 大模型落地</p>
+    </div>
+  </div>
+</footer>

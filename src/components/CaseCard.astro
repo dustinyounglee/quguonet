@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  industry: string;
+  summary: string;
+  results?: { metric: string; value: string }[];
+}
+const { href, title, industry, summary, results = [] } = Astro.props;
+const top = results.slice(0, 2);
+---
+<a
+  href={href}
+  class="group flex flex-col rounded-2xl border border-slate-100 bg-white overflow-hidden shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+>
+  <div class="bg-brand-gradient h-24 relative overflow-hidden flex items-end p-5">
+    <div class="absolute inset-0 bg-grid opacity-40"></div>
+    <span class="relative text-xs font-medium text-white/90 bg-white/15 backdrop-blur px-2.5 py-1 rounded-full">{industry}</span>
+  </div>
+  <div class="flex flex-col flex-1 p-6">
+    <h3 class="text-base font-bold text-slate-900 leading-snug group-hover:text-brand-700 transition-colors">{title}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-slate-500 flex-1 line-clamp-3">{summary}</p>
+    {top.length > 0 && (
+      <dl class="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+        {top.map((r) => (
+          <div>
+            <dt class="text-xs text-slate-400">{r.metric}</dt>
+            <dd class="text-lg font-bold text-brand-gradient">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-700">
+      查看案例
+      <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" />
+    </span>
+  </div>
+</a>

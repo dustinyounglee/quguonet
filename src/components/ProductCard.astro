@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import Mockup from './Mockup.astro';
+
+interface Props {
+  href: string;
+  name: string;
+  tagline: string;
+  category: string;
+  icon: string;
+  mockup: 'chat' | 'knowledge' | 'doc' | 'dashboard' | 'content';
+}
+const { href, name, tagline, category, icon, mockup } = Astro.props;
+---
+<a href={href} class="group flex flex-col rounded-2xl border border-slate-100 bg-white overflow-hidden shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-brand-200">
+  <div class="bg-gradient-to-br from-brand-50 to-slate-50 p-5 pb-0 relative overflow-hidden">
+    <div class="absolute inset-0 bg-grid opacity-50"></div>
+    <Mockup kind={mockup} class="relative translate-y-1 group-hover:translate-y-0 transition-transform" />
+  </div>
+  <div class="p-6">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><Icon name={icon} size={17} /></span>
+      <span class="text-xs text-slate-400">{category}</span>
+    </div>
+    <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors">{name}</h3>
+    <p class="mt-2 text-sm text-slate-500 leading-relaxed">{tagline}</p>
+    <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-700">了解产品 <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" /></span>
+  </div>
+</a>

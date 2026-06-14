@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+const links = [
+  { label: 'AI 服务', href: '/services' },
+  { label: 'AI 产品', href: '/products' },
+  { label: '客户案例', href: '/cases' },
+  { label: '开发指南', href: '/guides' },
+];
+---
+<BaseLayout title="页面未找到" description="抱歉，你访问的页面不存在。" noindex={true}>
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-28 text-center">
+    <p class="text-7xl font-bold text-brand-gradient">404</p>
+    <h1 class="mt-4 text-2xl font-bold text-slate-900">页面走丢了</h1>
+    <p class="mt-3 text-slate-500">你访问的页面不存在或已移动。试试下面的入口：</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-5 py-2.5 rounded-xl">返回首页 <Icon name="arrow-right" size={16} /></a>
+      {links.map((l) => (
+        <a href={l.href} class="inline-flex items-center px-5 py-2.5 rounded-xl ring-1 ring-slate-200 text-slate-700 font-medium hover:bg-slate-50">{l.label}</a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

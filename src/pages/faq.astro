@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTASection from '../components/CTASection.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { faqSchema } from '../lib/schema';
+
+const groups = [
+  {
+    name: '费用与周期',
+    items: [
+      { q: 'AI 项目开发大概多少钱？', a: '取决于场景复杂度与集成范围：轻量单场景 AI Agent / 应用通常 5–15 万元起；多场景或多智能体项目 15–40 万元；大模型私有化部署（含硬件与等保适配）一般从数十万元起。我们会在免费咨询中按你的需求给出明确报价。' },
+      { q: '一个 AI 项目通常多久能上线？', a: 'MVP / POC 通常 2–4 周可演示；完整上线一般 1.5–4 个月，取决于功能范围、数据情况与对接系统数量。' },
+      { q: '可以先小范围试点再扩大吗？', a: '强烈推荐。我们倡导从单一高 ROI 场景做 POC，跑通价值后再推广，控制前期投入与风险。' },
+    ],
+  },
+  {
+    name: '数据安全与合规',
+    items: [
+      { q: '我们的数据会不会泄露？支持私有化吗？', a: '支持本地 / 私有云部署，数据不出域；可接入 DeepSeek 等国产大模型，并配合等保三级做权限隔离与审计日志。' },
+      { q: '用国产大模型还是国外大模型？', a: '按场景、合规与成本评测选型。涉及敏感数据或合规要求的国内业务，通常优先国产大模型 + 私有化部署。' },
+    ],
+  },
+  {
+    name: '落地与集成',
+    items: [
+      { q: '能对接我们现有的 ERP / MES / OA 吗？', a: '可以。通过标准 API 与 Function Calling / MCP，方案能对接现有业务系统，避免推倒重建。' },
+      { q: 'AI Agent 和普通 AI 客服有什么区别？', a: 'Chatbot 只能按话术问答；AI Agent 能自主规划多步任务、调用工具与系统、读私有数据并执行动作，例如查库存、下工单、更新 CRM。' },
+      { q: '你们有现成的 AI 产品，还是都要定制？', a: '都有。我们提供图像视频工作流、一键生图、智能开发 Agent、亚马逊数据分析助手等开箱即用产品，多数客户从标准产品快速起步，再按需定制扩展；也可从零做完全定制。' },
+      { q: '不确定 AI 适不适合我们怎么办？', a: '先做一次免费咨询。我们会评估场景适配度与预期价值，必要时用低成本 POC 验证后再决定是否扩大投入。' },
+    ],
+  },
+];
+const allFaqs = groups.flatMap((g) => g.items);
+---
+<BaseLayout
+  title="常见问题 · AI 开发周期 / 费用 / 合规 / 私有化"
+  description="趣果科技常见问题：AI 项目开发费用与周期、数据安全与私有化部署、国产大模型合规、系统集成、现成产品与定制开发的区别等。"
+  keywords="AI 项目开发多少钱, AI 开发周期, 大模型私有化部署, AI Agent 是什么"
+>
+  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+      <Breadcrumbs items={[{ name: '常见问题', url: '/faq' }]} />
+      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">常见问题</h1>
+      <p class="mt-4 text-lg text-slate-600">关于费用周期、数据安全、落地集成的高频疑问，先在这里找找答案。</p>
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+    {groups.map((g) => (
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 mb-5">{g.name}</h2>
+        <div class="divide-y divide-slate-100 border-t border-b border-slate-100">
+          {g.items.map((f) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer items-start justify-between gap-4 list-none">
+                <span class="font-semibold text-slate-900 leading-relaxed">{f.q}</span>
+                <span class="mt-1 shrink-0 text-brand-500 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+              </summary>
+              <p class="mt-3 text-slate-600 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <CTASection title="没找到答案？直接问我们" subtitle="一次免费咨询，把你的疑问一次问清楚。" />
+  <JsonLd schema={faqSchema(allFaqs)} />
+</BaseLayout>

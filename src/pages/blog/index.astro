@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostCard from '../../components/PostCard.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort(
+  (a, b) => +b.data.pubDate - +a.data.pubDate
+);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+---
+<BaseLayout
+  title="博客 · AI Agent / 大模型 / RAG 技术洞察"
+  description="趣果科技技术博客：AI Agent、大模型应用、RAG、私有化部署的实战经验、对比选型与落地避坑。"
+  keywords="AI Agent 博客, 大模型应用, RAG 实战, 大模型私有化"
+>
+  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+      <Breadcrumbs items={[{ name: '博客', url: '/blog' }]} />
+      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">技术博客</h1>
+      <p class="mt-4 text-lg text-slate-600 max-w-2xl">把我们做项目时踩过的坑、用过的方法写下来。聊 AI Agent、大模型、RAG 与企业 AI 落地的实战。</p>
+      {tags.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2">
+          {tags.map((t) => (
+            <a href={`/blog/tags/${t}`} class="text-sm text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full hover:border-brand-300 hover:text-brand-700 transition-colors">#{t}</a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    {posts.length > 0 ? (
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map((p) => (
+          <PostCard href={`/blog/${p.id}`} title={p.data.title} description={p.data.description} pubDate={p.data.pubDate} tags={p.data.tags} />
+        ))}
+      </div>
+    ) : (
+      <p class="text-slate-500">文章陆续更新中。</p>
+    )}
+  </section>
+
+  <CTASection />
+</BaseLayout>

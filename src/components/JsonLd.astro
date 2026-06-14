@@ -1,0 +1,11 @@
+---
+/** 渲染一个或多个 JSON-LD 图谱对象 */
+interface Props {
+  schema: Record<string, unknown> | Record<string, unknown>[];
+}
+const { schema } = Astro.props;
+const graphs = Array.isArray(schema) ? schema : [schema];
+---
+{graphs.map((g) => (
+  <script type="application/ld+json" set:html={JSON.stringify(g)} />
+))}

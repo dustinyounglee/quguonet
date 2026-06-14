@@ -1,0 +1,384 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import FAQ from '../../components/FAQ.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { productSchema } from '../../lib/schema';
+import { SITE } from '../../lib/site';
+
+const products = await getCollection('products');
+const product = products.find((p) => p.data.slug === 'ai-coding-agent')!.data;
+const url = new URL(`/products/${product.slug}`, SITE.url).href;
+
+// 落地案例：优先展示产品显式关联的案例，再用「服务标签匹配」补齐到 3 个
+const allCases = await getCollection('cases', (c) => !c.data.draft);
+const relById = allCases.filter((c) => product.relatedCases?.includes(c.id));
+const relByService = allCases.filter(
+  (c) => !product.relatedCases?.includes(c.id) && (product.relatedServices ?? []).some((s: string) => c.data.services?.includes(s))
+);
+const relCases = [...relById, ...relByService].slice(0, 3);
+
+const TASKS = [
+  { id: 1, name: '需求拆解与任务规划', time: '2 min', done: true },
+  { id: 2, name: '创建数据库 ORM 模型', time: '6 min', done: true },
+  { id: 3, name: '编写 RESTful API 接口', time: '12 min', active: true },
+  { id: 4, name: '补充单元测试用例', time: '8 min', done: false },
+  { id: 5, name: '生成 OpenAPI 文档', time: '3 min', done: false },
+];
+
+const CAPS = [
+  {
+    icon: 'layers',
+    title: '全局理解代码库',
+    desc: '跨文件、跨仓库追踪上下文，改动有整栈视角。不只看当前文件，而是真正理解工程结构。',
+    code: ['> 扫描 src/ 目录...', '  └── 68 个文件已索引', '  └── 发现 12 个 API 路由', '> 构建依赖关系图 ✓'],
+  },
+  {
+    icon: 'cog',
+    title: '运行 · 报错 · 自修复',
+    desc: '写完代码就跑，读取报错并自动修正，直到测试通过——不用你再盯着终端复制粘贴错误。',
+    code: ['$ pytest tests/test_api.py', '  FAILED: test_create_user', '  AssertionError: 401 != 200', '> 修复 auth 中间件... ✓', '$ pytest  →  5 passed'],
+  },
+  {
+    icon: 'plug',
+    title: '融入既有研发流程',
+    desc: '兼容你的 Git 仓库、CI/CD 与内部工具。创建分支、提交变更、发起 PR，是你的工程师伙伴。',
+    code: ['> git checkout -b feat/user-api', '  📝 +127 -3 src/routes/users.py', '  📝 +64 -0 tests/test_users.py', '> git commit & push ✓', '  PR #42 已创建'],
+  },
+];
+---
+
+<BaseLayout title={product.name} description={product.summary} keywords={product.keywords} type="article">
+
+  <!-- ── Hero ── -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-white border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-60 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <Breadcrumbs items={[{ name: '产品', url: '/products' }, { name: product.shortName, url: `/products/${product.slug}` }]} />
+
+      <div class="mt-8 grid lg:grid-cols-2 gap-12 items-center">
+        <!-- 左：文字 -->
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-white">
+              <Icon name="agent" size={22} />
+            </span>
+            <span class="text-sm font-medium bg-brand-100 text-brand-800 px-2.5 py-1 rounded-full">{product.category}</span>
+            <span class="text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">类 Codex · 自主研发智能体</span>
+          </div>
+
+          <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+            {product.name}
+          </h1>
+          <p class="mt-4 text-lg text-slate-600 leading-relaxed">{product.tagline}</p>
+
+          <ul class="mt-5 space-y-2">
+            {[
+              '理解自然语言需求，拆解为可执行任务',
+              '自主写代码、跑测试、读报错并自修复',
+              '接入 Git 仓库与内部工具，结合全局上下文',
+            ].map((item) => (
+              <li class="flex items-start gap-2.5 text-slate-700 text-sm">
+                <span class="mt-0.5 shrink-0 h-5 w-5 rounded-full bg-brand-50 text-brand-600 grid place-items-center border border-brand-200">
+                  <Icon name="check" size={12} />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/contact" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">
+              预约演示 <Icon name="arrow-right" size={18} />
+            </a>
+            <a href="/contact" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
+              获取报价
+            </a>
+          </div>
+        </div>
+
+        <!-- 右：Agent 任务面板（浅色主题） -->
+        <div class="relative">
+          <div class="rounded-2xl bg-white shadow-[0_24px_70px_rgba(15,118,75,0.14)] ring-1 ring-slate-900/5 overflow-hidden">
+            <!-- 浏览器顶栏 -->
+            <div class="flex items-center gap-1.5 px-4 h-9 bg-slate-50 border-b border-slate-100">
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+              <span class="ml-3 flex-1 h-5 rounded-md bg-white border border-slate-100 text-[10px] text-slate-400 flex items-center px-2">agent.quguonet.com · my-saas-app</span>
+              <span class="flex items-center gap-1 text-[10px] text-brand-600 font-medium">
+                <span class="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse"></span>运行中
+              </span>
+            </div>
+
+            <div class="flex h-[360px] sm:h-[400px]">
+              <!-- 左：任务列表 -->
+              <div class="w-[48%] sm:w-[42%] border-r border-slate-100 flex flex-col bg-slate-50/50">
+                <div class="px-3 py-2 border-b border-slate-100">
+                  <div class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">任务队列 · 5 项</div>
+                </div>
+                <div class="flex-1 overflow-hidden py-1">
+                  {TASKS.map((task, i) => (
+                    <div
+                      class={`flex items-start gap-2 px-3 py-2.5 task-item ${task.active ? 'bg-brand-50 border-l-2 border-brand-500' : ''}`}
+                      style={`animation-delay: ${i * 0.15}s`}
+                    >
+                      <span class={`shrink-0 mt-0.5 h-4 w-4 rounded-full grid place-items-center text-[9px] font-bold ${task.done ? 'bg-brand-100 text-brand-600' : task.active ? 'bg-brand-500 text-white' : 'bg-slate-200 text-slate-400'}`}>
+                        {task.done ? '✓' : task.active ? '▶' : String(task.id)}
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <div class={`text-[11px] leading-tight truncate ${task.done ? 'text-slate-400 line-through' : task.active ? 'text-slate-800 font-semibold' : 'text-slate-500'}`}>
+                          {task.name}
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{task.time}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <!-- 进度条 -->
+                <div class="px-3 py-2.5 border-t border-slate-100 bg-white">
+                  <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
+                    <span>进度</span><span class="text-brand-600 font-medium">3 / 5</span>
+                  </div>
+                  <div class="h-1 rounded-full bg-slate-100">
+                    <div class="h-1 rounded-full bg-brand-gradient w-[60%]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右：执行流 -->
+              <div class="flex-1 flex flex-col bg-white">
+                <div class="px-3 py-2 border-b border-slate-100">
+                  <div class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">实时执行</div>
+                </div>
+                <!-- 终端输出区 -->
+                <div class="flex-1 overflow-hidden bg-slate-900 px-3 py-2.5 font-mono text-[11px] leading-relaxed space-y-0.5" id="exec-stream">
+                  <div class="stream-line text-slate-500"><span class="text-slate-600">›</span> 读取项目结构...</div>
+                  <div class="stream-line text-slate-600 pl-3">└── src/models/ <span class="text-brand-400">3 files</span></div>
+                  <div class="stream-line text-slate-600 pl-3">└── src/routes/ <span class="text-brand-400">7 files</span></div>
+                  <div class="stream-line text-slate-500"><span class="text-slate-600">$</span> cat src/models/user.py</div>
+                  <div class="stream-line text-brand-400 pl-3">✓ 已理解 User 模型结构</div>
+                  <div class="stream-line text-slate-500"><span class="text-slate-600">›</span> 生成 POST /api/users...</div>
+                  <div class="stream-line text-slate-600 pl-3">📝 src/routes/users.py</div>
+                  <div class="stream-line text-slate-600 pl-3">📝 src/schemas/user_schema.py</div>
+                  <div class="stream-line text-slate-500"><span class="text-slate-600">$</span> pytest tests/test_users.py</div>
+                  <div class="stream-line text-yellow-400 pl-3">FAILED: test_create_user · 401</div>
+                  <div class="stream-line text-slate-500"><span class="text-slate-600">›</span> 修复 auth 中间件...</div>
+                  <div class="stream-line text-brand-400 pl-3">✓ 5 passed · 0 failed</div>
+                  <div class="stream-line text-slate-500"><span class="text-slate-600">$</span> git commit -m "feat: user API"</div>
+                  <div class="stream-line text-brand-400 pl-3 flex items-center gap-1.5">
+                    ✓ <span class="bg-brand-500/20 text-brand-400 px-1.5 py-0.5 rounded text-[10px]">+127 -3</span> 已提交
+                    <span class="cursor-blink">▌</span>
+                  </div>
+                </div>
+                <!-- 底部统计 -->
+                <div class="px-3 py-2 border-t border-slate-100 flex items-center gap-3 text-[11px] bg-white">
+                  <span class="text-brand-600 font-mono font-medium">+127</span>
+                  <span class="text-red-400 font-mono">-3</span>
+                  <span class="text-slate-300">·</span>
+                  <span class="text-slate-400">2 files changed</span>
+                  <span class="ml-auto text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono">feat/user-api</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 指标条 ── -->
+  <section class="border-b border-slate-100 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+        {[
+          { value: '自然语言', label: '唯一的输入方式' },
+          { value: '全仓库', label: '代码上下文理解' },
+          { value: '自主', label: '运行 · 调试 · 修复' },
+          { value: '可私有化', label: '代码不出域' },
+        ].map((s) => (
+          <div>
+            <dt class="text-xl sm:text-2xl font-bold text-slate-900">{s.value}</dt>
+            <dd class="mt-1 text-sm text-slate-400">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ── 三大核心能力 ── -->
+  <section class="bg-slate-50/70 border-b border-slate-100 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">三大核心能力</h2>
+        <p class="mt-3 text-slate-500 max-w-xl mx-auto">不只是代码补全——是真正能完成开发任务的智能体</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-5">
+        {CAPS.map((cap) => (
+          <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 transition-all">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4">
+              <Icon name={cap.icon} size={22} />
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">{cap.title}</h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-5">{cap.desc}</p>
+            <!-- 代码预览 -->
+            <div class="rounded-xl bg-slate-900 p-3 font-mono text-[11px] leading-relaxed space-y-0.5">
+              {cap.code.map((line) => (
+                <div class={
+                  line.includes('✓') ? 'text-brand-400' :
+                  line.startsWith('$') || line.startsWith('>') ? 'text-slate-400' :
+                  line.includes('FAILED') || line.includes('AssertionError') ? 'text-yellow-400' :
+                  'text-slate-500'
+                }>
+                  {line}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 核心卖点 ── -->
+  {product.highlights?.length > 0 && (
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">产品特性</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {product.highlights.map((h: any) => (
+          <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-[var(--shadow-card)]">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4">
+              <Icon name={h.icon ?? 'check'} size={22} />
+            </span>
+            <h3 class="font-bold text-slate-900">{h.title}</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">{h.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ── 功能清单 ── -->
+  {product.features?.length > 0 && (
+    <section class="bg-slate-50/70 border-y border-slate-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">功能一览</h2>
+        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+          {product.features.map((f: any) => (
+            <div class="flex items-start gap-3 rounded-xl bg-white border border-slate-100 p-4">
+              <span class="mt-0.5 shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+                <Icon name="check" size={15} />
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">{f.title}</div>
+                <div class="text-sm text-slate-500 mt-0.5">{f.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ── 适用场景 ── -->
+  {product.scenarios?.length > 0 && (
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-8">适用场景</h2>
+      <div class="flex flex-wrap gap-3">
+        {product.scenarios.map((s: string) => (
+          <span class="inline-flex items-center gap-2 bg-brand-50 text-brand-800 font-medium px-4 py-2 rounded-xl border border-brand-100">
+            <Icon name="check" size={16} class="text-brand-500" /> {s}
+          </span>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ── 落地案例 ── -->
+  {relCases.length > 0 && (
+    <section class="bg-slate-50/70 border-y border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">落地案例</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {relCases.map((c) => (
+            <CaseCard href={`/cases/${c.id}`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ── 价格 ── -->
+  {product.pricingNote && (
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 mb-4">
+        <Icon name="chart" size={24} />
+      </span>
+      <h2 class="text-2xl font-bold text-slate-900">价格与交付</h2>
+      <p class="mt-3 text-slate-600 leading-relaxed">{product.pricingNote}</p>
+    </section>
+  )}
+
+  <!-- ── FAQ ── -->
+  {product.faqs?.length > 0 && <FAQ faqs={product.faqs} />}
+
+  <!-- ── CTA ── -->
+  <CTASection
+    title={`想看看 ${product.shortName} 的实际效果？`}
+    subtitle="预约一次演示，我们用你的真实需求现场跑给你看。"
+  />
+
+  <JsonLd schema={productSchema({ name: product.name, description: product.summary, url, category: product.category })} />
+</BaseLayout>
+
+<style>
+/* 光标闪烁 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1.2s step-end infinite;
+  color: #2dc26b;
+}
+
+/* 执行流逐行淡入 */
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#exec-stream .stream-line {
+  opacity: 0;
+  animation: fadeInSlide 0.3s ease forwards;
+}
+#exec-stream .stream-line:nth-child(1)  { animation-delay: 0.2s; }
+#exec-stream .stream-line:nth-child(2)  { animation-delay: 0.5s; }
+#exec-stream .stream-line:nth-child(3)  { animation-delay: 0.8s; }
+#exec-stream .stream-line:nth-child(4)  { animation-delay: 1.2s; }
+#exec-stream .stream-line:nth-child(5)  { animation-delay: 1.6s; }
+#exec-stream .stream-line:nth-child(6)  { animation-delay: 2.0s; }
+#exec-stream .stream-line:nth-child(7)  { animation-delay: 2.4s; }
+#exec-stream .stream-line:nth-child(8)  { animation-delay: 2.8s; }
+#exec-stream .stream-line:nth-child(9)  { animation-delay: 3.2s; }
+#exec-stream .stream-line:nth-child(10) { animation-delay: 3.6s; }
+#exec-stream .stream-line:nth-child(11) { animation-delay: 4.0s; }
+#exec-stream .stream-line:nth-child(12) { animation-delay: 4.5s; }
+#exec-stream .stream-line:nth-child(13) { animation-delay: 4.9s; }
+
+/* 任务列表淡入 */
+@keyframes taskIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.task-item {
+  opacity: 0;
+  animation: taskIn 0.3s ease forwards;
+}
+</style>

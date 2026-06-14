@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services', (s) => s.data.kind === 'service');
+  return services.map((s) => ({ params: { slug: s.data.slug }, props: { service: s.data } }));
+}
+const { service } = Astro.props;
+---
+<ServiceLayout service={service} />

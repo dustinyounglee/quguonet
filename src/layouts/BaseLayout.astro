@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/site';
+import SEO from '../components/SEO.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Icon from '../components/Icon.astro';
+import { organizationSchema, websiteSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  type?: 'website' | 'article';
+  keywords?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  /** 是否在全站底部展示浮动咨询按钮（默认 true，contact 页关闭） */
+  floatingCta?: boolean;
+}
+const {
+  title,
+  description = SITE.description,
+  floatingCta = true,
+  ...seo
+} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} 博客`} href="/rss.xml" />
+    <SEO title={title} description={description} {...seo} />
+    <JsonLd schema={[organizationSchema(), websiteSchema()]} />
+  </head>
+  <body class="min-h-screen flex flex-col antialiased">
+    <Nav />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    {floatingCta && (
+      <a
+        href="/contact"
+        class="fixed bottom-5 right-5 z-40 hidden sm:inline-flex items-center gap-2 bg-brand-gradient text-white font-medium px-4 py-3 rounded-full shadow-lg hover:scale-105 transition-transform"
+        aria-label="免费咨询"
+      >
+        <Icon name="sparkles" size={18} />
+        免费咨询
+      </a>
+    )}
+    <!-- 移动端底部 sticky CTA -->
+    <a
+      href="/contact"
+      class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-brand-gradient text-white text-center font-semibold py-3.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
+    >
+      预约免费咨询 →
+    </a>
+    <div class="sm:hidden h-14" aria-hidden="true"></div>
+  </body>
+</html>

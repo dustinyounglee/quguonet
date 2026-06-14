@@ -1,0 +1,46 @@
+{
+  "slug": "ai-agent",
+  "name": "AI Agent 开发服务",
+  "shortName": "AI Agent 开发",
+  "order": 1,
+  "icon": "agent",
+  "kind": "service",
+  "featured": true,
+  "tagline": "为企业打造能自主决策、调用工具、连接业务系统的智能体，让 AI 真正「干活」，而不只是聊天。",
+  "summary": "覆盖客服、运营、研发、营销等场景的企业级智能体定制，集成现有系统与私有数据，从 POC 到上线全栈交付。",
+  "heroAnswer": "AI Agent（智能体）是一种能感知上下文、自主规划任务、调用工具与系统并执行动作的 AI 程序。趣果科技提供从场景诊断、架构设计到工具集成与私有化部署的企业级智能体定制开发。",
+  "keywords": "AI Agent 开发, 智能体开发, 企业 AI Agent, 多智能体系统, AI 数字员工",
+  "painPoints": [
+    "买了大模型 API，却不知道怎么落到具体业务流程",
+    "现成的 AI 客服 / 助手无法对接内部系统和私有数据",
+    "想做「AI 数字员工」自动处理重复工作，但缺少工程团队",
+    "担心数据安全与合规，需要在本地或私有云私有化部署"
+  ],
+  "features": [
+    { "title": "场景诊断与可行性评估", "desc": "从业务流程出发，识别最适合用 Agent 的高价值场景并评估 ROI。", "icon": "target" },
+    { "title": "任务编排与工作流", "desc": "多步骤任务规划、条件分支与人工兜底，确保过程可控可靠。", "icon": "layers" },
+    { "title": "工具调用与系统集成", "desc": "通过 Function Calling / MCP 打通 ERP、CRM、OA 与自有 API。", "icon": "plug" },
+    { "title": "记忆与知识接入", "desc": "结合 RAG 知识库与长短期记忆，让 Agent 真正懂业务上下文。", "icon": "database" },
+    { "title": "多智能体协同", "desc": "复杂场景下多个 Agent 分工协作，覆盖端到端业务流程。", "icon": "users" },
+    { "title": "护栏与可观测", "desc": "输出校验、权限控制、调用日志与效果监控，降低幻觉风险。", "icon": "shield" }
+  ],
+  "stack": ["大模型 GPT / Claude / DeepSeek / 通义 / 文心", "LangGraph", "Dify / Coze", "Function Calling", "MCP", "向量数据库", "Python / Node.js", "Docker / K8s"],
+  "process": [
+    { "step": "咨询诊断", "desc": "梳理业务场景与目标，评估可行性与 ROI。" },
+    { "step": "方案与报价", "desc": "输出架构设计、技术选型与项目计划。" },
+    { "step": "POC 原型", "desc": "2–3 周快速验证核心链路与效果。" },
+    { "step": "开发集成", "desc": "对接系统与数据，完善工具与护栏。" },
+    { "step": "测试上线", "desc": "效果评测、压测与灰度上线。" },
+    { "step": "运维迭代", "desc": "持续优化提示词、工具与模型。" }
+  ],
+  "pricingNote": "智能体项目按场景复杂度与集成范围计价：轻量单场景 Agent 通常 5–15 万元起，多场景 / 多智能体与私有化部署项目更高。我们先用一次免费咨询帮你界定范围，再给出明确报价。",
+  "faqs": [
+    { "q": "开发一个 AI Agent 需要多久？", "a": "单一场景的 Agent 通常 4–8 周可上线；包含多系统集成或私有化部署的项目一般 2–4 个月，具体取决于流程复杂度与对接系统数量。" },
+    { "q": "AI Agent 和普通 AI 客服 / Chatbot 有什么区别？", "a": "传统 Chatbot 只能按预设话术问答；AI Agent 能自主规划多步任务、调用工具与系统、读取私有数据并执行动作，例如自动查库存、下工单、更新 CRM。" },
+    { "q": "数据安全和私有化怎么保证？", "a": "支持本地化 / 私有云部署与国产大模型，数据不出域，并可配合等保三级要求做权限隔离与审计日志。" },
+    { "q": "可以对接我们现有的系统吗？", "a": "可以。通过 Function Calling / MCP 与标准 API，Agent 能对接 ERP、CRM、OA、工单、数据库等现有系统。" },
+    { "q": "应该用国产大模型还是国外大模型？", "a": "取决于场景、合规与成本。我们会做模型选型评测，国内业务通常优先 DeepSeek / 通义 / 文心等国产模型以满足合规与私有化需求。" }
+  ],
+  "relatedGuides": ["ai-agent-development", "llm-application"],
+  "relatedCases": []
+}

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import CTASection from '../components/CTASection.astro';
+import { SITE, STATS } from '../lib/site';
+
+const timeline = [
+  { year: '2013', title: '趣果科技成立', desc: '在佛山顺德起步，深耕企业软件与数字化交付。' },
+  { year: '2014', title: '自研趣果平台上线', desc: '沉淀产品化能力，服务制造、能源、教育等行业客户。' },
+  { year: '2023+', title: '全面聚焦 AI', desc: '转向 AI Agent、企业 AI 应用与大模型落地，推出开箱即用的 AI 产品并提供定制交付。' },
+];
+const values = [
+  { icon: 'shield', title: '真诚担当', desc: '把客户的项目当自己的事，对结果负责。' },
+  { icon: 'rocket', title: '高效与价值', desc: '以业务价值为标尺，快速验证、务实交付。' },
+  { icon: 'users', title: '长期主义', desc: '不止交付，更陪客户持续迭代成长。' },
+];
+const capabilities = ['AI Agent 与多智能体', '企业 AI 应用定制', 'LLM 集成与 RAG 知识库', '大模型私有化部署', '智能文档 / 数据分析', '系统集成与全栈开发'];
+---
+<BaseLayout
+  title="关于趣果科技"
+  description="趣果科技（佛山市趣果网络科技有限公司）成立于 2013 年，从企业软件起步，如今全面聚焦 AI Agent、企业 AI 应用与大模型落地，帮助企业把 AI 真正用起来。"
+  keywords="趣果科技, 关于我们, 佛山 AI 公司, 大湾区 AI 开发"
+>
+  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <Breadcrumbs items={[{ name: '关于我们', url: '/about' }]} />
+      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">懂业务，也懂工程的 AI 落地伙伴</h1>
+      <p class="mt-5 text-lg text-slate-600 max-w-3xl leading-relaxed">
+        趣果科技（{SITE.legalName}）成立于 {SITE.founded} 年，扎根佛山 · 大湾区。从企业软件与数字化交付起步，十余年沉淀让我们既懂真实的业务流程，也有扎实的工程能力。如今我们全面聚焦
+        <strong class="text-slate-800">AI Agent、企业 AI 应用与大模型落地</strong>，既提供开箱即用的 AI 产品，也做深度定制交付，帮企业把 AI 真正用到业务里。
+      </p>
+      <dl class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6">
+        {STATS.map((s) => (
+          <div>
+            <dt class="text-3xl font-bold text-brand-gradient">{s.value}<span>{s.suffix}</span></dt>
+            <dd class="text-sm text-slate-400 mt-1">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 历程 -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-10">发展历程</h2>
+    <ol class="relative border-l-2 border-brand-100 ml-2 space-y-8">
+      {timeline.map((t) => (
+        <li class="pl-8 relative">
+          <span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full bg-brand-gradient ring-4 ring-white"></span>
+          <div class="text-sm font-bold text-brand-600">{t.year}</div>
+          <div class="text-lg font-bold text-slate-900 mt-0.5">{t.title}</div>
+          <p class="text-slate-500 mt-1">{t.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 能力 -->
+  <section class="bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-8">核心能力</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {capabilities.map((c) => (
+          <div class="flex items-center gap-3 rounded-xl bg-white border border-slate-100 p-4">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600 shrink-0"><Icon name="check" size={16} /></span>
+            <span class="font-medium text-slate-700">{c}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 价值观 -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-10">我们坚持的</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+      {values.map((v) => (
+        <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-[var(--shadow-card)]">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white mb-4"><Icon name={v.icon} size={24} /></span>
+          <h3 class="font-bold text-slate-900">{v.title}</h3>
+          <p class="mt-2 text-sm text-slate-500 leading-relaxed">{v.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTASection title="想聊聊你的 AI 项目？" />
+</BaseLayout>

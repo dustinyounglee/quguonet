@@ -1,0 +1,220 @@
+---
+import Icon from './Icon.astro';
+/**
+ * 产品 UI Mockup —— 纯 HTML/CSS 绘制的「产品截图」，浏览器外框包裹。
+ * 矢量级清晰、随容器自适应、绿色品牌一致；真实截图就绪后可替换。
+ * kind: 'chat' | 'knowledge' | 'doc' | 'dashboard' | 'content' | 'workflow' | 'code' | 'amazon' | 'email' | 'imagegen'
+ */
+interface Props {
+  kind?: 'chat' | 'knowledge' | 'doc' | 'dashboard' | 'content' | 'workflow' | 'code' | 'amazon' | 'email' | 'imagegen';
+  class?: string;
+}
+const { kind = 'chat', class: className = '' } = Astro.props;
+---
+<div class={`rounded-2xl bg-white shadow-[0_24px_70px_rgba(15,118,75,0.18)] ring-1 ring-slate-900/5 overflow-hidden ${className}`}>
+  <!-- 浏览器外框 -->
+  <div class="flex items-center gap-1.5 px-4 h-9 bg-slate-50 border-b border-slate-100">
+    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+    <span class="ml-3 flex-1 h-5 rounded-md bg-white border border-slate-100 text-[10px] text-slate-400 flex items-center px-2">app.quguonet.com</span>
+  </div>
+
+  <div class="p-4 sm:p-5">
+    {kind === 'chat' && (
+      <div class="space-y-3">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+          <span class="h-7 w-7 rounded-lg bg-brand-gradient text-white grid place-items-center"><Icon name="agent" size={16} /></span>
+          <div class="text-sm font-semibold text-slate-800">AI 智能客服</div>
+          <span class="ml-auto text-[10px] text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full">● 在线</span>
+        </div>
+        <div class="flex justify-end"><div class="max-w-[75%] rounded-2xl rounded-tr-sm bg-brand-gradient text-white text-xs px-3 py-2">我上个月的订单到哪了？</div></div>
+        <div class="flex gap-2"><span class="h-6 w-6 shrink-0 rounded-lg bg-brand-50 text-brand-600 grid place-items-center"><Icon name="agent" size={13} /></span>
+          <div class="max-w-[78%] rounded-2xl rounded-tl-sm bg-slate-50 text-slate-700 text-xs px-3 py-2 space-y-1">
+            <p>已查到您 5 月的订单 <b>#20485</b>，目前状态：<b class="text-brand-700">运输中</b>，预计明天送达。</p>
+            <div class="flex gap-1.5 pt-1"><span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5">查看物流</span><span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5">修改地址</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <div class="flex-1 h-8 rounded-lg bg-slate-50 border border-slate-100 text-[11px] text-slate-400 flex items-center px-3">输入问题…</div>
+          <span class="h-8 w-8 rounded-lg bg-brand-gradient text-white grid place-items-center"><Icon name="arrow-right" size={15} /></span>
+        </div>
+      </div>
+    )}
+
+    {kind === 'knowledge' && (
+      <div class="space-y-3">
+        <div class="h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center px-3 gap-2 text-[11px] text-slate-500"><Icon name="database" size={13} class="text-brand-600" /> 公司差旅报销标准是多少？</div>
+        <div class="rounded-xl border border-brand-100 bg-brand-50/50 p-3">
+          <div class="text-[10px] font-semibold text-brand-700 mb-1 flex items-center gap-1"><Icon name="sparkles" size={12} /> AI 回答</div>
+          <p class="text-xs text-slate-700 leading-relaxed">一线城市差旅住宿标准为 <b>500 元/晚</b>，餐补 <b>120 元/天</b>，需在 OA 提交发票后报销。</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-slate-500">来源：《差旅管理制度》3.2</span>
+            <span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-slate-500">财务手册 P12</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          {['制度文档', '产品手册', '历史工单'].map((t) => (
+            <div class="rounded-lg border border-slate-100 p-2 text-center"><Icon name="layers" size={14} class="mx-auto text-brand-500" /><div class="text-[10px] text-slate-500 mt-1">{t}</div></div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {kind === 'doc' && (
+      <div class="flex gap-3">
+        <div class="flex-1 rounded-lg border border-slate-100 p-3 space-y-1.5">
+          <div class="h-2 w-3/4 rounded bg-slate-100"></div>
+          <div class="h-2 w-full rounded bg-slate-100"></div>
+          <div class="h-2 w-5/6 rounded bg-brand-200"></div>
+          <div class="h-2 w-2/3 rounded bg-slate-100"></div>
+          <div class="h-2 w-full rounded bg-brand-200"></div>
+          <div class="h-2 w-1/2 rounded bg-slate-100"></div>
+        </div>
+        <div class="flex-1 space-y-2">
+          <div class="text-[10px] font-semibold text-brand-700 flex items-center gap-1"><Icon name="sparkles" size={12} /> 智能抽取</div>
+          {[['合同金额', '¥1,280,000'], ['签约方', '某科技有限公司'], ['生效日期', '2026-06-01'], ['付款周期', '季度']].map(([k, v]) => (
+            <div class="rounded-lg border border-slate-100 px-2.5 py-1.5">
+              <div class="text-[9px] text-slate-400">{k}</div>
+              <div class="text-[11px] font-semibold text-slate-800">{v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {kind === 'dashboard' && (
+      <div class="space-y-3">
+        <div class="h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center px-3 gap-2 text-[11px] text-slate-500"><Icon name="sparkles" size={13} class="text-brand-600" /> 帮我看看本季度各区域销售</div>
+        <div class="grid grid-cols-3 gap-2">
+          {[['营收', '¥4.2M', '+18%'], ['订单', '1,860', '+9%'], ['转化', '23%', '+4%']].map(([k, v, d]) => (
+            <div class="rounded-lg border border-slate-100 p-2.5"><div class="text-[9px] text-slate-400">{k}</div><div class="text-sm font-bold text-slate-800">{v}</div><div class="text-[9px] text-brand-600">{d}</div></div>
+          ))}
+        </div>
+        <div class="rounded-lg border border-slate-100 p-3 flex items-end gap-2 h-24">
+          {[40, 65, 50, 80, 60, 95, 72].map((h) => (
+            <div class="flex-1 rounded-t bg-brand-gradient" style={`height:${h}%`}></div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {kind === 'content' && (
+      <div class="space-y-3">
+        <div class="flex gap-1.5">
+          {['小红书', '公众号', '朋友圈'].map((t, i) => (
+            <span class={`text-[10px] px-2 py-1 rounded-md ${i === 0 ? 'bg-brand-gradient text-white' : 'bg-slate-100 text-slate-500'}`}>{t}</span>
+          ))}
+        </div>
+        <div class="rounded-xl border border-brand-100 bg-brand-50/40 p-3">
+          <div class="text-[10px] font-semibold text-brand-700 mb-1.5 flex items-center gap-1"><Icon name="sparkles" size={12} /> 已生成 3 版文案</div>
+          <div class="space-y-1.5">
+            <div class="h-2 w-full rounded bg-white"></div>
+            <div class="h-2 w-11/12 rounded bg-white"></div>
+            <div class="h-2 w-4/5 rounded bg-white"></div>
+          </div>
+          <div class="mt-2 flex gap-1.5"><span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-slate-500">#AI #效率</span><span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-slate-500">配图建议</span></div>
+        </div>
+        <div class="flex items-center gap-2"><div class="flex-1 h-8 rounded-lg bg-slate-50 border border-slate-100 text-[11px] text-slate-400 flex items-center px-3">输入主题，一键生成…</div><span class="h-8 px-3 rounded-lg bg-brand-gradient text-white text-xs grid place-items-center font-medium">生成</span></div>
+      </div>
+    )}
+
+    {kind === 'workflow' && (
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-semibold text-slate-800 flex items-center gap-1.5"><Icon name="layers" size={15} class="text-brand-600" /> 图像 / 视频工作流</div>
+          <span class="text-[10px] text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full">● 运行中</span>
+        </div>
+        <div class="rounded-xl border border-slate-100 bg-slate-50/60 bg-grid p-4">
+          <div class="flex items-center justify-between gap-1">
+            {[['sparkles', '提示词'], ['app', '文生图'], ['eye', '视频合成'], ['check', '输出']].map(([ic, label], i) => (
+              <>
+                <div class="flex flex-col items-center gap-1">
+                  <span class={`h-10 w-10 rounded-xl grid place-items-center ${i === 1 ? 'bg-brand-gradient text-white' : 'bg-white text-brand-600 border border-brand-100'}`}><Icon name={ic} size={18} /></span>
+                  <span class="text-[9px] text-slate-500">{label}</span>
+                </div>
+                {i < 3 && <Icon name="arrow-right" size={14} class="text-brand-300 shrink-0 -mt-3" />}
+              </>
+            ))}
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          {[1, 2, 3, 4].map((n) => (
+            <div class={`aspect-video rounded-lg ${n === 2 ? 'bg-brand-gradient' : 'bg-gradient-to-br from-brand-100 to-slate-100'}`}></div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {kind === 'code' && (
+      <div class="space-y-2.5">
+        <div class="flex justify-end"><div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-brand-gradient text-white text-xs px-3 py-2">帮我写一个用户登录接口，并补充单元测试</div></div>
+        <div class="rounded-lg bg-slate-900 p-3 font-mono text-[10px] leading-relaxed text-slate-300 overflow-hidden">
+          <div class="flex gap-1.5 mb-2"><span class="h-2 w-2 rounded-full bg-slate-600"></span><span class="h-2 w-2 rounded-full bg-slate-600"></span><span class="h-2 w-2 rounded-full bg-slate-600"></span><span class="ml-2 text-slate-500 text-[9px]">auth.py</span></div>
+          <div><span class="text-sky-300">def</span> <span class="text-emerald-300">login</span>(user, pwd):</div>
+          <div class="pl-3"><span class="text-slate-500"># 校验并签发 token</span></div>
+          <div class="pl-3"><span class="text-sky-300">if</span> verify(user, pwd):</div>
+          <div class="pl-6"><span class="text-sky-300">return</span> <span class="text-emerald-300">issue_token</span>(user)</div>
+        </div>
+        <div class="flex items-center gap-2 text-[10px] text-slate-500"><span class="text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded font-medium">✓ 测试通过 4/4</span> 已生成 auth.py · test_auth.py</div>
+      </div>
+    )}
+
+    {kind === 'amazon' && (
+      <div class="space-y-3">
+        <div class="h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center px-3 gap-2 text-[11px] text-slate-500"><Icon name="sparkles" size={13} class="text-brand-600" /> 对比本品与竞品的价格、排名和评分</div>
+        <div class="rounded-xl border border-slate-100 overflow-hidden">
+          <div class="grid grid-cols-4 bg-brand-50 text-[10px] font-semibold text-slate-600 px-2 py-1.5"><span>产品</span><span>价格</span><span>BSR</span><span>评分</span></div>
+          {[['本品', '$29.9', '#1,240', '4.6'], ['竞品 A', '$34.5', '#2,980', '4.3'], ['竞品 B', '$27.0', '#4,510', '4.1']].map((r, i) => (
+            <div class={`grid grid-cols-4 text-[10px] px-2 py-1.5 ${i === 0 ? 'bg-brand-50/40 font-semibold text-slate-800' : 'text-slate-500 border-t border-slate-100'}`}><span>{r[0]}</span><span>{r[1]}</span><span>{r[2]}</span><span>{r[3]}</span></div>
+          ))}
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          {[['价格优势', '13%'], ['BSR 领先', '2.4×'], ['差评关键词', '物流']].map((m) => (
+            <div class="rounded-lg border border-slate-100 p-2 text-center"><div class="text-sm font-bold text-brand-gradient">{m[1]}</div><div class="text-[9px] text-slate-400 mt-0.5">{m[0]}</div></div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {kind === 'imagegen' && (
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="h-16 w-16 rounded-lg bg-gradient-to-br from-slate-100 to-brand-100 grid place-items-center shrink-0 border border-slate-100"><Icon name="app" size={22} class="text-brand-500" /></div>
+          <div class="flex-1">
+            <div class="text-[11px] text-slate-500 mb-1.5">上传 1 张商品图</div>
+            <span class="inline-flex items-center gap-1.5 bg-brand-gradient text-white text-xs px-3 py-1.5 rounded-lg"><Icon name="sparkles" size={13} /> 一键生成</span>
+          </div>
+          <span class="text-[10px] text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full self-start">×12 张</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          {[['white', '白底图'], ['scene', '场景图'], ['model', '模特图'], ['promo', '促销图']].map(([k, label], i) => (
+            <div class="space-y-1">
+              <div class={`aspect-square rounded-lg ${i === 1 ? 'bg-brand-gradient' : 'bg-gradient-to-br from-brand-100 to-slate-100'} flex items-end justify-end p-1`}>
+                <Icon name="check" size={11} class={i === 1 ? 'text-white' : 'text-brand-500'} />
+              </div>
+              <div class="text-[9px] text-center text-slate-400">{label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {kind === 'email' && (
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between text-[11px]"><span class="font-semibold text-slate-800 flex items-center gap-1.5"><Icon name="mail" size={14} class="text-brand-600" /> 收件箱</span><span class="text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full text-[10px]">AI 已自动分类</span></div>
+        {[['询盘', 'Re: Bulk order — 500 units', true], ['订单', 'Shipment confirmation #A2049', false], ['一般', 'Weekly newsletter', false]].map(([tag, subj, hot]) => (
+          <div class="flex items-center gap-2 rounded-lg border border-slate-100 px-2.5 py-1.5">
+            <span class={`text-[9px] px-1.5 py-0.5 rounded ${hot ? 'bg-brand-gradient text-white' : 'bg-slate-100 text-slate-500'}`}>{tag}</span>
+            <span class="text-[11px] text-slate-700 truncate">{subj}</span>
+          </div>
+        ))}
+        <div class="rounded-xl border border-brand-100 bg-brand-50/50 p-3">
+          <div class="text-[10px] font-semibold text-brand-700 mb-1 flex items-center gap-1"><Icon name="sparkles" size={12} /> AI 摘要 · 多语言回复</div>
+          <p class="text-xs text-slate-700 leading-relaxed">客户想批量采购 500 件，询问最优报价与交期。已生成中 / 英两版回复草稿。</p>
+          <div class="mt-2 flex gap-1.5"><span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-slate-500">采用英文回复</span><span class="text-[10px] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-slate-500">修改</span></div>
+        </div>
+      </div>
+    )}
+  </div>
+</div>

@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../lib/site';
+import { articleSchema } from '../lib/schema';
+
+interface Props {
+  guide: any;
+  id: string;
+  headings?: { depth: number; slug: string; text: string }[];
+}
+const { guide, id, headings = [] } = Astro.props;
+const url = new URL(`/guides/${id}`, SITE.url).href;
+const toc = headings.filter((h) => h.depth === 2);
+
+const allServices = await getCollection('services');
+const relServices = allServices.filter((s) => guide.relatedServices?.includes(s.data.slug));
+
+const pub = guide.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+const upd = (guide.updatedDate ?? guide.pubDate).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<BaseLayout title={guide.title} description={guide.description} keywords={guide.keywords} type="article"
+  publishedTime={guide.pubDate.toISOString()} modifiedTime={(guide.updatedDate ?? guide.pubDate).toISOString()}>
+  <section class="bg-gradient-to-b from-brand-50/60 to-white border-b border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+      <Breadcrumbs items={[{ name: '开发指南', url: '/guides' }, { name: guide.title, url: `/guides/${id}` }]} />
+      <span class="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 bg-brand-100 px-2.5 py-1 rounded-full">
+        <Icon name="compass" size={14} /> 支柱指南
+      </span>
+      <h1 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">{guide.title}</h1>
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-400">
+        <span>{guide.author}</span>
+        <span>发布 {pub}</span>
+        <span class="text-brand-600">最近更新 {upd}</span>
+      </div>
+      <div class="mt-6 rounded-2xl border border-brand-100 bg-white p-5">
+        <div class="flex items-center gap-2 text-brand-700 text-sm font-semibold mb-1.5"><Icon name="sparkles" size={16} /> 一句话答案</div>
+        <p class="text-slate-700 leading-relaxed">{guide.answer}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    {toc.length > 2 && (
+      <details class="mb-10 rounded-xl border border-slate-100 bg-slate-50/60 p-5" open>
+        <summary class="cursor-pointer font-semibold text-slate-800">本文目录</summary>
+        <ol class="mt-3 space-y-1.5 text-sm">
+          {toc.map((h) => (
+            <li><a href={`#${h.slug}`} class="text-slate-600 hover:text-brand-700">{h.text}</a></li>
+          ))}
+        </ol>
+      </details>
+    )}
+    <article class="prose"><slot /></article>
+
+    {relServices.length > 0 && (
+      <div class="mt-12 rounded-2xl bg-brand-50/70 border border-brand-100 p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">需要落地交付？</h2>
+        <p class="text-sm text-slate-500 mb-4">趣果科技提供与本主题相关的端到端服务：</p>
+        <div class="flex flex-wrap gap-2.5">
+          {relServices.map((s) => (
+            <a href={`/${s.data.kind === 'solution' ? 'solutions' : 'services'}/${s.data.slug}`}
+              class="inline-flex items-center gap-1.5 bg-white text-brand-700 font-medium text-sm px-4 py-2 rounded-lg ring-1 ring-brand-200 hover:bg-brand-100 transition-colors">
+              <Icon name={s.data.icon} size={16} /> {s.data.shortName}
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+
+  {guide.faqs?.length > 0 && <FAQ faqs={guide.faqs} />}
+  <CTASection title="把指南变成你的落地项目" subtitle="留下需求，我们帮你把方案跑通。" />
+
+  <JsonLd schema={articleSchema({ headline: guide.title, description: guide.description, url, datePublished: guide.pubDate.toISOString(), dateModified: (guide.updatedDate ?? guide.pubDate).toISOString(), author: guide.author, articleType: 'TechArticle' })} />
+</BaseLayout>

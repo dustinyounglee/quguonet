@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  name: string;
+  tagline: string;
+  icon: string;
+  features?: string[];
+}
+const { href, name, tagline, icon, features = [] } = Astro.props;
+---
+<a
+  href={href}
+  class="group relative flex flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-brand-200"
+>
+  <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 group-hover:bg-brand-gradient group-hover:text-white transition-colors">
+    <Icon name={icon} size={24} />
+  </div>
+  <h3 class="text-lg font-bold text-slate-900">{name}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-slate-500 flex-1">{tagline}</p>
+  {features.length > 0 && (
+    <ul class="mt-4 space-y-1.5">
+      {features.slice(0, 3).map((f) => (
+        <li class="flex items-center gap-2 text-sm text-slate-600">
+          <Icon name="check" size={15} class="text-brand-500 shrink-0" />
+          {f}
+        </li>
+      ))}
+    </ul>
+  )}
+  <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-brand-700">
+    了解详情
+    <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" />
+  </span>
+</a>

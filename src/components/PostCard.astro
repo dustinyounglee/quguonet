@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags?: string[];
+  badge?: string;
+}
+const { href, title, description, pubDate, tags = [], badge } = Astro.props;
+const dateStr = pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<a
+  href={href}
+  class="group flex flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+>
+  <div class="flex items-center gap-2 mb-3">
+    {badge && <span class="text-xs font-medium text-brand-700 bg-brand-50 px-2 py-0.5 rounded">{badge}</span>}
+    {tags.slice(0, 2).map((t) => (
+      <span class="text-xs text-slate-400">#{t}</span>
+    ))}
+  </div>
+  <h3 class="text-lg font-bold text-slate-900 leading-snug group-hover:text-brand-700 transition-colors">{title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-slate-500 flex-1 line-clamp-3">{description}</p>
+  <div class="mt-5 flex items-center justify-between">
+    <time class="text-xs text-slate-400" datetime={pubDate.toISOString()}>{dateStr}</time>
+    <Icon name="arrow-right" size={16} class="text-brand-600 transition-transform group-hover:translate-x-1" />
+  </div>
+</a>
