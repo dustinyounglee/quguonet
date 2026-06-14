@@ -20,10 +20,10 @@
     { "value": "150+", "label": "覆盖国家和地区" }
   ],
   "gallery": [
-    { "src": "/images/products/relayme/showcase-serum.jpg", "alt": "Relayme 生成的电影感护肤广告片" },
-    { "src": "/images/products/relayme/showcase-studio.jpg", "alt": "Relayme 生成的影棚级产品图" },
-    { "src": "/images/products/relayme/showcase-fashion.jpg", "alt": "Relayme 生成的 AI 时尚肖像" },
-    { "src": "/images/products/relayme/showcase-perfume.jpg", "alt": "Relayme 生成的产品主视觉" }
+    { "src": "/images/products/relayme/showcase-serum.webp", "alt": "Relayme 生成的电影感护肤广告片" },
+    { "src": "/images/products/relayme/showcase-studio.webp", "alt": "Relayme 生成的影棚级产品图" },
+    { "src": "/images/products/relayme/showcase-fashion.webp", "alt": "Relayme 生成的 AI 时尚肖像" },
+    { "src": "/images/products/relayme/showcase-perfume.webp", "alt": "Relayme 生成的产品主视觉" }
   ],
   "highlights": [
     { "title": "无代码工作流构建", "desc": "拖拽连接 AI 模型节点，无需任何编程基础，数分钟搭建可复用的内容生产流水线。", "icon": "layers" },

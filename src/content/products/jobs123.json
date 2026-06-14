@@ -14,10 +14,10 @@
   "heroAnswer": "Jobs123 是一款电商视觉 AI 平台：上传产品图，AI 自动完成详情页图组生成、爆款风格复刻、服装套图生成与商品精修四大任务，三步输出可直接上架的高质量电商图，无需设计技能，无需拍摄和模特。",
   "keywords": "电商一键生图, AI 商品图, AI 模特图, 详情页图组, 爆款风格复刻, 电商主图生成, Jobs123",
   "gallery": [
-    { "src": "/images/products/jobs123/showcase-1.png", "alt": "Jobs123 生成的电商主图效果" },
-    { "src": "/images/products/jobs123/showcase-2.jpg", "alt": "Jobs123 生成的模特上身套图" },
-    { "src": "/images/products/jobs123/showcase-5.jpg", "alt": "Jobs123 生成的详情页组图" },
-    { "src": "/images/products/jobs123/showcase-6.png", "alt": "Jobs123 商品智能精修效果" }
+    { "src": "/images/products/jobs123/showcase-1.webp", "alt": "Jobs123 生成的电商主图效果" },
+    { "src": "/images/products/jobs123/showcase-2.webp", "alt": "Jobs123 生成的模特上身套图" },
+    { "src": "/images/products/jobs123/showcase-5.webp", "alt": "Jobs123 生成的详情页组图" },
+    { "src": "/images/products/jobs123/showcase-6.webp", "alt": "Jobs123 商品智能精修效果" }
   ],
   "highlights": [
     { "title": "详情页图组生成", "desc": "上传产品图，AI 自动分析卖点、规划详情页结构，批量生成多张高质量详情图，支持自定义尺寸、风格和数量。", "icon": "layers" },

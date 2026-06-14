@@ -29,7 +29,7 @@ export const SITE = {
 export const STATS = [
   { value: '13', label: '年技术沉淀', suffix: '年' },
   { value: '300', label: '服务企业', suffix: '+' },
-  { value: '500', label: '交付项目', suffix: '+' },
+  { value: '2000', label: '交付项目', suffix: '+' },
   { value: '全栈', label: '咨询到运维', suffix: '' },
 ] as const;
 
