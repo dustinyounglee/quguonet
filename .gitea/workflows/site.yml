@@ -6,13 +6,22 @@ on:
 jobs:
   site:
     runs-on: ubuntu-latest
-    container: node:22-bookworm
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the requested revision from Gitea
+        env:
+          JOB_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git init -q
+          auth=$(printf 'x-access-token:%s' "$JOB_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraHeader=Authorization: Basic $auth" fetch -q --depth=1 \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Build the static site
         run: |
-          npm ci
-          npm run build
+          set -eu
+          npm exec --yes --package=node@22 --package=npm@10 -- sh -ec 'node --version; npm ci; npm run build'
           test -s dist/index.html
           test -s dist/llms.txt
           test -s dist/sitemap-0.xml
