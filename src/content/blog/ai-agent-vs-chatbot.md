@@ -3,7 +3,7 @@ title: "AI Agent 和传统 Chatbot 有什么区别？一文讲清"
 description: "讲清 AI Agent 与传统 Chatbot 的区别：智能体是什么、自主规划与工具调用如何运作，附对比表与制造、园区企业落地场景。"
 answer: "传统 Chatbot 只做话术问答，按预设流程回复；AI Agent 能自主规划任务、调用工具、执行多步操作并核对结果，本质是会做事的智能体而非会聊天的机器人。"
 pubDate: 2026-03-12
-updatedDate: 2026-06-14
+updatedDate: 2026-11-29
 author: 趣果科技
 tags: [AI Agent, 科普]
 keywords: "AI Agent 和 Chatbot 区别, 智能体是什么"
@@ -20,7 +20,7 @@ faqs:
 draft: false
 ---
 
-很多企业第一次接触 AI 应用，是从一个能在网页右下角答疑的 Chatbot 开始的。但当大家谈论「AI Agent」「智能体」时，指的往往是完全不同量级的东西。本文用对比表和制造、园区场景，把两者的本质区别讲清楚。
+很多企业第一次接触 AI 应用，是从一个能在网页右下角答疑的 Chatbot 开始的。但当大家谈论「AI Agent」「智能体」时，指的往往是完全不同量级的东西。本文用对比表和制造、园区场景，把两者的本质区别讲清楚。趣果当前主推 [Relayme](/products/relayme/) 与 [趣果私邮](/products/ai-email/) 等标准软件；本文作为智能体概念科普保留。
 
 ## 传统 Chatbot 到底是什么？
 
@@ -86,4 +86,4 @@ AI Agent 是以大模型为「大脑」，叠加规划、记忆和工具调用�
 
 一上来就追求「全自动智能体」，往往会因系统未打通、数据不规范而失败；从单点切入、验证后扩展，才是更稳的做法。
 
-如果你正在评估自家场景该用哪种方案，或想把某个具体业务流程做成可落地的智能体，可以进一步阅读我们的 [AI Agent 开发指南](/guides/ai-agent-development/)，也可以了解如何用 [Prompt 工程](/guides/prompt-engineering/) 让智能体的行为更稳定。
+若你更关心可直接使用的软件，请先浏览[产品目录](/products/)；智能体概念与落地方法可继续阅读 [AI Agent 开发指南](/guides/ai-agent-development/) 与 [Prompt 工程指南](/guides/prompt-engineering/)。需要产品支持请[联系我们](/contact/)。
