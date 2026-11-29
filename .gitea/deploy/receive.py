@@ -16,6 +16,7 @@ RELEASE = re.compile(r"([1-9][0-9]*)-([0-9a-f]{40})")
 
 
 def publish(root, run_id, revision, digest, stream):
+    root = root.resolve(strict=True)
     release = root / f"{run_id}-{revision}"
     current = root / "current"
     with (root / ".publish.lock").open("a") as lock:
