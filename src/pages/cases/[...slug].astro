@@ -25,7 +25,7 @@ const relServices = allServices.filter((s) => c.services?.includes(s.data.slug))
   publishedTime={c.pubDate.toISOString()}>
   <section class="bg-gradient-to-b from-brand-50/60 to-white border-b border-slate-100">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-      <Breadcrumbs items={[{ name: '客户案例', url: '/cases/' }, { name: c.title, url: `/cases/${id}/` }]} />
+      <Breadcrumbs items={[{ name: '应用案例', url: '/cases/' }, { name: c.title, url: `/cases/${id}/` }]} />
       <span class="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 bg-brand-100 px-2.5 py-1 rounded-full">{c.industry}</span>
       <h1 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">{c.title}</h1>
       <p class="mt-4 text-lg text-slate-600">{c.summary}</p>
@@ -73,7 +73,7 @@ const relServices = allServices.filter((s) => c.services?.includes(s.data.slug))
     <!-- 相关服务 -->
     {relServices.length > 0 && (
       <div class="mt-10 rounded-2xl bg-brand-50/70 border border-brand-100 p-6">
-        <h3 class="font-bold text-slate-900 mb-3">本案例涉及的服务</h3>
+        <h3 class="font-bold text-slate-900 mb-3">相关技术档案</h3>
         <div class="flex flex-wrap gap-2.5">
           {relServices.map((s) => (
             <a href={`/${s.data.kind === 'solution' ? 'solutions' : 'services'}/${s.data.slug}/`} class="inline-flex items-center gap-1.5 bg-white text-brand-700 font-medium text-sm px-4 py-2 rounded-lg ring-1 ring-brand-200 hover:bg-brand-100 transition-colors">
@@ -85,6 +85,6 @@ const relServices = allServices.filter((s) => c.services?.includes(s.data.slug))
     )}
   </div>
 
-  <CTASection title="想要类似的落地效果？" />
+  <CTASection />
   <JsonLd schema={articleSchema({ headline: c.title, description: c.summary, url, image: c.cover, datePublished: c.pubDate.toISOString() })} />
 </BaseLayout>

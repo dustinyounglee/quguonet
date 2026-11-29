@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
           <img src="/brand/logo.png" alt="趣果科技" width="102" height="30" class="h-7 w-auto brightness-0 invert" />
         </div>
         <p class="text-sm leading-relaxed mb-5 max-w-xs">
-          专注企业 AI 落地：AI Agent、AI 应用定制与大模型集成，既有开箱即用产品，也做深度定制。
+          {SITE.description}
         </p>
         <ul class="space-y-2.5 text-sm">
           <li class="flex items-start gap-2.5"><Icon name="location" size={16} class="mt-0.5 shrink-0 text-brand-500" /><span>{SITE.address}</span></li>
@@ -40,7 +40,6 @@ const year = new Date().getFullYear();
         © {year} {SITE.legalName} · 保留所有权利 ·
         <a href={SITE.icpUrl} target="_blank" rel="nofollow noopener" class="hover:text-slate-300">{SITE.icp}</a>
       </p>
-      <p class="text-xs text-slate-600">AI Agent 开发 · 企业 AI 应用 · 大模型落地</p>
     </div>
   </div>
 </footer>

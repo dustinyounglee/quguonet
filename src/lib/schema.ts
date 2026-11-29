@@ -2,7 +2,7 @@
  * JSON-LD 结构化数据构造器
  * Organization 作为全站发布者实体，被其它 schema 通过 @id 引用。
  */
-import { SITE } from './site';
+import { SITE, IOT } from './site';
 
 const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
@@ -64,18 +64,8 @@ export function organizationSchema() {
       areaServed: 'CN',
       availableLanguage: ['zh-CN'],
     },
-    knowsAbout: [
-      'AI Agent 开发',
-      'AI 应用定制开发',
-      '大模型应用落地',
-      'LLM 集成',
-      'RAG 知识库',
-      '大模型私有化部署',
-      'Prompt 工程',
-      'DeepSeek 私有化部署',
-      '国产大模型选型',
-      '企业知识库',
-    ],
+    knowsAbout: ['视觉 AI 工作流', 'AI 企业邮箱', '外贸询盘处理', '物联网设备管理'],
+    brand: { '@type': 'Brand', name: IOT.name, url: IOT.url },
     sameAs: SITE.sameAs,
   };
 }
@@ -94,42 +84,12 @@ export function websiteSchema() {
   };
 }
 
-export function serviceSchema(opts: {
-  name: string;
-  description: string;
-  url: string;
-  serviceType?: string;
-  features?: { title: string }[];
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: opts.name,
-    serviceType: opts.serviceType ?? opts.name,
-    description: opts.description,
-    url: opts.url,
-    provider: { '@id': ORG_ID },
-    areaServed: { '@type': 'Country', name: 'CN' },
-    ...(opts.features?.length
-      ? {
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: opts.name,
-            itemListElement: opts.features.map((f) => ({
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: f.title },
-            })),
-          },
-        }
-      : {}),
-  };
-}
-
 export function productSchema(opts: {
   name: string;
   description: string;
   url: string;
   category?: string;
+  sites?: string[];
   offers?: { name: string; price: number; priceCurrency: string }[];
 }) {
   return {
@@ -138,7 +98,10 @@ export function productSchema(opts: {
     name: opts.name,
     description: opts.description,
     url: opts.url,
-    applicationCategory: opts.category ?? 'BusinessApplication',
+    '@id': opts.url + '#software',
+    sameAs: opts.sites,
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: opts.category,
     operatingSystem: 'Web',
     provider: { '@id': ORG_ID },
     offers: opts.offers?.map((offer) => ({ '@type': 'Offer', ...offer })),

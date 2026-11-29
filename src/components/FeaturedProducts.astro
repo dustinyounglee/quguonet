@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+
+const products = (await getCollection('products', (p) => p.data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<div class="product-pair">
+  {products.map(({ data: product }) => (
+    <article class:list={['feature-card', product.slug === 'relayme' ? 'visual' : 'mail']}>
+      {product.slug === 'relayme' ? (
+        <img class="feature-photo" src="/images/products/relayme/showcase-perfume.webp" width="1200" height="800"
+          alt="Relayme 视觉示例，蓝绿色光影中的香水瓶" fetchpriority="high" />
+      ) : (
+        <div class="mail-art" aria-hidden="true">
+          <div class="letter">
+            <div class="letter-head"><Icon name="mail" size={17} /> 询盘摘要</div>
+            <div class="letter-title">Request for quotation</div>
+            <div class="letter-line"><span>数量</span><b>500 件</b></div>
+            <div class="letter-line"><span>交期</span><b>请确认最早发货日期</b></div>
+          </div>
+        </div>
+      )}
+      <div class="feature-body">
+        <p class="feature-type">{product.category}</p>
+        <h2><a href={`/products/${product.slug}/`}>{product.shortName}</a></h2>
+        <p class="feature-desc">{product.tagline}</p>
+        <div class="feature-links">
+          <a href={`/products/${product.slug}/`} aria-label={`了解${product.shortName}`}>了解产品 <Icon name="arrow-right" size={16}/></a>
+          <a href={product.externalUrl}>{product.externalLabel} <Icon name="arrow-up-right" size={14}/></a>
+          {product.additionalLinks.map(link => (
+            <a href={link.href}>{link.label} <Icon name="arrow-up-right" size={14}/></a>
+          ))}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .product-pair { display:grid; gap:1.1rem; grid-template-columns:1.23fr 1fr; }
+  .feature-card { position:relative; display:flex; align-items:end; min-width:0; overflow:hidden; isolation:isolate; min-height:clamp(24rem,34vw,30rem); border-radius:1.4rem; }
+  .visual { background:#063d41; color:white; }
+  .feature-photo { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:55% 42%; }
+  .visual::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,#072a2dfc 0%,#072a2de5 24%,#072a2d55 49%,transparent 70%); }
+  .feature-body { padding:clamp(1.35rem,3vw,2.6rem); width:100%; }
+  .feature-type { font-size:.85rem; font-weight:600; letter-spacing:.1em; }
+  h2 { font-size:clamp(2.15rem,3.8vw,3.8rem); font-weight:650; letter-spacing:-.055em; line-height:1.16; margin:.45rem 0 .6rem; }
+  .feature-desc { font-size:clamp(.94rem,1.4vw,1.08rem); line-height:1.65; }
+  .feature-links { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1.1rem; margin-top:1.1rem; }
+  .feature-links a { display:inline-flex; align-items:center; gap:.25rem; min-height:2.5rem; font-size:.83rem; font-weight:650; }
+  .feature-links a:first-child { border:1px solid currentColor; border-radius:2rem; padding:0 .9rem; }
+  a:hover { text-decoration:underline; text-underline-offset:.24em; }
+  .mail { background:linear-gradient(140deg,#e3ede8,#e6eee2 62%,#dce9dd); color:#133b32; display:flex; flex-direction:column; justify-content:space-between; align-items:stretch; }
+  .mail-art { position:relative; display:grid; place-items:center; flex:1; padding:1.7rem 1.5rem .25rem; }
+  .letter { position:relative; width:min(76%,17rem); background:#fff; padding:.85rem 1.1rem .8rem; border:1px solid #cbdcd2; border-radius:.7rem; box-shadow:0 12px 30px #294d3715; transform:rotate(-3deg); }
+  .letter::before { content:''; position:absolute; z-index:-1; inset:.3rem -.42rem -.4rem .35rem; border:1px solid #c8d8cc; border-radius:.7rem; background:#f9fbf7; transform:rotate(5deg); }
+  .letter-head,.letter-line { display:flex; align-items:center; gap:.4rem; font-size:.72rem; }
+  .letter-head { color:#26684a; font-weight:650; }
+  .letter-title { font-family:Georgia,serif; font-size:1.23rem; margin:.32rem 0 .55rem; }
+  .letter-line { justify-content:space-between; border-top:1px solid #e4ebe5; padding:.28rem 0; color:#41564c; }
+  .letter-line b { font-weight:550; }
+  @media(max-width:740px) {
+    .product-pair { grid-template-columns:1fr; }
+    .feature-card { min-height:22rem; }
+    .mail-art { padding-top:1.6rem; }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { retiredPages } from '../lib/retired';
+
+export function getStaticPaths() {
+  return retiredPages.map((page) => ({
+    params: { retired: page.path.slice(1, -1) },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+---
+<BaseLayout title={page.name + ' · 状态说明'} description={page.message} noindex>
+  <section class="max-w-4xl mx-auto px-6 py-24">
+    <h1 class="text-4xl font-bold">{page.name}</h1>
+    <p class="mt-5 text-lg text-slate-600">{page.message}</p>
+    <a class="action-link mt-8" href="/products/">浏览当前软件产品 →</a>
+  </section>
+</BaseLayout>

@@ -93,10 +93,10 @@ const CAPS = [
 
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="/contact/" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">
-              预约演示 <Icon name="arrow-right" size={18} />
+              产品支持 <Icon name="arrow-right" size={18} />
             </a>
-            <a href="/contact/" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
-              获取报价
+            <a href="#pricing" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
+              使用与计费
             </a>
           </div>
         </div>
@@ -317,7 +317,7 @@ const CAPS = [
 
   <!-- ── 价格 ── -->
   {product.pricingNote && (
-    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+    <section id="pricing" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center scroll-mt-20">
       <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 mb-4">
         <Icon name="chart" size={24} />
       </span>
@@ -330,10 +330,7 @@ const CAPS = [
   {product.faqs?.length > 0 && <FAQ faqs={product.faqs} />}
 
   <!-- ── CTA ── -->
-  <CTASection
-    title={`想看看 ${product.shortName} 的实际效果？`}
-    subtitle="预约一次演示，我们用你的真实需求现场跑给你看。"
-  />
+  <CTASection />
 
   <JsonLd schema={productSchema({ name: product.name, description: product.summary, url, category: product.category, offers: product.offers })} />
 </BaseLayout>

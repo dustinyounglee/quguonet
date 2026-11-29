@@ -28,7 +28,7 @@ const isActive = (href: string) =>
             {item.children && <Icon name="arrow-right" size={12} class="rotate-90 opacity-50" />}
           </a>
           {item.children && (
-            <div class="absolute top-full left-0 pt-2 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all">
+            <div class="absolute top-full left-0 pt-2 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all">
               <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-2">
                 {item.children.map((child) => (
                   <a href={child.href} class="block px-3 py-2.5 rounded-xl hover:bg-brand-50 transition-colors">
@@ -45,13 +45,13 @@ const isActive = (href: string) =>
 
     <a
       href="/contact/"
-      class="hidden lg:inline-flex items-center gap-1.5 bg-brand-gradient text-white text-sm font-medium px-4 py-2 rounded-lg hover:opacity-90 transition-opacity"
+      class="hidden lg:inline-flex items-center gap-1.5 bg-emerald-900 text-white text-sm font-medium px-4 py-2 rounded-lg hover:opacity-90 transition-opacity"
     >
-      免费咨询
+      产品支持
       <Icon name="arrow-right" size={14} />
     </a>
 
-    <button id="mobile-menu-toggle" class="lg:hidden p-2 -mr-2 rounded-md text-slate-600" aria-label="打开菜单" aria-expanded="false">
+    <button id="mobile-menu-toggle" class="lg:hidden p-2 -mr-2 rounded-md text-slate-600" aria-label="导航菜单" aria-controls="mobile-menu" aria-expanded="false">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
   </nav>
@@ -70,7 +70,7 @@ const isActive = (href: string) =>
           )}
         </div>
       ))}
-      <a href="/contact/" class="block mt-3 text-center bg-brand-gradient text-white text-sm font-medium px-4 py-3 rounded-lg">免费咨询</a>
+      <a href="/contact/" class="block mt-3 text-center bg-emerald-900 text-white text-sm font-medium px-4 py-3 rounded-lg">产品支持</a>
     </div>
   </div>
 </header>

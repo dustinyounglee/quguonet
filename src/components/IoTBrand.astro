@@ -1,0 +1,16 @@
+---
+import { IOT } from '../lib/site';
+import Icon from './Icon.astro';
+---
+<aside class="iot-brand">
+  <div class="flex items-center gap-4">
+    <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-emerald-900"><Icon name="iot" size={26}/></span>
+    <h2 class="text-2xl font-semibold tracking-tight">{IOT.name}<span class="ml-2 text-base font-normal text-slate-600">物联网</span></h2>
+  </div>
+  <p class="leading-7 text-slate-600">{IOT.summary}</p>
+  <a class="action-link" href={IOT.url}>进入趣果云 <Icon name="arrow-up-right" size={16}/></a>
+</aside>
+<style>
+  .iot-brand { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:clamp(1rem,4vw,3.5rem); padding:1.8rem 0; border-block:1px solid #d2ddd5; }
+  @media(max-width:760px) { .iot-brand { grid-template-columns:1fr; gap:.75rem; } }
+</style>

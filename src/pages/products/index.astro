@@ -2,40 +2,24 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import CTASection from '../../components/CTASection.astro';
-import Icon from '../../components/Icon.astro';
+import FeaturedProducts from '../../components/FeaturedProducts.astro';
+import IoTBrand from '../../components/IoTBrand.astro';
 
-const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const others = (await getCollection('products', p => !p.data.featured)).sort((a,b) => a.data.order - b.data.order);
 ---
-<BaseLayout
-  title="AI 产品 · 趣果科技自研 AI 应用矩阵"
-  description="了解趣果科技的 Relayme 图像视频工作流、Jobs123 电商生图、智能开发 Agent 等产品，以及规划中的外贸 AI 邮箱助手。"
-  keywords="企业 AI 产品, AI 工作流, AI 编程智能体, 电商一键生图, 小红书自动化, 亚马逊数据分析"
->
-  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
-      <Breadcrumbs items={[{ name: '产品', url: '/products/' }]} />
-      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">AI 产品</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">趣果科技自研的 AI 产品矩阵，从内容生产、电商视觉、智能开发到跨境电商数据分析。开箱即用，也可结合你的系统与数据深度定制。</p>
-    </div>
-  </section>
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    {products.length > 0 ? (
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {products.map((p) => (
-          <ProductCard href={`/products/${p.data.slug}/`} name={p.data.shortName} tagline={p.data.tagline} category={p.data.category} icon={p.data.icon} mockup={p.data.mockup} />
-        ))}
+<BaseLayout title="软件产品目录 · 视觉工作流与 AI 企业邮箱" description="查看趣果科技的软件产品、国内与国际入口、应用说明和授权信息。主推产品为 Relayme 视觉 AI 工作流与趣果私邮企业邮箱。">
+  <div class="catalog-shell pt-7 pb-14">
+    <Breadcrumbs items={[{ name: '软件产品', url: '/products/' }]} />
+    <header class="catalog-intro"><h1>软件产品</h1><p>了解产品用途、使用示例和计费方式，或直接进入对应产品官网。</p></header>
+    <FeaturedProducts />
+    <section class="py-12">
+      <h2 class="text-2xl font-semibold">其他软件</h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {others.map(({data}) => <a class="rounded-xl border border-slate-200 bg-white p-5 hover:border-emerald-700" href={`/products/${data.slug}/`}>
+          <h3 class="font-bold">{data.name} →</h3><p class="mt-2 text-sm leading-6 text-slate-600">{data.summary}</p>
+        </a>)}
       </div>
-    ) : (
-      <p class="text-slate-500">产品上新中。</p>
-    )}
-    <div class="mt-10 rounded-2xl bg-slate-50 border border-slate-100 p-6 flex items-start gap-4">
-      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 shrink-0"><Icon name="sparkles" size={20} /></span>
-      <p class="text-slate-600 text-sm leading-relaxed">没有完全匹配的产品？我们的 <a href="/services/ai-app/" class="text-brand-700 font-medium">AI 应用定制</a> 团队可以按你的业务场景量身打造专属 AI 应用。</p>
-    </div>
-  </section>
-
-  <CTASection />
+    </section>
+    <IoTBrand />
+  </div>
 </BaseLayout>

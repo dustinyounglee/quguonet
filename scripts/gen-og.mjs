@@ -24,8 +24,8 @@ const bg = `
   <rect width="${W}" height="${H}" fill="url(#grid)"/>
   <circle cx="1040" cy="120" r="260" fill="rgba(255,255,255,0.08)"/>
   <circle cx="120" cy="560" r="180" fill="rgba(255,255,255,0.06)"/>
-  <text x="90" y="470" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">AI Agent &#183; LLM / RAG &#183; AIoT</text>
-  <text x="92" y="525" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="rgba(255,255,255,0.85)">Enterprise AI &amp; Smart IoT  &#183;  quguonet.com</text>
+  <text x="90" y="470" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">Relayme &#183; AI Email &#183; Quguo IoT</text>
+  <text x="92" y="525" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="rgba(255,255,255,0.85)">Quguonet Software  &#183;  quguonet.com</text>
 </svg>`;
 
 const logo = await sharp(path.join(root, 'public/brand/logo-wordmark.png'))

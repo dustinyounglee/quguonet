@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import { SITE } from '../lib/site';
+import { SITE, IOT } from '../lib/site';
 
 const channels = [
   { icon: 'phone', label: '电话', value: SITE.phone, href: `tel:${SITE.phone}` },
@@ -13,16 +13,14 @@ const channels = [
 ];
 ---
 <BaseLayout
-  title="联系我们 · 免费咨询"
-  description="联系趣果科技获取 1V1 免费 AI 落地咨询与方案报价。扫码加企业微信即时沟通，或电话 400-865-0758、邮箱 dustin@quguonet.com，佛山顺德 / 香港。"
-  keywords="AI 开发咨询, 联系趣果科技, 免费咨询"
-  floatingCta={false}
+  title="联系我们 · 产品与账户支持"
+  description="联系趣果科技获取 Relayme、趣果私邮的软件使用、授权与部署支持，或查看趣果云物联网品牌的官方入口。"
 >
   <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
       <Breadcrumbs items={[{ name: '联系我们', url: '/contact/' }]} />
-      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">聊聊你的项目</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">不用填表——扫码加企业微信即时沟通，或直接电话、邮件。1V1 免费专家咨询与方案报价。</p>
+      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">联系产品支持</h1>
+      <p class="mt-4 text-lg text-slate-600 max-w-2xl">有关软件使用、账户与授权的问题，请注明产品名称及遇到的情况。也可从<a class="action-link" href="/products/">产品目录</a>进入对应官网，物联网业务请前往<a class="action-link" href={IOT.url}>趣果云</a>。</p>
     </div>
   </section>
 
@@ -34,7 +32,7 @@ const channels = [
         <div class="relative">
           <Icon name="wechat" size={36} class="mx-auto" />
           <p class="mt-3 text-xl font-bold">扫码加企业微信</p>
-          <p class="mt-1.5 text-sm text-white/85">微信扫一扫，1V1 即时沟通最高效</p>
+          <p class="mt-1.5 text-sm text-white/85">咨询软件使用与授权</p>
           <div class="mt-6 mx-auto h-52 w-52 rounded-2xl bg-white p-3 shadow-lg">
             <img src="/brand/wechat-qr.png" alt="趣果科技企业微信二维码" width="366" height="368" class="h-full w-full object-contain" />
           </div>

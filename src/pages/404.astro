@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { SITE } from '../lib/site';
 const links = [
-  { label: 'AI 服务', href: '/services/' },
+  { label: '产品支持', href: '/contact/' },
   { label: 'AI 产品', href: '/products/' },
-  { label: '客户案例', href: '/cases/' },
+  { label: '应用案例', href: '/cases/' },
   { label: '开发指南', href: '/guides/' },
 ];
 ---
-<BaseLayout title="页面未找到" description="抱歉，你访问的页面不存在。" noindex={true}>
+<BaseLayout title="页面未找到" description="抱歉，你访问的页面不存在。" noindex canonical={new URL('/404.html', SITE.url).href}>
   <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-28 text-center">
     <p class="text-7xl font-bold text-brand-gradient">404</p>
     <h1 class="mt-4 text-2xl font-bold text-slate-900">页面走丢了</h1>

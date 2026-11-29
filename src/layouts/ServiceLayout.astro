@@ -1,188 +1,32 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import Icon from '../components/Icon.astro';
-import FAQ from '../components/FAQ.astro';
-import CaseCard from '../components/CaseCard.astro';
 import CTASection from '../components/CTASection.astro';
-import JsonLd from '../components/JsonLd.astro';
-import { SITE } from '../lib/site';
-import { serviceSchema } from '../lib/schema';
 
-interface Props {
-  service: any;
-}
+interface Props { service: CollectionEntry<'services'>['data'] }
 const { service } = Astro.props;
-const base = service.kind === 'solution' ? '/solutions' : '/services';
-const url = new URL(`${base}/${service.slug}/`, SITE.url).href;
-const crumbLabel = service.kind === 'solution' ? '解决方案' : 'AI 服务';
-const crumbHref = `${base}/`;
-
-// 关联案例 / 指南
-const allCases = await getCollection('cases', (c) => !c.data.draft);
-const relCases = allCases
-  .filter((c) => service.relatedCases?.includes(c.id) || c.data.services?.includes(service.slug))
-  .slice(0, 3);
-const allGuides = await getCollection('guides', (g) => !g.data.draft);
-const relGuides = allGuides.filter((g) => service.relatedGuides?.includes(g.id)).slice(0, 4);
-
-const stepIcons = ['compass', 'target', 'cube', 'cog', 'rocket', 'shield'];
+const guides = await getCollection('guides', g => !g.data.draft && service.relatedGuides.includes(g.id));
+const cases = await getCollection('cases', c => !c.data.draft && c.data.services.includes(service.slug));
+const description = `趣果科技的${service.shortName}技术档案，内容涵盖${service.features.slice(0,3).map(f=>f.title).join('、')}。`;
 ---
-<BaseLayout
-  title={`${service.name}`}
-  description={service.summary}
-  keywords={service.keywords}
->
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/70 to-white">
-    <div class="absolute inset-0 bg-grid opacity-60"></div>
-    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pb-20">
-      <Breadcrumbs items={[{ name: crumbLabel, url: crumbHref }, { name: service.shortName, url: `${base}/${service.slug}/` }]} />
-      <div class="mt-8 flex items-center gap-2 text-brand-700">
-        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-white">
-          <Icon name={service.icon} size={22} />
-        </span>
-        <span class="text-sm font-medium bg-brand-100 text-brand-800 px-2.5 py-1 rounded-full">{crumbLabel}</span>
-      </div>
-      <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">{service.name}</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">{service.tagline}</p>
-
-      <!-- GEO 一句话答案 -->
-      <div class="mt-6 max-w-2xl rounded-2xl border border-brand-100 bg-white/80 backdrop-blur p-5">
-        <div class="flex items-center gap-2 text-brand-700 text-sm font-semibold mb-1.5">
-          <Icon name="sparkles" size={16} /> 一句话了解
-        </div>
-        <p class="text-slate-700 leading-relaxed">{service.heroAnswer}</p>
-      </div>
-
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/contact/" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">
-          预约免费咨询 <Icon name="arrow-right" size={18} />
-        </a>
-        {relCases.length > 0 && (
-          <a href="/cases/" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 hover:bg-slate-50 transition-colors">
-            查看相关案例
-          </a>
-        )}
-      </div>
-    </div>
-  </section>
-
-  <!-- 痛点 / 适用场景 -->
-  {service.painPoints?.length > 0 && (
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">你是否正面临这些问题？</h2>
-      <p class="mt-2 text-slate-500">如果命中以下任一场景，这项服务很可能适合你。</p>
-      <div class="mt-8 grid sm:grid-cols-2 gap-4">
-        {service.painPoints.map((p: string) => (
-          <div class="flex items-start gap-3 rounded-xl border border-slate-100 bg-white p-4">
-            <span class="mt-0.5 shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-50 text-brand-600"><Icon name="check" size={15} /></span>
-            <span class="text-slate-700">{p}</span>
-          </div>
-        ))}
-      </div>
+<BaseLayout title={service.shortName + ' · 技术档案'} description={description}>
+  <div class="catalog-shell pt-7">
+    <Breadcrumbs items={[{name:'技术档案',url:'/services/'},{name:service.shortName,url:`/services/${service.slug}/`}]}/>
+    <header class="catalog-intro"><h1>{service.shortName}</h1><p>{description}</p></header>
+    <section class="mb-12"><h2 class="text-2xl font-semibold">工程实践</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{service.features.map(f => <div>
+        <h3 class="font-semibold">{f.title}</h3><p class="mt-2 leading-7 text-slate-600">{f.desc}</p>
+      </div>)}</div>
     </section>
-  )}
-
-  <!-- 服务能力 -->
-  <section class="bg-slate-50/70 border-y border-slate-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-      <div class="text-center max-w-2xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">我们能交付什么</h2>
-        <p class="mt-3 text-slate-500">{service.summary}</p>
-      </div>
-      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {service.features.map((f: any) => (
-          <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-[var(--shadow-card)]">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4"><Icon name={f.icon ?? service.icon} size={22} /></span>
-            <h3 class="font-bold text-slate-900">{f.title}</h3>
-            <p class="mt-2 text-sm text-slate-500 leading-relaxed">{f.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 技术栈 + 交付流程 -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-    <div class="grid lg:grid-cols-2 gap-12">
-      {service.stack?.length > 0 && (
-        <div>
-          <h2 class="text-2xl font-bold text-slate-900">技术栈与方案</h2>
-          <p class="mt-2 text-slate-500">基于成熟的工程能力与可控的技术选型，确保系统稳定、可扩展、合规。</p>
-          <div class="mt-6 flex flex-wrap gap-2">
-            {service.stack.map((s: string) => (
-              <span class="text-sm font-medium text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg">{s}</span>
-            ))}
-          </div>
-        </div>
-      )}
-      {service.process?.length > 0 && (
-        <div>
-          <h2 class="text-2xl font-bold text-slate-900">交付流程</h2>
-          <ol class="mt-6 space-y-4">
-            {service.process.map((p: any, i: number) => (
-              <li class="flex gap-4">
-                <span class="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-white text-sm font-bold">{i + 1}</span>
-                <div>
-                  <div class="font-semibold text-slate-900">{p.step}</div>
-                  <div class="text-sm text-slate-500 mt-0.5">{p.desc}</div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
-    </div>
-  </section>
-
-  <!-- 相关案例 -->
-  {relCases.length > 0 && (
-    <section class="bg-slate-50/70 border-y border-slate-100">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">相关落地案例</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {relCases.map((c) => (
-            <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
-          ))}
-        </div>
-      </div>
+    <section class="mb-10"><h2 class="text-2xl font-semibold">技术选型与实施步骤</h2>
+      <p class="my-4 text-slate-600">{service.stack.join('、')}</p>
+      <ol class="list-decimal pl-5 space-y-3">{service.process.map(p => <li><strong>{p.step}</strong> · {p.desc}</li>)}</ol>
     </section>
-  )}
-
-  <!-- 报价说明 -->
-  {service.pricingNote && (
-    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
-      <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 mb-4"><Icon name="chart" size={24} /></span>
-      <h2 class="text-2xl font-bold text-slate-900">费用怎么算？</h2>
-      <p class="mt-3 text-slate-600 leading-relaxed">{service.pricingNote}</p>
-      <a href="/contact/" class="mt-6 inline-flex items-center gap-2 text-brand-700 font-semibold hover:gap-3 transition-all">获取定制方案与报价 <Icon name="arrow-right" size={18} /></a>
+    <section><h2 class="text-2xl font-semibold">延伸阅读</h2>
+      <ul class="my-4 space-y-2">{guides.map(g => <li><a class="action-link" href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+      {cases.map(c => <li><a class="action-link" href={`/cases/${c.id}/`}>{c.data.title}</a></li>)}</ul>
     </section>
-  )}
-
-  <!-- FAQ -->
-  {service.faqs?.length > 0 && <FAQ faqs={service.faqs} />}
-
-  <!-- 相关指南内链 -->
-  {relGuides.length > 0 && (
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <h2 class="text-xl font-bold text-slate-900 mb-5">延伸阅读</h2>
-      <div class="grid sm:grid-cols-2 gap-3">
-        {relGuides.map((g) => (
-          <a href={`/guides/${g.id}/`} class="group flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white p-4 hover:border-brand-200 transition-colors">
-            <div class="flex items-center gap-3">
-              <Icon name="compass" size={18} class="text-brand-600 shrink-0" />
-              <span class="text-sm font-medium text-slate-800 group-hover:text-brand-700">{g.data.title}</span>
-            </div>
-            <Icon name="arrow-right" size={16} class="text-slate-300 group-hover:text-brand-600 transition-colors" />
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
+  </div>
   <CTASection />
-
-  <JsonLd schema={serviceSchema({ name: service.name, description: service.summary, url, serviceType: service.shortName, features: service.features })} />
 </BaseLayout>

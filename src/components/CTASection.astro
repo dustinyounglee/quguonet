@@ -1,41 +1,12 @@
 ---
-import { SITE } from '../lib/site';
 import Icon from './Icon.astro';
-
-interface Props {
-  title?: string;
-  subtitle?: string;
-}
-const {
-  title = '有 AI 项目想法？聊聊看',
-  subtitle = '加企业微信或电话直聊，即可获取 1V1 免费专家咨询与方案报价。',
-} = Astro.props;
 ---
-<section class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-  <div class="max-w-6xl mx-auto bg-brand-gradient rounded-3xl px-6 sm:px-12 py-12 sm:py-16 text-center relative overflow-hidden">
-    <div class="absolute inset-0 bg-grid opacity-40"></div>
-    <div class="relative">
-      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">{title}</h2>
-      <p class="mt-4 text-base sm:text-lg text-white/90 max-w-2xl mx-auto">{subtitle}</p>
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a
-          href="/contact/"
-          class="inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-6 py-3 rounded-xl hover:bg-brand-50 transition-colors shadow-sm"
-        >
-          预约免费咨询
-          <Icon name="arrow-right" size={18} />
-        </a>
-        <a
-          href={`tel:${SITE.phone}`}
-          class="inline-flex items-center gap-2 text-white font-medium px-6 py-3 rounded-xl ring-1 ring-white/40 hover:bg-white/10 transition-colors"
-        >
-          <Icon name="phone" size={18} />
-          {SITE.phone}
-        </a>
-      </div>
-      <p class="mt-5 text-sm text-white/75">
-        或邮件 <a href={`mailto:${SITE.email}`} class="underline underline-offset-2">{SITE.email}</a>
-      </p>
+<aside class="max-w-6xl mx-auto px-5 py-10">
+  <div class="flex flex-wrap items-center justify-between gap-5 border-y border-slate-200 py-6">
+    <p class="font-medium text-emerald-950">探索趣果的软件产品</p>
+    <div class="flex flex-wrap gap-5 text-sm">
+      <a class="action-link" href="/products/">查看产品目录 <Icon name="arrow-right" size={15}/></a>
+      <a class="action-link" href="/contact/">联系产品支持</a>
     </div>
   </div>
-</section>
+</aside>

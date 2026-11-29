@@ -2,6 +2,10 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
+import { retiredPages } from './src/lib/retired.ts';
+
+let buildDirectory = new URL('./dist/', import.meta.url);
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,9 +23,21 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [
+    {
+      name: 'sitemap-output-directory',
+      hooks: { 'astro:build:done': ({ dir }) => { buildDirectory = dir; } },
+    },
     sitemap({
       i18n: undefined,
-      filter: (url) => !new URL(url).pathname.startsWith('/blog/tags/'),
+      filter: (url) => {
+        const path = new URL(url).pathname.replace(/\/?$/, '/');
+        // Tag hubs with multiple articles are indexable; match their rendered robots policy.
+        if (path.startsWith('/blog/tags/')) {
+          const html = readFileSync(new URL('.' + path + 'index.html', buildDirectory), 'utf8');
+          return !html.includes('name="robots" content="noindex,');
+        }
+        return !retiredPages.some((page) => page.path === path);
+      },
       changefreq: 'weekly',
       priority: 0.7,
       // 按页型分配权重，给搜索引擎更清晰的抓取与重要性信号
@@ -38,12 +54,14 @@ export default defineConfig({
           item.changefreq = 'weekly';
         } else if (
           path.startsWith('/guides/') ||
-          path.startsWith('/services/') ||
           path.startsWith('/products/')
         ) {
-          // 支柱指南 / 服务 / 产品详情页（核心转化与权重页）
+          // 技术指南与软件产品页
           item.priority = 0.9;
           item.changefreq = 'monthly';
+        } else if (path.startsWith('/services/')) {
+          item.priority = 0.5;
+          item.changefreq = 'yearly';
         } else if (path.startsWith('/blog/') || path.startsWith('/cases/')) {
           item.priority = 0.7;
           item.changefreq = 'monthly';

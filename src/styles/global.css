@@ -139,3 +139,13 @@ body {
 .prose th { background: var(--color-brand-50); font-weight: 600; color: #0f172a; }
 .prose img { border-radius: 0.75rem; margin: 1.6em 0; }
 .prose h2 + p, .prose h3 + p { margin-top: 0.6em; }
+
+.catalog-shell { width:min(100% - 2.25rem,76rem); margin-inline:auto; }
+.catalog-intro { display:grid; grid-template-columns:auto minmax(17rem,29rem); justify-content:space-between; align-items:end; gap:2rem; padding:clamp(2.7rem,6vw,5.8rem) 0 clamp(1.8rem,3.5vw,3.1rem); }
+.catalog-intro h1 { color:#102e26; font-size:clamp(2.3rem,4.9vw,4.6rem); font-weight:650; line-height:1.16; letter-spacing:-.06em; }
+.catalog-intro p { color:#48594f; line-height:1.85; max-width:34em; }
+.action-link { display:inline-flex; align-items:center; gap:.4rem; width:fit-content; color:#155b3d; font-weight:650; text-underline-offset:.24em; }
+.action-link:hover { text-decoration:underline; }
+:focus-visible { outline:3px solid #257b59; outline-offset:3px; }
+@media(max-width:800px) { .catalog-intro { grid-template-columns:1fr; gap:.9rem; } }
+@media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} }

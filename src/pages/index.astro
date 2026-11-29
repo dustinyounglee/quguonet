@@ -1,223 +1,32 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedProducts from '../components/FeaturedProducts.astro';
+import IoTBrand from '../components/IoTBrand.astro';
 import Icon from '../components/Icon.astro';
-import ProductCard from '../components/ProductCard.astro';
-import CaseCard from '../components/CaseCard.astro';
-import ClientWall from '../components/ClientWall.astro';
-import Mockup from '../components/Mockup.astro';
-import FAQ from '../components/FAQ.astro';
-import CTASection from '../components/CTASection.astro';
-import { SITE, STATS } from '../lib/site';
+import { SITE } from '../lib/site';
 
-const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
-const featuredProducts = products.filter((p) => p.data.featured).slice(0, 3);
-
-const cases = (await getCollection('cases', (c) => !c.data.draft))
-  .sort((a, b) => a.data.order - b.data.order || +b.data.pubDate - +a.data.pubDate)
-  .slice(0, 3);
-
-const valueProps = [
-  { icon: 'layers', title: '开箱即用，快速上线', desc: '标准 AI 产品无需漫长开发，最快一周接入，直接在业务场景里跑起来。' },
-  { icon: 'shield', title: '国产合规 · 私有化', desc: '支持 DeepSeek 等国产大模型与本地 / 私有云部署，数据不出域，满足等保合规。' },
-  { icon: 'rocket', title: '持续迭代，按需扩展', desc: '产品随大模型能力持续升级，场景扩展灵活——不绑死在一次交付里。' },
-  { icon: 'target', title: '13 年工程沉淀', desc: '十余年企业服务经验，懂业务也懂落地，不为「上 AI」而上 AI。' },
-];
-
-const whyUs = [
-  { icon: 'compass', title: '十三年行业落地经验', desc: `成立于 ${SITE.founded} 年，累计服务 ${SITE.enterprisesServed}+ 家企业，跨制造、能源、教育等行业。` },
-  { icon: 'cube', title: '产品 + 定制双重能力', desc: '既有成熟 AI 产品快速起步，也能从零定制智能体与应用。' },
-  { icon: 'users', title: '本地化服务与响应', desc: '扎根佛山 · 大湾区，沟通顺畅、响应及时、可上门。' },
-  { icon: 'cog', title: '可持续运维迭代', desc: '不止于交付，提供长期运维、效果优化与能力扩展。' },
-];
-
-const process = [
-  { step: '免费咨询诊断', desc: '梳理场景与目标，评估可行性与 ROI。' },
-  { step: '方案与报价', desc: '架构设计、技术选型与明确报价。' },
-  { step: 'POC 原型', desc: '2–3 周验证核心价值与效果。' },
-  { step: '开发集成', desc: '对接系统与数据，工程化落地。' },
-  { step: '测试上线', desc: '评测、压测与灰度上线。' },
-  { step: '运维迭代', desc: '持续优化，扩展更多场景。' },
-];
-
-const faqs = [
-  { q: '你们有现成产品，还是都要定制？', a: '都有。我们提供开箱即用的 AI 产品（图像视频工作流、一键生图、智能开发 Agent、电商数据分析等），多数客户从标准产品快速起步，再按需定制扩展；也可从零做完全定制开发。' },
-  { q: '开发一个 AI 项目大概需要多久、多少钱？', a: '标准产品接入通常 1–2 周即可上线；定制项目轻量场景 4–8 周、5–15 万元起，含多系统集成或私有化部署的更高。我们提供一次免费咨询帮你界定范围并给出明确报价。' },
-  { q: '我们数据敏感，可以私有化部署吗？', a: '可以。支持本地 / 私有云部署与 DeepSeek 等国产大模型，数据不出域，并可配合等保三级做权限隔离与审计。' },
-  { q: '能对接我们现有的系统吗？', a: '可以。通过标准 API 与 Function Calling / MCP，方案能对接 ERP、CRM、OA、工单等现有系统，避免推倒重建。' },
-  { q: '不确定 AI 能不能解决我们的问题怎么办？', a: '先从一次免费咨询开始。我们会评估你的场景是否适合用 AI、预期价值多大，必要时用低成本 POC 先验证，再决定是否扩大投入。' },
+const resources = [
+  { title: '商品照转短片', desc: '用 Relayme 制作新品场景图，再从选定的画面生成视频。', href: '/cases/relayme-content-factory/' },
+  { title: '多语言询盘处理', desc: '从英文询价邮件中整理采购数量、报价需求与待确认的交期。', href: '/cases/foreign-trade-email-inquiry/' },
+  { title: '关于趣果', desc: '从佛山顺德起步，了解我们的软件开发经历与旗下品牌。', href: '/about/' },
 ];
 ---
-<BaseLayout title="企业 AI Agent 开发 · 大模型落地服务商" description={SITE.description} keywords="AI Agent 开发公司, 智能体开发, 企业 AI 应用定制, AI 智能客服, 大模型应用开发, 佛山 AI 开发公司">
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-white">
-    <div class="absolute inset-0 bg-grid opacity-70"></div>
-    <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-200/30 blur-3xl"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 bg-brand-100 px-3 py-1 rounded-full">
-            <Icon name="sparkles" size={14} /> 专注企业 AI 应用与大模型落地
-          </span>
-          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1]">
-            让 AI 在企业里<br /><span class="text-brand-gradient">真正落地</span>
-          </h1>
-          <p class="mt-6 text-lg text-slate-600 max-w-xl leading-relaxed">
-            AI Agent 开发 · 企业 AI 应用 · 大模型落地。从开箱即用的 AI 产品到深度定制，趣果科技帮你把大模型变成真正可用的业务系统。
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/products/" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-brand-500/20">
-              查看 AI 产品 <Icon name="arrow-right" size={18} />
-            </a>
-            <a href="/contact/" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3.5 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
-              定制开发咨询
-            </a>
-          </div>
-          <dl class="mt-12 grid grid-cols-4 gap-4 max-w-lg">
-            {STATS.map((s) => (
-              <div>
-                <dt class="text-2xl sm:text-3xl font-bold text-slate-900">{s.value}<span class="text-brand-500">{s.suffix}</span></dt>
-                <dd class="text-xs text-slate-400 mt-1">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <!-- Hero 产品 mockup -->
-        <div class="relative">
-          <div class="absolute -inset-4 bg-brand-gradient opacity-10 blur-2xl rounded-full"></div>
-          <Mockup kind="workflow" class="relative" />
-          <div class="hidden sm:block absolute -bottom-5 -left-5 w-44">
-            <div class="rounded-xl bg-white shadow-xl ring-1 ring-slate-900/5 p-3 flex items-center gap-2.5">
-              <span class="h-9 w-9 rounded-lg bg-brand-50 text-brand-600 grid place-items-center shrink-0"><Icon name="chart" size={18} /></span>
-              <div><div class="text-xs font-bold text-slate-800">效率提升 5×</div><div class="text-[10px] text-slate-400">AI 工作流自动执行</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <ClientWall />
-
-  <!-- AI 产品专区 -->
-  <section class="bg-slate-50/70 border-y border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div class="flex items-end justify-between flex-wrap gap-4 mb-12">
-        <div>
-          <span class="text-sm font-semibold text-brand-600">AI 产品</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">开箱即用的企业 AI 产品</h2>
-          <p class="mt-3 text-slate-500 max-w-xl">从图像视频工作流、一键生图、智能开发到电商数据分析，覆盖企业高频 AI 场景，直接上手、按需扩展。</p>
-        </div>
-        <a href="/products/" class="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:gap-2.5 transition-all">全部产品 <Icon name="arrow-right" size={16} /></a>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featuredProducts.map((p) => (
-          <ProductCard href={`/products/${p.data.slug}/`} name={p.data.shortName} tagline={p.data.tagline} category={p.data.category} icon={p.data.icon} mockup={p.data.mockup} />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 核心价值主张 -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <div class="text-center max-w-2xl mx-auto">
-      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">为什么选趣果科技</h2>
-      <p class="mt-4 text-slate-500">十三年工程沉淀，把 AI 产品做成企业真正用得上的工具。</p>
-    </div>
-    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {valueProps.map((v) => (
-        <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-[var(--shadow-card)]">
-          <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white mb-4"><Icon name={v.icon} size={24} /></span>
-          <h3 class="font-bold text-slate-900">{v.title}</h3>
-          <p class="mt-2 text-sm text-slate-500 leading-relaxed">{v.desc}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- 定制开发 callout -->
-  <section class="border-y border-slate-100 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="rounded-2xl bg-slate-50 border border-slate-100 p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center gap-8">
-        <div class="flex-1">
-          <span class="text-sm font-semibold text-brand-600">定制开发</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">标准产品满足不了你的场景？</h2>
-          <p class="mt-3 text-slate-500 leading-relaxed max-w-xl">我们也提供 AI Agent、大模型应用与 RAG 知识库的定制开发——从 POC 到上线，全栈交付。</p>
-          <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-slate-500">
-            {['AI Agent 定制', 'LLM 应用开发', 'RAG 知识库', '私有化部署', '系统集成'].map((tag) => (
-              <li class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-brand-400 shrink-0"></span>{tag}</li>
-            ))}
-          </ul>
-        </div>
-        <a href="/contact/" class="shrink-0 inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-brand-500/20 whitespace-nowrap">
-          咨询定制方案 <Icon name="arrow-right" size={18} />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 为什么选我们（信任） -->
-  <section class="bg-slate-900 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">把 AI 项目的不确定，<br />变成可控的交付</h2>
-          <p class="mt-4 text-slate-300 leading-relaxed max-w-md">十三年工程沉淀 + 产品与定制双重能力，从第一次咨询到长期运维，陪你把价值跑出来。</p>
-          <a href="/about/" class="mt-8 inline-flex items-center gap-2 text-white font-medium ring-1 ring-white/30 px-5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">了解我们的方法 <Icon name="arrow-right" size={16} /></a>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-5">
-          {whyUs.map((w) => (
-            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
-              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-white mb-4"><Icon name={w.icon} size={22} /></span>
-              <h3 class="font-bold">{w.title}</h3>
-              <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">{w.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 客户案例 -->
-  {cases.length > 0 && (
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div class="flex items-end justify-between flex-wrap gap-4 mb-12">
-        <div>
-          <span class="text-sm font-semibold text-brand-600">客户案例</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">AI 产品应用场景</h2>
-        </div>
-        <a href="/cases/" class="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:gap-2.5 transition-all">查看全部案例 <Icon name="arrow-right" size={16} /></a>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {cases.map((c) => (
-          <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
-        ))}
+<BaseLayout title="Relayme 视觉 AI 工作流与趣果私邮企业邮箱" description={SITE.description}>
+  <div class="catalog-shell">
+    <header class="catalog-intro">
+      <h1>视觉创作与企业邮件</h1>
+      <p>趣果科技为创作者和外贸团队开发标准软件。用 Relayme 制作图片和视频，用趣果私邮读懂询盘、起草回复。</p>
+    </header>
+    <FeaturedProducts />
+    <div class="my-10 md:my-14"><IoTBrand /></div>
+    <section class="pb-16">
+      <h2 class="text-2xl font-semibold tracking-tight">产品与使用指南</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        {resources.map(item => <a class="group border-t border-slate-200 py-5" href={item.href}>
+          <span class="flex items-center justify-between gap-3 font-semibold text-emerald-950">{item.title}<Icon name="arrow-right" size={17}/></span>
+          <p class="mt-2 text-sm leading-6 text-slate-600 group-hover:text-slate-900">{item.desc}</p>
+        </a>)}
       </div>
     </section>
-  )}
-
-  <!-- 交付流程 -->
-  <section class="bg-slate-50/70 border-y border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">清晰可控的合作流程</h2>
-        <p class="mt-4 text-slate-500">六步把想法变成上线系统，每一步你都看得见。</p>
-      </div>
-      <ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {process.map((p, i) => (
-          <li class="relative rounded-2xl bg-white border border-slate-100 p-6 shadow-[var(--shadow-card)]">
-            <span class="absolute -top-3 -left-1 text-5xl font-bold text-brand-100 select-none">{i + 1}</span>
-            <div class="relative">
-              <h3 class="font-bold text-slate-900">{p.step}</h3>
-              <p class="mt-2 text-sm text-slate-500 leading-relaxed">{p.desc}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <FAQ faqs={faqs} />
-  <CTASection />
+  </div>
 </BaseLayout>

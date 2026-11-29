@@ -1,70 +1,72 @@
 {
   "slug": "relayme",
-  "offers": [
-    { "name": "永久免费方案", "price": 0, "priceCurrency": "USD" },
-    { "name": "入门月付套餐（20,000 积分）", "price": 19, "priceCurrency": "USD" }
-  ],
-  "name": "Relayme 工作流",
-  "shortName": "Relayme 工作流",
+  "name": "Relayme 视觉 AI 工作流",
+  "shortName": "Relayme",
   "order": 1,
   "icon": "layers",
-  "category": "AIGC / 图像视频工作流",
+  "category": "视觉 AI 工作流",
   "mockup": "workflow",
   "featured": true,
-  "externalUrl": "https://relayme.ai",
-  "externalLabel": "免费体验 relayme.ai",
-  "tagline": "一条无代码工作流生成 AI 影片与图片——创作 · 自动化 · 启发。",
-  "summary": "趣果科技核心产品。拖拽连接 Veo、Sora、Kling 等顶级模型，把创意描述变成可复用的工作流，批量产出专业级图像与视频。",
-  "heroAnswer": "Relayme 是一个无代码 AI 内容生产平台，把 Veo、Sora、Kling、Imagen、GPT、Gemini 等顶级模型整合进同一条可视化工作流。你只需描述想法，Relayme 负责生成、提升清晰度并交付专业影片与图片——无需编程，无需多工具切换，是趣果科技的核心自研产品。",
-  "keywords": "AI 工作流, 图像生成工作流, AI 视频生成, AIGC 工作流, Relayme, Sora, Kling, 无代码 AI",
-  "stats": [
-    { "value": "50,000+", "label": "满意创作者" },
-    { "value": "200,000+", "label": "已构建工作流" },
-    { "value": "1,000,000+", "label": "影片与图片生成" },
-    { "value": "150+", "label": "覆盖国家和地区" }
+  "externalUrl": "https://relayme.cn",
+  "externalLabel": "进入国内版",
+  "additionalLinks": [
+    {
+      "label": "进入国际版",
+      "href": "https://relayme.ai"
+    }
   ],
+  "tagline": "从一张商品照，做出一组图片和一支短片。",
+  "summary": "Relayme 是趣果科技的视觉 AI 工作流产品。创作者在画布上连接图像与视频生成步骤，选定画面后继续扩图或制作短片，并为下一款商品复用流程。",
+  "heroAnswer": "上传商品参考图，在画布上生成候选画面。选定一张后继续扩图、提升分辨率或生成视频。保存流程，下次换一张参考图即可继续创作。",
+  "keywords": "Relayme, 视觉 AI 工作流, AI 商品图, 商品图转视频",
   "gallery": [
-    { "src": "/images/products/relayme/showcase-serum.webp", "alt": "Relayme 生成的电影感护肤广告片" },
-    { "src": "/images/products/relayme/showcase-studio.webp", "alt": "Relayme 生成的影棚级产品图" },
-    { "src": "/images/products/relayme/showcase-fashion.webp", "alt": "Relayme 生成的 AI 时尚肖像" },
-    { "src": "/images/products/relayme/showcase-perfume.webp", "alt": "Relayme 生成的产品主视觉" }
-  ],
-  "highlights": [
-    { "title": "无代码工作流构建", "desc": "拖拽连接 AI 模型节点，无需任何编程基础，数分钟搭建可复用的内容生产流水线。", "icon": "layers" },
-    { "title": "顶级模型一键集成", "desc": "Veo、Sora、Kling、Imagen、GPT、Gemini——在同一个工作流中自由切换或组合，统一登入、统一计费。", "icon": "cube" },
-    { "title": "AI 视频生成", "desc": "从文字或图片创建电影感影片，支持多种时长、比例与风格，直接导出至抖音、TikTok 等平台。", "icon": "bolt" },
-    { "title": "专业级图像生成", "desc": "电商产品摄影、时尚肖像、品牌视觉——把想法变成任意风格、任意比例的专业级图片。", "icon": "target" },
-    { "title": "4K 清晰度提升", "desc": "生成后一键提升至 4K 分辨率，保证商业交付所需的画质标准。", "icon": "sparkles" },
-    { "title": "批量自动产出", "desc": "一次配置，批量跑图跑视频，告别逐张手工生成，大幅降低内容生产边际成本。", "icon": "cog" }
+    {
+      "src": "/images/products/relayme/showcase-serum.webp",
+      "alt": "商品包装与瓶身的重复构图"
+    },
+    {
+      "src": "/images/products/relayme/showcase-studio.webp",
+      "alt": "山间摄影师与云海的户外场景"
+    },
+    {
+      "src": "/images/products/relayme/showcase-fashion.webp",
+      "alt": "时装造型与绿色背景"
+    },
+    {
+      "src": "/images/products/relayme/showcase-perfume.webp",
+      "alt": "蓝绿色光影中的香水瓶"
+    }
   ],
   "features": [
-    { "title": "可视化节点画布", "desc": "拖拽编排生成、编辑、合成等节点，流程一目了然。" },
-    { "title": "文生图 / 图生图 / 图生视频", "desc": "覆盖主流 AIGC 生成链路，支持多种输入组合。" },
-    { "title": "多模型自由组合", "desc": "Veo、Sora、Kling、Imagen、GPT、Gemini 按需拼装，不绑定单一模型。" },
-    { "title": "预设工作流模板", "desc": "开箱即用的电商、时尚、广告等场景模板，快速启动。" },
-    { "title": "批量任务队列", "desc": "批量提交、并发执行与进度管理，规模化生产。" },
-    { "title": "4K 超分辨率", "desc": "一键将生成内容提升至 4K，满足商业交付标准。" },
-    { "title": "社交平台直接导出", "desc": "支持 MP4、多图片格式，可直接导出至抖音、TikTok 等平台。" },
-    { "title": "API 与业务集成", "desc": "开放 API，把工作流以接口形式嵌入你的业务系统。" },
-    { "title": "团队协作与模板共享", "desc": "多人协作、工作流共享，团队规模化生产内容。" },
-    { "title": "素材与版本管理", "desc": "集中管理输入素材与产出版本，方便复盘与迭代。" }
+    {
+      "title": "把步骤连成工作流",
+      "desc": "连接文字、参考图和生成节点，保留每一步的输入与输出。"
+    },
+    {
+      "title": "选好画面再做视频",
+      "desc": "先对照原图检查外形、颜色和标签，再将选中的画面送入后续节点。"
+    },
+    {
+      "title": "适配不同画幅",
+      "desc": "延展构图或提升分辨率，准备不同版位的营销素材。"
+    },
+    {
+      "title": "复用创作流程",
+      "desc": "为同一系列的下一款商品替换输入，沿用已经调好的创作步骤。"
+    }
   ],
-  "scenarios": [
-    "电商主图 / 详情视频批量制作",
-    "品牌广告片与营销素材",
-    "短视频内容规模化生产",
-    "时尚 / 肖像 AI 摄影",
-    "产品主视觉与场景图",
-    "教育与讲解类视频"
-  ],
-  "pricingNote": "Relayme 提供永久免费方案（无需信用卡），付费套餐从 $19/月起（20,000 积分），支持微信支付与支付宝。企业用户可咨询私有化部署与专属定制版。",
+  "pricingNote": "国际版提供按量充值和可选订阅。生成前可查看积分预估，各版本支持的模型、额度与价格以对应站点为准。",
   "faqs": [
-    { "q": "Relayme 和单纯用某个 AI 绘图工具有什么区别？", "a": "单个工具只解决一步；Relayme 把 Veo、Sora、Kling 等多步生成与处理编排成可复用的工作流，并支持批量执行，适合规模化、稳定地生产图像与视频内容。" },
-    { "q": "不懂编程也能用吗？", "a": "完全可以。Relayme 是无代码平台，拖拽节点即可搭建工作流，无需任何编程基础。注册后可直接使用预设模板快速启动。" },
-    { "q": "支持哪些 AI 模型？", "a": "目前集成 Veo、Sora、Kling、Imagen、GPT、Gemini 等主流模型，并持续接入更多。企业版支持接入自有或私有模型。" },
-    { "q": "可以私有化部署吗？", "a": "支持。企业定制版可私有部署，满足数据与素材安全要求，欢迎预约演示了解详情。" },
-    { "q": "如何开始使用？", "a": "访问 relayme.ai 注册即可免费使用，无需信用卡。企业定制或私有部署请通过趣果科技预约演示。" }
+    {
+      "q": "Relayme 国内版和国际版分别在哪里？",
+      "a": "国内版是 relayme.cn，国际版是 relayme.ai，两者都是趣果科技的视觉 AI 工作流产品。"
+    },
+    {
+      "q": "如何把商品图做成短片？",
+      "a": "在画布中接入参考图，选定画面作为视频首帧，设置动作与时长后生成。发布前核对商品外形、文字和色彩。"
+    }
   ],
-  "relatedServices": ["ai-app", "ai-agent"],
-  "relatedCases": ["relayme-content-factory"]
+  "relatedCases": [
+    "relayme-content-factory"
+  ]
 }
