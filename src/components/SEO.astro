@@ -37,7 +37,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
 {keywords && <meta name="keywords" content={keywords} />}
 <meta
   name="robots"
-  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+  content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
 />
 <link rel="canonical" href={canonicalUrl} />
 

@@ -130,6 +130,7 @@ export function productSchema(opts: {
   description: string;
   url: string;
   category?: string;
+  offers?: { name: string; price: number; priceCurrency: string }[];
 }) {
   return {
     '@context': 'https://schema.org',
@@ -140,7 +141,7 @@ export function productSchema(opts: {
     applicationCategory: opts.category ?? 'BusinessApplication',
     operatingSystem: 'Web',
     provider: { '@id': ORG_ID },
-    offers: { '@type': 'Offer', priceCurrency: 'CNY', price: '0', description: '按需定制报价，提供免费咨询' },
+    offers: opts.offers?.map((offer) => ({ '@type': 'Offer', ...offer })),
   };
 }
 

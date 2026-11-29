@@ -1,0 +1,39 @@
+name: Build and publish the website
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    container: node:22-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the static site
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+          test -s dist/llms.txt
+          test -s dist/sitemap-0.xml
+      - name: Publish to the website host
+        if: github.ref == 'refs/heads/main'
+        env:
+          DEPLOY_KEY: ${{ secrets.WEBSITE_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ vars.WEBSITE_DEPLOY_HOST }}
+          KNOWN_HOSTS: ${{ vars.WEBSITE_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_KEY:?Missing website deployment key}" "${DEPLOY_HOST:?Missing deployment host}" "${KNOWN_HOSTS:?Missing pinned host key}"
+          key_dir=$(mktemp -d)
+          trap 'rm -rf -- "$key_dir"' EXIT
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$key_dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$key_dir/known_hosts"
+          unset DEPLOY_KEY
+          tar -C dist -czf "$key_dir/site.tgz" .
+          digest=$(sha256sum "$key_dir/site.tgz" | cut -d' ' -f1)
+          ssh -T -i "$key_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$key_dir/known_hosts" \
+            "quguonet-publish@$DEPLOY_HOST" "publish $GITHUB_RUN_ID $GITHUB_SHA $digest" < "$key_dir/site.tgz"

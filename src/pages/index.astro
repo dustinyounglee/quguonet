@@ -25,7 +25,7 @@ const valueProps = [
 ];
 
 const whyUs = [
-  { icon: 'compass', title: '十三年行业落地经验', desc: '成立于 2013 年，累计服务 300+ 企业，跨制造、能源、教育等行业。' },
+  { icon: 'compass', title: '十三年行业落地经验', desc: `成立于 ${SITE.founded} 年，累计服务 ${SITE.enterprisesServed}+ 家企业，跨制造、能源、教育等行业。` },
   { icon: 'cube', title: '产品 + 定制双重能力', desc: '既有成熟 AI 产品快速起步，也能从零定制智能体与应用。' },
   { icon: 'users', title: '本地化服务与响应', desc: '扎根佛山 · 大湾区，沟通顺畅、响应及时、可上门。' },
   { icon: 'cog', title: '可持续运维迭代', desc: '不止于交付，提供长期运维、效果优化与能力扩展。' },
@@ -66,10 +66,10 @@ const faqs = [
             AI Agent 开发 · 企业 AI 应用 · 大模型落地。从开箱即用的 AI 产品到深度定制，趣果科技帮你把大模型变成真正可用的业务系统。
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/products" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-brand-500/20">
+            <a href="/products/" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-brand-500/20">
               查看 AI 产品 <Icon name="arrow-right" size={18} />
             </a>
-            <a href="/contact" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3.5 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
+            <a href="/contact/" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3.5 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
               定制开发咨询
             </a>
           </div>
@@ -109,11 +109,11 @@ const faqs = [
           <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">开箱即用的企业 AI 产品</h2>
           <p class="mt-3 text-slate-500 max-w-xl">从图像视频工作流、一键生图、智能开发到电商数据分析，覆盖企业高频 AI 场景，直接上手、按需扩展。</p>
         </div>
-        <a href="/products" class="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:gap-2.5 transition-all">全部产品 <Icon name="arrow-right" size={16} /></a>
+        <a href="/products/" class="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:gap-2.5 transition-all">全部产品 <Icon name="arrow-right" size={16} /></a>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {featuredProducts.map((p) => (
-          <ProductCard href={`/products/${p.data.slug}`} name={p.data.shortName} tagline={p.data.tagline} category={p.data.category} icon={p.data.icon} mockup={p.data.mockup} />
+          <ProductCard href={`/products/${p.data.slug}/`} name={p.data.shortName} tagline={p.data.tagline} category={p.data.category} icon={p.data.icon} mockup={p.data.mockup} />
         ))}
       </div>
     </div>
@@ -150,7 +150,7 @@ const faqs = [
             ))}
           </ul>
         </div>
-        <a href="/contact" class="shrink-0 inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-brand-500/20 whitespace-nowrap">
+        <a href="/contact/" class="shrink-0 inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-brand-500/20 whitespace-nowrap">
           咨询定制方案 <Icon name="arrow-right" size={18} />
         </a>
       </div>
@@ -164,7 +164,7 @@ const faqs = [
         <div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">把 AI 项目的不确定，<br />变成可控的交付</h2>
           <p class="mt-4 text-slate-300 leading-relaxed max-w-md">十三年工程沉淀 + 产品与定制双重能力，从第一次咨询到长期运维，陪你把价值跑出来。</p>
-          <a href="/about" class="mt-8 inline-flex items-center gap-2 text-white font-medium ring-1 ring-white/30 px-5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">了解我们的方法 <Icon name="arrow-right" size={16} /></a>
+          <a href="/about/" class="mt-8 inline-flex items-center gap-2 text-white font-medium ring-1 ring-white/30 px-5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">了解我们的方法 <Icon name="arrow-right" size={16} /></a>
         </div>
         <div class="grid sm:grid-cols-2 gap-5">
           {whyUs.map((w) => (
@@ -185,13 +185,13 @@ const faqs = [
       <div class="flex items-end justify-between flex-wrap gap-4 mb-12">
         <div>
           <span class="text-sm font-semibold text-brand-600">客户案例</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">真实落地，量化成果</h2>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">AI 产品应用场景</h2>
         </div>
-        <a href="/cases" class="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:gap-2.5 transition-all">查看全部案例 <Icon name="arrow-right" size={16} /></a>
+        <a href="/cases/" class="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:gap-2.5 transition-all">查看全部案例 <Icon name="arrow-right" size={16} /></a>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {cases.map((c) => (
-          <CaseCard href={`/cases/${c.id}`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
+          <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
         ))}
       </div>
     </section>

@@ -11,15 +11,15 @@ const cases = (await getCollection('cases', (c) => !c.data.draft)).sort(
 );
 ---
 <BaseLayout
-  title="客户案例 · 真实 AI 产品落地实例"
-  description="趣果科技客户案例：Relayme 图像视频工作流、Jobs123 电商出图、智能开发 Agent、小红书自动化运营、亚马逊数据分析助手等真实 AI 产品的落地实例与量化成果。"
+  title="AI 产品应用场景与案例"
+  description="趣果科技客户案例：Relayme 图像视频工作流、Jobs123 电商出图、智能开发 Agent、小红书自动化运营、亚马逊数据分析助手等产品的应用示例、实施步骤与示意数据。"
   keywords="AI 产品案例, AIGC 工作流案例, 电商 AI 出图案例, 亚马逊数据分析案例, 小红书自动化运营案例, AI 编程 Agent 案例"
 >
   <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
-      <Breadcrumbs items={[{ name: '客户案例', url: '/cases' }]} />
+      <Breadcrumbs items={[{ name: '客户案例', url: '/cases/' }]} />
       <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">客户案例</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">真实落地、量化成果。看看我们的 AI 产品如何在品牌营销、电商、跨境与研发等场景里跑出成果。</p>
+      <p class="mt-4 text-lg text-slate-600 max-w-2xl">了解品牌营销、电商、跨境与研发团队如何应用 AI。标有“场景示例”的案例使用示意数据说明方案。</p>
     </div>
   </section>
 
@@ -27,13 +27,13 @@ const cases = (await getCollection('cases', (c) => !c.data.draft)).sort(
     {cases.length > 0 ? (
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {cases.map((c) => (
-          <CaseCard href={`/cases/${c.id}`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
+          <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
         ))}
       </div>
     ) : (
       <div class="rounded-2xl border border-dashed border-slate-200 p-12 text-center">
         <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4"><Icon name="layers" size={24} /></span>
-        <p class="text-slate-500">案例整理中，欢迎<a href="/contact" class="text-brand-700 font-medium">联系我们</a>获取与你行业相关的落地参考。</p>
+        <p class="text-slate-500">案例整理中，欢迎<a href="/contact/" class="text-brand-700 font-medium">联系我们</a>获取与你行业相关的落地参考。</p>
       </div>
     )}
   </section>

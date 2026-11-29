@@ -1,18 +1,18 @@
 ---
-title: Relayme 工作流：把品牌广告片产能拉满的 AI 内容工厂
+title: 场景示例｜Relayme 工作流：把品牌广告片产能拉满的 AI 内容工厂
 client: 某美妆个护品牌
 industry: 品牌 / 营销
-summary: 用趣果科技自研的 Relayme 无代码工作流，把 Veo、Sora、Kling 等顶级模型编排成可复用的内容流水线，让某美妆品牌的广告短视频与产品主视觉批量产出、稳定交付。
+summary: 本示例说明如何用趣果科技自研的 Relayme 无代码工作流，把 Veo、Sora、Kling 等顶级模型编排成可复用的内容流水线，让某美妆品牌的广告短视频与产品主视觉批量产出、稳定交付。
 challenge: 该品牌需要持续产出广告短视频、产品主视觉与多平台营销素材，过去依赖外包拍摄加后期，单条周期长、成本高；自己用各类 AI 工具又分散在多个平台间反复切换，风格不统一、难以批量稳定生产，营销节奏经常被素材产能卡住。
 solution: 我们用 Relayme 工作流，把文生图、图生视频、4K 超分等环节编排成一条可复用的流水线，Veo、Sora、Kling、Imagen 等模型在同一画布中按需组合，配合预设模板与批量任务队列，一次配置批量出片，团队协作共享模板，把内容生产从「逐条手做」变成「流水线产出」。
 results:
-  - metric: 单条素材成本
+  - metric: 单条素材成本（示例）
     value: -70%
-  - metric: 出片周期
+  - metric: 出片周期（示例）
     value: 数天→数小时
-  - metric: 月内容产能
+  - metric: 月内容产能（示例）
     value: 5 倍
-  - metric: 覆盖投放平台
+  - metric: 覆盖投放平台（示例）
     value: "+6"
 stack: [Relayme 工作流, Veo / Sora / Kling, Imagen / GPT / Gemini, 4K 超分辨率, 批量任务队列, API 与业务集成]
 services: [ai-app, ai-agent]

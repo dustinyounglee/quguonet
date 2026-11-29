@@ -1,5 +1,9 @@
 {
   "slug": "relayme",
+  "offers": [
+    { "name": "永久免费方案", "price": 0, "priceCurrency": "USD" },
+    { "name": "入门月付套餐（20,000 积分）", "price": 19, "priceCurrency": "USD" }
+  ],
   "name": "Relayme 工作流",
   "shortName": "Relayme 工作流",
   "order": 1,

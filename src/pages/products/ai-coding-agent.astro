@@ -12,7 +12,7 @@ import { SITE } from '../../lib/site';
 
 const products = await getCollection('products');
 const product = products.find((p) => p.data.slug === 'ai-coding-agent')!.data;
-const url = new URL(`/products/${product.slug}`, SITE.url).href;
+const url = new URL(`/products/${product.slug}/`, SITE.url).href;
 
 // 落地案例：优先展示产品显式关联的案例，再用「服务标签匹配」补齐到 3 个
 const allCases = await getCollection('cases', (c) => !c.data.draft);
@@ -58,7 +58,7 @@ const CAPS = [
   <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-white border-b border-slate-100">
     <div class="absolute inset-0 bg-grid opacity-60 pointer-events-none"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
-      <Breadcrumbs items={[{ name: '产品', url: '/products' }, { name: product.shortName, url: `/products/${product.slug}` }]} />
+      <Breadcrumbs items={[{ name: '产品', url: '/products/' }, { name: product.shortName, url: `/products/${product.slug}/` }]} />
 
       <div class="mt-8 grid lg:grid-cols-2 gap-12 items-center">
         <!-- 左：文字 -->
@@ -92,10 +92,10 @@ const CAPS = [
           </ul>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/contact" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">
+            <a href="/contact/" class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">
               预约演示 <Icon name="arrow-right" size={18} />
             </a>
-            <a href="/contact" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
+            <a href="/contact/" class="inline-flex items-center gap-2 text-slate-700 font-medium px-6 py-3 rounded-xl ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors">
               获取报价
             </a>
           </div>
@@ -308,7 +308,7 @@ const CAPS = [
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">落地案例</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {relCases.map((c) => (
-            <CaseCard href={`/cases/${c.id}`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
+            <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
           ))}
         </div>
       </div>
@@ -335,7 +335,7 @@ const CAPS = [
     subtitle="预约一次演示，我们用你的真实需求现场跑给你看。"
   />
 
-  <JsonLd schema={productSchema({ name: product.name, description: product.summary, url, category: product.category })} />
+  <JsonLd schema={productSchema({ name: product.name, description: product.summary, url, category: product.category, offers: product.offers })} />
 </BaseLayout>
 
 <style>

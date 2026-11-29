@@ -10,12 +10,12 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
 ---
 <BaseLayout
   title="AI 产品 · 趣果科技自研 AI 应用矩阵"
-  description="趣果科技自研 AI 产品：Relayme 图像视频工作流、Jobs123 电商一键生图、智能开发 Agent、小红书自动化运营、亚马逊 AI 数据分析助手、AI 企业邮箱，开箱即用也可深度定制。"
+  description="了解趣果科技的 Relayme 图像视频工作流、Jobs123 电商生图、智能开发 Agent 等产品，以及规划中的外贸 AI 邮箱助手。"
   keywords="企业 AI 产品, AI 工作流, AI 编程智能体, 电商一键生图, 小红书自动化, 亚马逊数据分析"
 >
   <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
-      <Breadcrumbs items={[{ name: '产品', url: '/products' }]} />
+      <Breadcrumbs items={[{ name: '产品', url: '/products/' }]} />
       <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">AI 产品</h1>
       <p class="mt-4 text-lg text-slate-600 max-w-2xl">趣果科技自研的 AI 产品矩阵，从内容生产、电商视觉、智能开发到跨境电商数据分析。开箱即用，也可结合你的系统与数据深度定制。</p>
     </div>
@@ -25,7 +25,7 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
     {products.length > 0 ? (
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {products.map((p) => (
-          <ProductCard href={`/products/${p.data.slug}`} name={p.data.shortName} tagline={p.data.tagline} category={p.data.category} icon={p.data.icon} mockup={p.data.mockup} />
+          <ProductCard href={`/products/${p.data.slug}/`} name={p.data.shortName} tagline={p.data.tagline} category={p.data.category} icon={p.data.icon} mockup={p.data.mockup} />
         ))}
       </div>
     ) : (
@@ -33,7 +33,7 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
     )}
     <div class="mt-10 rounded-2xl bg-slate-50 border border-slate-100 p-6 flex items-start gap-4">
       <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 shrink-0"><Icon name="sparkles" size={20} /></span>
-      <p class="text-slate-600 text-sm leading-relaxed">没有完全匹配的产品？我们的 <a href="/services/ai-app" class="text-brand-700 font-medium">AI 应用定制</a> 团队可以按你的业务场景量身打造专属 AI 应用。</p>
+      <p class="text-slate-600 text-sm leading-relaxed">没有完全匹配的产品？我们的 <a href="/services/ai-app/" class="text-brand-700 font-medium">AI 应用定制</a> 团队可以按你的业务场景量身打造专属 AI 应用。</p>
     </div>
   </section>
 

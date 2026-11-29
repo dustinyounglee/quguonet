@@ -21,6 +21,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: undefined,
+      filter: (url) => !new URL(url).pathname.startsWith('/blog/tags/'),
       changefreq: 'weekly',
       priority: 0.7,
       // 按页型分配权重，给搜索引擎更清晰的抓取与重要性信号
@@ -43,9 +44,6 @@ export default defineConfig({
           // 支柱指南 / 服务 / 产品详情页（核心转化与权重页）
           item.priority = 0.9;
           item.changefreq = 'monthly';
-        } else if (path.startsWith('/blog/tags/')) {
-          item.priority = 0.4;
-          item.changefreq = 'weekly';
         } else if (path.startsWith('/blog/') || path.startsWith('/cases/')) {
           item.priority = 0.7;
           item.changefreq = 'monthly';

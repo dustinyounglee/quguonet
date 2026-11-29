@@ -16,7 +16,7 @@ const guides = (await getCollection('guides', (g) => !g.data.draft)).sort(
 >
   <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
-      <Breadcrumbs items={[{ name: '开发指南', url: '/guides' }]} />
+      <Breadcrumbs items={[{ name: '开发指南', url: '/guides/' }]} />
       <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">开发指南</h1>
       <p class="mt-4 text-lg text-slate-600 max-w-2xl">从原理到落地，把企业关心的 AI 话题讲清楚。这些是我们做项目时反复用到的方法论。</p>
     </div>
@@ -26,7 +26,7 @@ const guides = (await getCollection('guides', (g) => !g.data.draft)).sort(
     {guides.length > 0 ? (
       <div class="grid sm:grid-cols-2 gap-6">
         {guides.map((g) => (
-          <a href={`/guides/${g.id}`} class="group rounded-2xl border border-slate-100 bg-white p-7 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+          <a href={`/guides/${g.id}/`} class="group rounded-2xl border border-slate-100 bg-white p-7 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white mb-4"><Icon name="compass" size={24} /></span>
             <h2 class="text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors">{g.data.title}</h2>
             <p class="mt-2 text-sm text-slate-500 leading-relaxed line-clamp-3">{g.data.description}</p>

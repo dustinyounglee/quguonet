@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import ProductLayout from '../../layouts/ProductLayout.astro';
 
 export async function getStaticPaths() {
-  const products = await getCollection('products');
+  // The coding agent has its own page template at this route.
+  const products = await getCollection('products', (p) => p.data.slug !== 'ai-coding-agent');
   return products.map((p) => ({ params: { slug: p.data.slug }, props: { product: p.data } }));
 }
 const { product } = Astro.props;

@@ -17,7 +17,7 @@ const services = (await getCollection('services', (s) => s.data.kind === 'servic
 >
   <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
-      <Breadcrumbs items={[{ name: 'AI 服务', url: '/services' }]} />
+      <Breadcrumbs items={[{ name: 'AI 服务', url: '/services/' }]} />
       <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">AI 服务</h1>
       <p class="mt-4 text-lg text-slate-600 max-w-2xl">
         从 AI Agent 到大模型应用，趣果科技提供企业 AI 落地的全栈能力——咨询、开发、集成到上线运维，一站交付。
@@ -29,7 +29,7 @@ const services = (await getCollection('services', (s) => s.data.kind === 'servic
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {services.map((s) => (
         <ServiceCard
-          href={`/services/${s.data.slug}`}
+          href={`/services/${s.data.slug}/`}
           name={s.data.shortName}
           tagline={s.data.summary}
           icon={s.data.icon}

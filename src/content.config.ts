@@ -108,6 +108,8 @@ const products = defineCollection({
     // 产品自有官网（如 relayme.ai）；存在时渲染「访问官网」按钮
     externalUrl: z.string().optional(),
     externalLabel: z.string().optional(),
+    planned: z.boolean().default(false),
+    offers: z.array(z.object({ name: z.string(), price: z.number().nonnegative(), priceCurrency: z.string() })).optional(),
     stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
     highlights: z.array(z.object({ title: z.string(), desc: z.string(), icon: z.string().optional() })).default([]),

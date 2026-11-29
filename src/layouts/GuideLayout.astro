@@ -15,7 +15,7 @@ interface Props {
   headings?: { depth: number; slug: string; text: string }[];
 }
 const { guide, id, headings = [] } = Astro.props;
-const url = new URL(`/guides/${id}`, SITE.url).href;
+const url = new URL(`/guides/${id}/`, SITE.url).href;
 const toc = headings.filter((h) => h.depth === 2);
 
 const allServices = await getCollection('services');
@@ -28,7 +28,7 @@ const upd = (guide.updatedDate ?? guide.pubDate).toLocaleDateString('zh-CN', { y
   publishedTime={guide.pubDate.toISOString()} modifiedTime={(guide.updatedDate ?? guide.pubDate).toISOString()}>
   <section class="bg-gradient-to-b from-brand-50/60 to-white border-b border-slate-100">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-      <Breadcrumbs items={[{ name: '开发指南', url: '/guides' }, { name: guide.title, url: `/guides/${id}` }]} />
+      <Breadcrumbs items={[{ name: '开发指南', url: '/guides/' }, { name: guide.title, url: `/guides/${id}/` }]} />
       <span class="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 bg-brand-100 px-2.5 py-1 rounded-full">
         <Icon name="compass" size={14} /> 支柱指南
       </span>
@@ -64,7 +64,7 @@ const upd = (guide.updatedDate ?? guide.pubDate).toLocaleDateString('zh-CN', { y
         <p class="text-sm text-slate-500 mb-4">趣果科技提供与本主题相关的端到端服务：</p>
         <div class="flex flex-wrap gap-2.5">
           {relServices.map((s) => (
-            <a href={`/${s.data.kind === 'solution' ? 'solutions' : 'services'}/${s.data.slug}`}
+            <a href={`/${s.data.kind === 'solution' ? 'solutions' : 'services'}/${s.data.slug}/`}
               class="inline-flex items-center gap-1.5 bg-white text-brand-700 font-medium text-sm px-4 py-2 rounded-lg ring-1 ring-brand-200 hover:bg-brand-100 transition-colors">
               <Icon name={s.data.icon} size={16} /> {s.data.shortName}
             </a>
