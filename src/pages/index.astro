@@ -9,7 +9,7 @@ import CaseCard from '../components/CaseCard.astro';
 import FAQ from '../components/FAQ.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, STATS, IOT } from '../lib/site';
+import { SITE, STATS, IOT, MILESTONES } from '../lib/site';
 
 const allProducts = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const otherProducts = allProducts.filter((p) => !p.data.featured);
@@ -24,24 +24,24 @@ const guides = (await getCollection('guides', (g) => !g.data.draft))
 
 const pillars = [
   {
+    icon: 'award',
+    title: '国家高新 · 3 项发明专利与 33 项软著',
+    desc: '获评国家高新技术企业，拥有 2 项企业邮箱发明专利、1 项 ERP 发明专利及 33 项软件著作权，技术底座扎实可验证。',
+  },
+  {
     icon: 'layers',
-    title: '可控可复用的工作流',
-    desc: '无论是视觉生成还是外贸回复，关键节点均保留预览与人工把关，把 AI 变成稳定可重复的生产工具。',
+    title: '可控可复用的 AI 工作流',
+    desc: '融合小程序电商与音视频直播工程经验，Relayme 与趣果私邮均在关键节点保留预览与人工把关，稳定可重复生产。',
   },
   {
     icon: 'shield',
-    title: '在线云端与私有部署兼顾',
-    desc: 'Relayme 提供国内 / 国际双站即开即用；趣果私邮支持自有服务器与 NAS 私有部署及内网大模型运行。',
-  },
-  {
-    icon: 'compass',
-    title: '13 年工程与交付底色',
-    desc: `成立于 ${SITE.founded} 年，历年服务 ${SITE.enterprisesServed}+ 企业与 ${SITE.projectsDelivered}+ 项目，把扎实工程能力沉淀进每一款标准软件。`,
+    title: '云端在线与私有部署兼顾',
+    desc: '源于 ERP / IM 企业信息化与政企内网交付沉淀，趣果私邮支持自有服务器、NAS 私有部署及内网大模型运行。',
   },
   {
     icon: 'iot',
-    title: '软件与物联网双线协同',
-    desc: '同步运营 AI 标准软件与旗下趣果云物联网平台，佛山总部与香港团队持续提供产品维护与技术支持。',
+    title: '十三年工程与 IoT 双线稳健运营',
+    desc: `始于 ${SITE.founded} 年，历经企业软件、智慧园区与旗下趣果云物联网实战，佛山总部与香港团队持续提供产品迭代支持。`,
   },
 ];
 
@@ -79,8 +79,8 @@ const homeFaqs = [
         <!-- 左列：价值定位 + CTAs + 公司真实数据 -->
         <div class="lg:col-span-6">
           <span class="section-eyebrow">
-            <Icon name="sparkles" size={14} />
-            趣果科技 · 视觉 AI 工作流与企业邮箱软件
+            <Icon name="award" size={14} />
+            {SITE.qualification} · 始于 {SITE.founded} · 自研 AI 标准软件
           </span>
 
           <h1 class="mt-5 text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 leading-[1.14]">
@@ -303,7 +303,7 @@ const homeFaqs = [
     </div>
   </section>
 
-  <!-- ── 6. 工程底色与产品原则（深色视觉锚点） ── -->
+  <!-- ── 6. 工程底色与十三年演进（深色视觉锚点） ── -->
   <section class="relative overflow-hidden bg-slate-900 text-white py-16 sm:py-24">
     <div class="absolute inset-0 bg-grid-dark opacity-70 pointer-events-none"></div>
     <div class="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl pointer-events-none"></div>
@@ -312,28 +312,28 @@ const homeFaqs = [
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-5">
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300 bg-brand-500/15 border border-brand-400/25 px-3 py-1 rounded-full">
-            <Icon name="shield" size={13} /> 始于 2013 年 · 工程与产品主义
+            <Icon name="award" size={13} /> {SITE.qualification} · 始于 {SITE.founded} 年
           </span>
           <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
-            十三年企业软件底色，<br />
-            <span class="text-brand-400">把 AI 做得稳健好用</span>
+            十三年硬核技术沉淀，<br />
+            <span class="text-brand-400">2024 起全面押注 AI 软件</span>
           </h2>
           <p class="mt-4 text-slate-300 leading-relaxed">
-            趣果科技从广东佛山顺德起步，历年交付超过 2000 个软件与联网项目。我们把真实业务中反复验证过的能力，打磨成清晰、可控、长期迭代的标准软件产品。
+            从 2013 年企业软件定制与 ERP / IM 信息化起步，历经小程序电商、音视频直播、智慧园区与「趣果云」IoT 平台沉淀，累计服务 {SITE.enterprisesServed}+ 企业、交付 {SITE.projectsDelivered}+ 项目，拥有 <strong class="text-white">{SITE.inventionPatents} 项发明专利</strong>与 <strong class="text-white">{SITE.softwareCopyrights} 项软件著作权</strong>。2024 年起，我们将十余年工程底色全面汇聚至自研 AI 标准软件。
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a
               href="/about/"
               class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold text-sm px-5 py-3 rounded-xl hover:opacity-95 transition-opacity shadow-lg shadow-brand-500/20"
             >
-              了解趣果科技
+              了解十三年发展历程
               <Icon name="arrow-right" size={15} />
             </a>
             <a
-              href="/services/"
+              href="/about/#credentials"
               class="inline-flex items-center gap-2 text-slate-200 font-medium text-sm ring-1 ring-white/20 bg-white/5 px-5 py-3 rounded-xl hover:bg-white/10 transition-colors"
             >
-              查阅技术档案
+              查看专利与高新资质
             </a>
           </div>
         </div>
@@ -349,6 +349,47 @@ const homeFaqs = [
             </div>
           ))}
         </div>
+      </div>
+
+      <!-- 2013 → 2024 四阶段浓缩演进条 -->
+      <div class="mt-12 pt-10 border-t border-white/10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-300">
+            2013 → {SITE.aiPivotYear} 演进脉络 · 从企业工程到 AI 标准软件
+          </span>
+          <a href="/about/#history" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 hover:text-brand-300 transition-colors">
+            查看完整里程碑
+            <Icon name="arrow-right" size={13} />
+          </a>
+        </div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {MILESTONES.map((m) => (
+            <li class:list={[
+              'rounded-xl p-4 ring-1 transition-all',
+              m.highlight
+                ? 'bg-brand-500/15 ring-brand-400/45'
+                : 'bg-white/[0.03] ring-white/10',
+            ]}>
+              <div class="flex items-center justify-between gap-2">
+                <span class:list={[
+                  'text-[11px] font-bold px-2 py-0.5 rounded',
+                  m.highlight ? 'bg-brand-500 text-white' : 'bg-white/10 text-brand-300',
+                ]}>
+                  {m.period}
+                </span>
+                <span class="text-[11px] font-mono text-slate-500">{m.step}</span>
+              </div>
+              <div class="mt-2.5 text-sm font-semibold text-white leading-snug">{m.stage}</div>
+              <div class="mt-1.5 flex flex-wrap gap-1.5">
+                {m.tags.slice(0, 3).map((tag) => (
+                  <span class="text-[11px] text-slate-300/85 bg-white/[0.06] px-2 py-0.5 rounded">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>

@@ -8,7 +8,7 @@ export async function GET() {
     `- [${name}](${new URL(path, SITE.url).href}) ${summary}`;
   const sections = [
     `# ${SITE.name} (${SITE.nameEn})\n\n> ${SITE.description}`,
-    `${SITE.legalName}成立于 ${SITE.founded} 年，总部在广东佛山顺德。`,
+    `${SITE.legalName}成立于 ${SITE.founded} 年，总部位于广东佛山顺德并设有香港办公室，是${SITE.qualification}，累计拥有 ${SITE.inventionPatents} 项发明专利（2 项企业邮箱方向、1 项 ERP 方向）与 ${SITE.softwareCopyrights} 项软件著作权。历年服务 ${SITE.enterprisesServed}+ 企业、交付 ${SITE.projectsDelivered}+ 项目，深耕企业软件工程、ERP 与 IM 企业信息化、小程序电商、音视频直播、智慧园区及 IoT 物联网（旗下趣果云）；自 ${SITE.aiPivotYear} 年起全面押注自研 AI 标准软件产品。`,
     ['## 核心软件', ...products.filter(p => p.data.featured).flatMap(({data}) => [
       link(`/products/${data.slug}/`, data.name, data.summary),
       link(data.externalUrl!, data.shortName, data.externalLabel!),
