@@ -5,55 +5,126 @@ import Icon from '../components/Icon.astro';
 import { SITE, IOT } from '../lib/site';
 
 const channels = [
-  { icon: 'phone', label: '电话', value: SITE.phone, href: `tel:${SITE.phone}` },
-  { icon: 'mail', label: '邮箱', value: SITE.email, href: `mailto:${SITE.email}` },
+  { icon: 'phone', label: '咨询电话', value: SITE.phone, href: `tel:${SITE.phone}` },
+  { icon: 'mail', label: '支持邮箱', value: SITE.email, href: `mailto:${SITE.email}` },
   { icon: 'location', label: '佛山（总部）', value: SITE.address, href: null },
-  { icon: 'location', label: '香港', value: SITE.addressHK, href: null },
+  { icon: 'location', label: '香港办公室', value: SITE.addressHK, href: null },
   { icon: 'clock', label: '工作时间', value: SITE.hours, href: null },
+];
+
+const quickEntries = [
+  {
+    icon: 'layers',
+    title: 'Relayme 视觉 AI 工作流',
+    desc: '商品图与广告短片工作流，提供国内版与国际版入口。',
+    links: [
+      { label: '国内版 relayme.cn', href: 'https://relayme.cn', external: true },
+      { label: '国际版 relayme.ai', href: 'https://relayme.ai', external: true },
+    ],
+  },
+  {
+    icon: 'mail',
+    title: '趣果私邮 AI 企业邮箱',
+    desc: '外贸询盘处理、多语言回复与服务器 / NAS 私有部署。',
+    links: [
+      { label: '邮箱官网', href: 'https://quguo.email', external: true },
+      { label: '授权价格', href: 'https://quguo.email/pricing', external: true },
+    ],
+  },
+  {
+    icon: 'iot',
+    title: '趣果云物联网',
+    desc: '硬件联网电路板、云端设备管理与移动支付运营平台。',
+    links: [
+      { label: '进入趣果云官网', href: IOT.url, external: true },
+    ],
+  },
 ];
 ---
 <BaseLayout
   title="联系我们 · 产品与账户支持"
   description="联系趣果科技获取 Relayme、趣果私邮的软件使用、授权与部署支持，或查看趣果云物联网品牌的官方入口。"
 >
-  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-      <Breadcrumbs items={[{ name: '联系我们', url: '/contact/' }]} />
-      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">联系产品支持</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">有关软件使用、账户与授权的问题，请注明产品名称及遇到的情况。也可从<a class="action-link" href="/products/">产品目录</a>进入对应官网，物联网业务请前往<a class="action-link" href={IOT.url}>趣果云</a>。</p>
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+      <Breadcrumbs items={[{ name: '联系与支持', url: '/contact/' }]} />
+      <span class="mt-7 section-eyebrow">
+        <Icon name="wechat" size={14} /> 产品与账户支持
+      </span>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">联系趣果产品支持</h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        有关软件使用、团队授权、私有部署或账户问题，联系时请注明产品名称及遇到的情况。也可以直接通过下方快速入口前往对应产品官网。
+      </p>
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="grid lg:grid-cols-2 gap-8 items-start">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-14">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
       <!-- 企业微信：主入口 -->
-      <div class="rounded-3xl bg-brand-gradient p-8 sm:p-10 text-white text-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-grid opacity-40"></div>
+      <div class="lg:col-span-5 rounded-3xl bg-brand-gradient p-8 sm:p-10 text-white text-center relative overflow-hidden shadow-[0_24px_60px_-16px_rgba(31,166,89,0.45)]">
+        <div class="absolute inset-0 bg-grid opacity-35 pointer-events-none"></div>
+        <div class="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
         <div class="relative">
-          <Icon name="wechat" size={36} class="mx-auto" />
-          <p class="mt-3 text-xl font-bold">扫码加企业微信</p>
-          <p class="mt-1.5 text-sm text-white/85">咨询软件使用与授权</p>
-          <div class="mt-6 mx-auto h-52 w-52 rounded-2xl bg-white p-3 shadow-lg">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs">
+            <Icon name="wechat" size={28} />
+          </span>
+          <h2 class="mt-3 text-xl font-bold">扫码添加企业微信</h2>
+          <p class="mt-1.5 text-sm text-white/85">快速沟通软件使用、私有部署与授权方案</p>
+          <div class="mt-6 mx-auto h-52 w-52 rounded-2xl bg-white p-3 shadow-xl">
             <img src="/brand/wechat-qr.png" alt="趣果科技企业微信二维码" width="366" height="368" class="h-full w-full object-contain" />
           </div>
-          <a href={`tel:${SITE.phone}`} class="mt-6 inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-5 py-2.5 rounded-xl hover:bg-brand-50 transition-colors">
-            <Icon name="phone" size={18} /> 不方便扫码？拨打 {SITE.phone}
+          <a href={`tel:${SITE.phone}`} class="mt-6 inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-5 py-3 rounded-xl hover:bg-brand-50 transition-colors shadow-sm text-sm">
+            <Icon name="phone" size={17} /> 不方便扫码？拨打 {SITE.phone}
           </a>
         </div>
       </div>
 
       <!-- 其他联系方式 -->
-      <div class="space-y-4">
+      <div class="lg:col-span-7 space-y-3.5">
         {channels.map((c) => (
-          <div class="flex items-start gap-3.5 rounded-2xl border border-slate-100 bg-white p-5">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 shrink-0"><Icon name={c.icon} size={22} /></span>
-            <div>
-              <div class="text-xs text-slate-400">{c.label}</div>
+          <div class="flex items-start gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-[var(--shadow-card)] hover:border-brand-200 transition-colors">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 shrink-0">
+              <Icon name={c.icon} size={21} />
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-medium text-slate-400">{c.label}</div>
               {c.href ? (
-                <a href={c.href} class="font-semibold text-slate-900 hover:text-brand-700 break-all">{c.value}</a>
+                <a href={c.href} class="mt-0.5 inline-block font-semibold text-slate-900 hover:text-brand-700 transition-colors break-all">{c.value}</a>
               ) : (
-                <div class="font-semibold text-slate-900 leading-snug">{c.value}</div>
+                <div class="mt-0.5 font-semibold text-slate-900 leading-snug">{c.value}</div>
               )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 各产品官方入口速查 -->
+    <div class="pt-4 border-t border-slate-100">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-6">官方产品入口速查</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        {quickEntries.map((item) => (
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-6 flex flex-col">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-brand-100 text-brand-600 shrink-0">
+                <Icon name={item.icon} size={20} />
+              </span>
+              <h3 class="font-bold text-slate-900">{item.title}</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">{item.desc}</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              {item.links.map((l) => (
+                <a
+                  href={l.href}
+                  target={l.external ? '_blank' : undefined}
+                  rel={l.external ? 'noopener noreferrer' : undefined}
+                  class="action-link text-sm"
+                >
+                  {l.label}
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              ))}
             </div>
           </div>
         ))}

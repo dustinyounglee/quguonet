@@ -2,20 +2,100 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import FAQ from '../components/FAQ.astro';
-import { IOT } from '../lib/site';
-const [relayme, mail] = await Promise.all([getEntry('products','relayme'), getEntry('products','ai-email')]);
-const questions = [
-  ...relayme!.data.faqs,
-  ...mail!.data.faqs,
-  { q: '趣果云和趣果科技是什么关系？', a: IOT.summary },
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { faqSchema } from '../lib/schema';
+import { IOT, SITE } from '../lib/site';
+
+const [relayme, mail] = await Promise.all([
+  getEntry('products', 'relayme'),
+  getEntry('products', 'ai-email'),
+]);
+
+const groups = [
+  {
+    icon: 'layers',
+    name: 'Relayme 视觉 AI 工作流',
+    desc: '关于国内版与国际版入口、商品图转视频流程与计费预估',
+    items: relayme!.data.faqs,
+  },
+  {
+    icon: 'mail',
+    name: '趣果私邮 AI 企业邮箱',
+    desc: '关于外贸询盘梳理、服务器 / NAS 私有部署与授权说明',
+    items: mail!.data.faqs,
+  },
+  {
+    icon: 'iot',
+    name: '旗下品牌与支持服务',
+    desc: '关于趣果云物联网、其他软件与联系支持方式',
+    items: [
+      { q: '趣果云和趣果科技是什么关系？', a: IOT.summary },
+      {
+        q: '除了 Relayme 和趣果私邮，趣果还提供哪些软件？',
+        a: '产品目录中还提供智能开发 Agent 与亚马逊 AI 数据分析助手；关于历年企业软件与 AI 工程实践，也可以在网站的技术档案、开发指南和技术博客中查阅。',
+      },
+      {
+        q: '如何联系趣果产品支持团队？',
+        a: `可通过联系页面扫码添加企业微信，或致电 ${SITE.phone}、发送邮件至 ${SITE.email}（${SITE.hours}），留言时请注明产品名称与需求。`,
+      },
+    ],
+  },
 ];
+
+const allQuestions = groups.flatMap((g) => g.items);
 ---
-<BaseLayout title="产品常见问题 · 官网入口与部署方式" description="趣果科技解答 Relayme 国内与国际入口、商品图转视频、趣果私邮部署以及趣果云物联网品牌等常见问题。">
-  <div class="catalog-shell pt-7">
-    <Breadcrumbs items={[{ name: '常见问题', url: '/faq/' }]}/>
-    <header class="catalog-intro"><h1>产品常见问题</h1><p>查看软件用途、版本入口和企业邮箱的部署方式。</p></header>
+<BaseLayout
+  title="产品常见问题 · 官网入口与部署方式"
+  description="趣果科技解答 Relayme 国内与国际入口、商品图转视频、趣果私邮私有部署授权以及趣果云物联网品牌等常见问题。"
+  keywords="Relayme 常见问题, 趣果私邮私有部署, 趣果云物联网, AI 企业邮箱授权"
+>
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+      <Breadcrumbs items={[{ name: '常见问题', url: '/faq/' }]} />
+      <span class="mt-7 section-eyebrow">
+        <Icon name="sparkles" size={14} /> 帮助中心
+      </span>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">产品常见问题</h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        快速了解 Relayme 国内与国际版本、趣果私邮的服务器 / NAS 私有部署授权，以及旗下趣果云物联网平台的相关解答。
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-14">
+    {groups.map((group) => (
+      <section>
+        <div class="flex items-start gap-3.5 mb-6">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-sm shadow-brand-500/20">
+            <Icon name={group.icon} size={20} />
+          </span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">{group.name}</h2>
+            <p class="text-sm text-slate-500 mt-0.5">{group.desc}</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          {group.items.map((f) => (
+            <details class="group rounded-2xl border border-slate-200/80 bg-white px-6 py-5 transition-all open:border-brand-200 open:shadow-[var(--shadow-card)]">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 list-none">
+                <span class="font-semibold text-slate-900 leading-relaxed group-hover:text-brand-700 transition-colors">{f.q}</span>
+                <span class="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-transform duration-200 group-open:rotate-45 group-open:bg-brand-gradient group-open:text-white text-lg leading-none">+</span>
+              </summary>
+              <p class="mt-3.5 pt-3.5 border-t border-slate-100 text-slate-600 leading-relaxed text-sm sm:text-base">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
-  <FAQ faqs={questions} title="产品使用与选择"/>
-  <div class="text-center pb-12"><a href="/products/" class="action-link">查看产品与官网入口 →</a></div>
+
+  <CTASection
+    title="没有找到你的问题？"
+    subtitle="直接联系产品支持团队，告诉我们你使用的产品和具体场景，我们会尽快回复。"
+  />
+  <JsonLd schema={faqSchema(allQuestions)} />
 </BaseLayout>

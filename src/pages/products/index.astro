@@ -3,23 +3,88 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FeaturedProducts from '../../components/FeaturedProducts.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import IoTBrand from '../../components/IoTBrand.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
 
-const others = (await getCollection('products', p => !p.data.featured)).sort((a,b) => a.data.order - b.data.order);
+const others = (await getCollection('products', (p) => !p.data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="软件产品目录 · 视觉工作流与 AI 企业邮箱" description="查看趣果科技的软件产品、国内与国际入口、应用说明和授权信息。主推产品为 Relayme 视觉 AI 工作流与趣果私邮企业邮箱。">
-  <div class="catalog-shell pt-7 pb-14">
-    <Breadcrumbs items={[{ name: '软件产品', url: '/products/' }]} />
-    <header class="catalog-intro"><h1>软件产品</h1><p>了解产品用途、使用示例和计费方式，或直接进入对应产品官网。</p></header>
+<BaseLayout
+  title="软件产品目录 · 视觉 AI 工作流与企业邮箱"
+  description="查看趣果科技的软件产品、国内与国际入口、应用说明和授权信息。主推产品为 Relayme 视觉 AI 工作流与趣果私邮 AI 企业邮箱。"
+  keywords="趣果科技软件产品, Relayme, 视觉 AI 工作流, 趣果私邮, AI 企业邮箱, 智能开发 Agent, 亚马逊数据分析"
+>
+  <!-- ── 页头 ── -->
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pb-16">
+      <Breadcrumbs items={[{ name: '软件产品', url: '/products/' }]} />
+
+      <div class="mt-7 max-w-3xl">
+        <span class="section-eyebrow">
+          <Icon name="cube" size={14} /> 标准软件产品目录
+        </span>
+        <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+          趣果自研 AI 软件产品
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          面向创作者、品牌与企业业务团队打造的标准软件产品。主推 <strong class="text-slate-900">Relayme 视觉 AI 工作流</strong> 与 <strong class="text-slate-900">趣果私邮 AI 企业邮箱</strong>，同时提供研发与跨境数据分析工具。
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2.5 text-sm">
+          <a href="#flagship" class="inline-flex items-center gap-1.5 rounded-full bg-brand-gradient text-white font-medium px-4 py-1.5 shadow-sm">
+            核心主力软件
+          </a>
+          <a href="#more-products" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-medium px-4 py-1.5 hover:border-brand-300 hover:text-brand-700 transition-colors">
+            更多垂直软件
+          </a>
+          <a href="#iot-brand" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-medium px-4 py-1.5 hover:border-brand-300 hover:text-brand-700 transition-colors">
+            旗下趣果云物联网
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 核心主力软件 ── -->
+  <section id="flagship" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">主力旗舰产品</h2>
+      <p class="mt-2 text-slate-500">了解功能亮点、实际画面示例、国内 / 国际官网入口及授权计费。</p>
+    </div>
     <FeaturedProducts />
-    <section class="py-12">
-      <h2 class="text-2xl font-semibold">其他软件</h2>
-      <div class="mt-5 grid gap-5 sm:grid-cols-2">
-        {others.map(({data}) => <a class="rounded-xl border border-slate-200 bg-white p-5 hover:border-emerald-700" href={`/products/${data.slug}/`}>
-          <h3 class="font-bold">{data.name} →</h3><p class="mt-2 text-sm leading-6 text-slate-600">{data.summary}</p>
-        </a>)}
+  </section>
+
+  <!-- ── 更多垂直软件 ── -->
+  {others.length > 0 && (
+    <section id="more-products" class="scroll-mt-20 bg-slate-50/75 border-y border-slate-100 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">其他 AI 软件产品</h2>
+          <p class="mt-2 text-slate-500">聚焦研发工程与跨境电商分析的智能体产品，支持按团队规模接入与私有化部署。</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          {others.map(({ data }) => (
+            <ProductCard
+              href={`/products/${data.slug}/`}
+              name={data.name}
+              tagline={data.tagline}
+              category={data.category}
+              icon={data.icon}
+              mockup={data.mockup}
+            />
+          ))}
+        </div>
       </div>
     </section>
+  )}
+
+  <!-- ── 趣果云物联网 ── -->
+  <section id="iot-brand" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-4">
     <IoTBrand />
-  </div>
+  </section>
+
+  <CTASection />
 </BaseLayout>

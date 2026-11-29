@@ -5,23 +5,27 @@ import { faqSchema } from '../lib/schema';
 interface Props {
   faqs: { q: string; a: string }[];
   title?: string;
+  subtitle?: string;
   emitSchema?: boolean;
 }
-const { faqs, title = '常见问题', emitSchema = true } = Astro.props;
+const { faqs, title = '常见问题', subtitle, emitSchema = true } = Astro.props;
 const has = Array.isArray(faqs) && faqs.length > 0;
 ---
 {has && (
   <section class="py-16 sm:py-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-9">{title}</h2>
-      <div class="divide-y divide-slate-100 border-t border-b border-slate-100">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">{title}</h2>
+        {subtitle && <p class="mt-3 text-slate-500">{subtitle}</p>}
+      </div>
+      <div class="space-y-3">
         {faqs.map((f) => (
-          <details class="group py-5">
-            <summary class="flex cursor-pointer items-start justify-between gap-4 list-none">
-              <span class="font-semibold text-slate-900 leading-relaxed">{f.q}</span>
-              <span class="mt-1 shrink-0 text-brand-500 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+          <details class="group rounded-2xl border border-slate-200/80 bg-white px-6 py-5 transition-all open:border-brand-200 open:shadow-[var(--shadow-card)]">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 list-none">
+              <span class="font-semibold text-slate-900 leading-relaxed group-hover:text-brand-700 transition-colors">{f.q}</span>
+              <span class="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-transform duration-200 group-open:rotate-45 group-open:bg-brand-gradient group-open:text-white text-lg leading-none">+</span>
             </summary>
-            <p class="mt-3 text-slate-600 leading-relaxed">{f.a}</p>
+            <p class="mt-3.5 pt-3.5 border-t border-slate-100 text-slate-600 leading-relaxed text-sm sm:text-base">{f.a}</p>
           </details>
         ))}
       </div>

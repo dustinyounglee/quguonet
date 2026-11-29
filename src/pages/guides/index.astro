@@ -14,23 +14,42 @@ const guides = (await getCollection('guides', (g) => !g.data.draft)).sort(
   description="趣果科技深度开发指南：AI Agent 开发、企业级 RAG 知识库、大模型应用落地与私有化部署，从原理到落地一文讲透。"
   keywords="AI Agent 怎么开发, 企业 RAG, 大模型应用落地, 大模型私有化部署"
 >
-  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
       <Breadcrumbs items={[{ name: '开发指南', url: '/guides/' }]} />
-      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">开发指南</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">从原理到落地，把企业关心的 AI 话题讲清楚。这些是我们做项目时反复用到的方法论。</p>
+      <span class="mt-7 section-eyebrow">
+        <Icon name="compass" size={14} /> 工程方法论
+      </span>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">技术开发指南</h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        从原理到工程落地，把团队关心的 AI 话题讲清楚。这些是我们研发产品与交付项目时反复沉淀下来的方法论。
+      </p>
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
     {guides.length > 0 ? (
       <div class="grid sm:grid-cols-2 gap-6">
-        {guides.map((g) => (
-          <a href={`/guides/${g.id}/`} class="group rounded-2xl border border-slate-100 bg-white p-7 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white mb-4"><Icon name="compass" size={24} /></span>
-            <h2 class="text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors">{g.data.title}</h2>
-            <p class="mt-2 text-sm text-slate-500 leading-relaxed line-clamp-3">{g.data.description}</p>
-            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-brand-700">阅读指南 <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" /></span>
+        {guides.map((g, i) => (
+          <a
+            href={`/guides/${g.id}/`}
+            class="group flex flex-col rounded-2xl border border-slate-100 bg-white p-7 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-brand-200"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-sm shadow-brand-500/20">
+                <Icon name="compass" size={23} />
+              </span>
+              <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 border border-brand-100 px-2.5 py-1 rounded-full">
+                指南 0{i + 1}
+              </span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition-colors leading-snug">{g.data.title}</h2>
+            <p class="mt-2.5 text-sm text-slate-500 leading-relaxed line-clamp-3 flex-1">{g.data.description}</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+              阅读完整指南
+              <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" />
+            </span>
           </a>
         ))}
       </div>

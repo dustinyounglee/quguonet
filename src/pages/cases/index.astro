@@ -14,19 +14,32 @@ const cases = (await getCollection('cases', (c) => !c.data.draft)).sort(
   title="AI 产品应用场景与案例"
   description="从商品照制作短视频、处理外贸询盘到分析跨境店铺数据与辅助开发，了解趣果软件的具体使用场景与步骤。"
 >
-  <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
       <Breadcrumbs items={[{ name: '应用案例', url: '/cases/' }]} />
-      <h1 class="mt-7 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">应用案例</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">了解品牌营销、外贸、电商与研发团队如何应用 AI。标有“场景示例”的案例使用示意数据说明方案。</p>
+      <span class="mt-7 section-eyebrow">
+        <Icon name="target" size={14} /> 场景与实践
+      </span>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">应用案例</h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        了解品牌营销、外贸、电商与研发团队如何使用趣果的 AI 软件。标有“场景示例”的案例使用示意数据说明方案。
+      </p>
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
     {cases.length > 0 ? (
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {cases.map((c) => (
-          <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
+          <CaseCard
+            href={`/cases/${c.id}/`}
+            title={c.data.title}
+            industry={c.data.industry}
+            summary={c.data.summary}
+            results={c.data.results}
+            stack={c.data.stack}
+          />
         ))}
       </div>
     ) : (

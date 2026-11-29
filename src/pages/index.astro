@@ -1,32 +1,468 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FeaturedProducts from '../components/FeaturedProducts.astro';
+import ProductCard from '../components/ProductCard.astro';
 import IoTBrand from '../components/IoTBrand.astro';
+import ClientWall from '../components/ClientWall.astro';
+import CaseCard from '../components/CaseCard.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { SITE } from '../lib/site';
+import { SITE, STATS, IOT } from '../lib/site';
 
-const resources = [
-  { title: '商品照转短片', desc: '用 Relayme 制作新品场景图，再从选定的画面生成视频。', href: '/cases/relayme-content-factory/' },
-  { title: '多语言询盘处理', desc: '从英文询价邮件中整理采购数量、报价需求与待确认的交期。', href: '/cases/foreign-trade-email-inquiry/' },
-  { title: '关于趣果', desc: '从佛山顺德起步，了解我们的软件开发经历与旗下品牌。', href: '/about/' },
+const allProducts = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const otherProducts = allProducts.filter((p) => !p.data.featured);
+
+const cases = (await getCollection('cases', (c) => !c.data.draft))
+  .sort((a, b) => a.data.order - b.data.order || +b.data.pubDate - +a.data.pubDate)
+  .slice(0, 3);
+
+const guides = (await getCollection('guides', (g) => !g.data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
+const pillars = [
+  {
+    icon: 'layers',
+    title: '可控可复用的工作流',
+    desc: '无论是视觉生成还是外贸回复，关键节点均保留预览与人工把关，把 AI 变成稳定可重复的生产工具。',
+  },
+  {
+    icon: 'shield',
+    title: '在线云端与私有部署兼顾',
+    desc: 'Relayme 提供国内 / 国际双站即开即用；趣果私邮支持自有服务器与 NAS 私有部署及内网大模型运行。',
+  },
+  {
+    icon: 'compass',
+    title: '13 年工程与交付底色',
+    desc: `成立于 ${SITE.founded} 年，历年服务 ${SITE.enterprisesServed}+ 企业与 ${SITE.projectsDelivered}+ 项目，把扎实工程能力沉淀进每一款标准软件。`,
+  },
+  {
+    icon: 'iot',
+    title: '软件与物联网双线协同',
+    desc: '同步运营 AI 标准软件与旗下趣果云物联网平台，佛山总部与香港团队持续提供产品维护与技术支持。',
+  },
+];
+
+const homeFaqs = [
+  {
+    q: 'Relayme 国内版和国际版分别怎么进入？',
+    a: '国内版入口为 relayme.cn，国际版入口为 relayme.ai，两者均为趣果科技自研的视觉 AI 工作流软件，可根据所在网络环境与使用习惯选择。',
+  },
+  {
+    q: '趣果私邮可以在企业自己的服务器或 NAS 上部署吗？',
+    a: '可以。趣果私邮支持在自有服务器和 NAS 上私有化部署，并可在内网运行大模型处理邮件摘要与回复草稿。官网公布的私有部署标准软件授权为人民币 6,800 元（含 1 台设备、1 个域名和 50 个用户）。',
+  },
+  {
+    q: '趣果科技和趣果云是什么关系？',
+    a: IOT.summary,
+  },
+  {
+    q: '除了主推的两款产品，趣果还有哪些软件与技术资料？',
+    a: '产品目录中还提供智能开发 Agent 与亚马逊 AI 数据分析助手，网站同时开放历年沉淀的 AI Agent、企业 RAG 与大模型应用技术指南及技术档案。',
+  },
 ];
 ---
-<BaseLayout title="Relayme 视觉 AI 工作流与趣果私邮企业邮箱" description={SITE.description}>
-  <div class="catalog-shell">
-    <header class="catalog-intro">
-      <h1>视觉创作与企业邮件</h1>
-      <p>趣果科技为创作者和外贸团队开发标准软件。用 Relayme 制作图片和视频，用趣果私邮读懂询盘、起草回复。</p>
-    </header>
-    <FeaturedProducts />
-    <div class="my-10 md:my-14"><IoTBrand /></div>
-    <section class="pb-16">
-      <h2 class="text-2xl font-semibold tracking-tight">产品与使用指南</h2>
-      <div class="mt-6 grid gap-5 md:grid-cols-3">
-        {resources.map(item => <a class="group border-t border-slate-200 py-5" href={item.href}>
-          <span class="flex items-center justify-between gap-3 font-semibold text-emerald-950">{item.title}<Icon name="arrow-right" size={17}/></span>
-          <p class="mt-2 text-sm leading-6 text-slate-600 group-hover:text-slate-900">{item.desc}</p>
-        </a>)}
+<BaseLayout
+  title="Relayme 视觉 AI 工作流与趣果私邮 AI 企业邮箱"
+  description={SITE.description}
+  keywords="趣果科技, Relayme, 视觉 AI 工作流, 趣果私邮, AI 企业邮箱, 外贸询盘邮箱, 趣果云, 物联网"
+>
+  <!-- ── 1. Hero 首屏 ── -->
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-75 pointer-events-none"></div>
+    <div class="absolute -top-28 right-0 h-[28rem] w-[28rem] rounded-full bg-brand-200/30 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- 左列：价值定位 + CTAs + 公司真实数据 -->
+        <div class="lg:col-span-6">
+          <span class="section-eyebrow">
+            <Icon name="sparkles" size={14} />
+            趣果科技 · 视觉 AI 工作流与企业邮箱软件
+          </span>
+
+          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 leading-[1.14]">
+            把 AI 做成团队<br />
+            <span class="text-brand-gradient">天天用得上的标准软件</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            趣果科技专注自研标准软件：用 <strong class="text-slate-900 font-semibold">Relayme</strong> 在可视化画布中从商品照产出成组图片与短片，用 <strong class="text-slate-900 font-semibold">趣果私邮</strong> 私有化梳理外贸询盘并起草多语言回复；旗下 <strong class="text-slate-900 font-semibold">趣果云</strong> 持续为硬件厂商提供物联网软硬件平台。
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#featured-products" class="btn-primary px-6 py-3.5 text-sm sm:text-base">
+              探索核心产品
+              <Icon name="arrow-right" size={17} />
+            </a>
+            <a href="/products/" class="btn-secondary px-6 py-3.5 text-sm sm:text-base">
+              查看全部产品目录
+            </a>
+          </div>
+
+          <!-- 公司真实沉淀指标 -->
+          <dl class="mt-10 pt-8 border-t border-slate-200/75 grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-xl">
+            {STATS.map((s) => (
+              <div>
+                <dt class="text-2xl sm:text-[1.7rem] font-bold tracking-tight text-slate-900 tabular-nums">
+                  {s.value}<span class="text-brand-500">{s.suffix}</span>
+                </dt>
+                <dd class="text-xs text-slate-500 mt-1">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <!-- 右列：双旗舰产品可视化工作台合成预览 -->
+        <div class="lg:col-span-6 relative">
+          <div class="absolute -inset-4 bg-brand-gradient opacity-[0.11] blur-3xl rounded-full pointer-events-none"></div>
+
+          <!-- 主卡片：Relayme 工作流实时画布 -->
+          <div class="relative rounded-2xl bg-white shadow-[var(--shadow-elevated)] ring-1 ring-slate-900/6 overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 h-10 bg-slate-50 border-b border-slate-100">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                <span class="ml-2 text-[11px] font-medium text-slate-500">relayme.cn / relayme.ai</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">
+                <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                视觉 AI 工作流
+              </span>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+              <!-- 工作流节点条 -->
+              <div class="rounded-xl border border-slate-100 bg-slate-50/80 bg-grid px-3.5 py-3">
+                <div class="flex items-center justify-between gap-1">
+                  {[
+                    { icon: 'app', label: '商品参考图', active: false },
+                    { icon: 'sparkles', label: '多风格生图', active: true },
+                    { icon: 'eye', label: '选定画面', active: false },
+                    { icon: 'bolt', label: '视频输出', active: false },
+                  ].map((step, i) => (
+                    <>
+                      <div class="flex flex-col items-center gap-1.5">
+                        <span class:list={[
+                          'h-9 w-9 sm:h-10 sm:w-10 rounded-xl grid place-items-center',
+                          step.active
+                            ? 'bg-brand-gradient text-white shadow-md shadow-brand-500/30'
+                            : 'bg-white text-brand-600 border border-brand-100',
+                        ]}>
+                          <Icon name={step.icon} size={17} />
+                        </span>
+                        <span class:list={[
+                          'text-[10px] font-medium',
+                          step.active ? 'text-slate-900 font-semibold' : 'text-slate-500',
+                        ]}>
+                          {step.label}
+                        </span>
+                      </div>
+                      {i < 3 && <Icon name="arrow-right" size={14} class="text-brand-300 shrink-0 -mt-4" />}
+                    </>
+                  ))}
+                </div>
+              </div>
+
+              <!-- 真实生成图预览条 -->
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="col-span-2 relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-900/5">
+                  <img
+                    src="/images/products/relayme/showcase-perfume.webp"
+                    alt="Relayme 商品视觉主图示例"
+                    width="800"
+                    height="500"
+                    fetchpriority="high"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent px-3 py-2 flex items-center justify-between">
+                    <span class="text-[11px] font-medium text-white">候选画面已选定 · 准备转短片</span>
+                    <span class="text-[10px] bg-brand-500 text-white px-1.5 py-0.5 rounded font-semibold">4K</span>
+                  </div>
+                </div>
+                <div class="grid grid-rows-2 gap-2.5">
+                  <div class="relative rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-900/5">
+                    <img
+                      src="/images/products/relayme/showcase-serum.webp"
+                      alt="Relayme 包装阵列构图示例"
+                      width="320"
+                      height="240"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="relative rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-900/5">
+                    <img
+                      src="/images/products/relayme/showcase-studio.webp"
+                      alt="Relayme 户外场景画面示例"
+                      width="320"
+                      height="240"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 浮层卡片：趣果私邮实时询盘摘要 -->
+          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 sm:w-80 rounded-2xl bg-white shadow-[0_18px_45px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/8 p-4">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="h-7 w-7 rounded-lg bg-brand-gradient text-white grid place-items-center shrink-0">
+                  <Icon name="mail" size={14} />
+                </span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-tight">趣果私邮 · AI 询盘摘要</div>
+                  <div class="text-[10px] text-slate-400">quguo.email · 支持 NAS 私有部署</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full">询盘</span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-100 px-3 py-2 text-[11px] text-slate-700 leading-relaxed">
+              已识别采购 <b class="text-slate-900">500 件</b>，询问最早发货日；已生成<span class="text-brand-700 font-semibold">中 / 英回复草稿</span>待业务员核对。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. 历年服务企业信任墙 ── -->
+  <ClientWall />
+
+  <!-- ── 3. 核心软件产品深度展示 ── -->
+  <section id="featured-products" class="scroll-mt-20 py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
+        <div class="max-w-2xl">
+          <span class="section-eyebrow">
+            <Icon name="cube" size={14} /> 核心自研软件
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+            两款主力 AI 软件，开箱即用
+          </h2>
+          <p class="mt-3 text-base text-slate-500 leading-relaxed">
+            面向视觉内容创作与外贸企业邮件两大高频刚需场景，提供清晰直观的产品入口、可控的工作流体验与透明授权方式。
+          </p>
+        </div>
+        <a href="/products/" class="action-link text-sm shrink-0">
+          浏览完整产品目录
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <FeaturedProducts />
+    </div>
+  </section>
+
+  <!-- ── 4. 更多自研软件 ── -->
+  {otherProducts.length > 0 && (
+    <section class="py-16 sm:py-20 bg-slate-50/75 border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="section-eyebrow">
+              <Icon name="agent" size={14} /> 垂直场景工具
+            </span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              更多 AI 智能体与行业软件
+            </h2>
+            <p class="mt-2 text-slate-500 max-w-xl">
+              覆盖研发提效与跨境电商数据分析，面向特定业务团队提供深度自动化工具。
+            </p>
+          </div>
+          <a href="/products/" class="action-link text-sm shrink-0">
+            全部软件产品
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          {otherProducts.map((p) => (
+            <ProductCard
+              href={`/products/${p.data.slug}/`}
+              name={p.data.name}
+              tagline={p.data.tagline}
+              category={p.data.category}
+              icon={p.data.icon}
+              mockup={p.data.mockup}
+            />
+          ))}
+        </div>
       </div>
     </section>
+  )}
+
+  <!-- ── 5. 旗下物联网品牌：趣果云 ── -->
+  <section class="py-14 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <IoTBrand />
+    </div>
+  </section>
+
+  <!-- ── 6. 工程底色与产品原则（深色视觉锚点） ── -->
+  <section class="relative overflow-hidden bg-slate-900 text-white py-16 sm:py-24">
+    <div class="absolute inset-0 bg-grid-dark opacity-70 pointer-events-none"></div>
+    <div class="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300 bg-brand-500/15 border border-brand-400/25 px-3 py-1 rounded-full">
+            <Icon name="shield" size={13} /> 始于 2013 年 · 工程与产品主义
+          </span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+            十三年企业软件底色，<br />
+            <span class="text-brand-400">把 AI 做得稳健好用</span>
+          </h2>
+          <p class="mt-4 text-slate-300 leading-relaxed">
+            趣果科技从广东佛山顺德起步，历年交付超过 2000 个软件与联网项目。我们把真实业务中反复验证过的能力，打磨成清晰、可控、长期迭代的标准软件产品。
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="/about/"
+              class="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold text-sm px-5 py-3 rounded-xl hover:opacity-95 transition-opacity shadow-lg shadow-brand-500/20"
+            >
+              了解趣果科技
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <a
+              href="/services/"
+              class="inline-flex items-center gap-2 text-slate-200 font-medium text-sm ring-1 ring-white/20 bg-white/5 px-5 py-3 rounded-xl hover:bg-white/10 transition-colors"
+            >
+              查阅技术档案
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
+          {pillars.map((item) => (
+            <div class="rounded-2xl bg-white/[0.04] backdrop-blur-xs ring-1 ring-white/10 p-6 hover:bg-white/[0.07] hover:ring-brand-400/35 transition-all">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-white mb-4 shadow-md shadow-brand-500/20">
+                <Icon name={item.icon} size={21} />
+              </span>
+              <h3 class="text-base font-bold text-white">{item.title}</h3>
+              <p class="mt-2 text-sm text-slate-300/85 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 7. 应用场景与案例 ── -->
+  {cases.length > 0 && (
+    <section class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div class="max-w-2xl">
+            <span class="section-eyebrow">
+              <Icon name="target" size={14} /> 应用场景
+            </span>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              真实业务里的使用步骤
+            </h2>
+            <p class="mt-2.5 text-slate-500">
+              从一张商品照生成短片，到拆解外贸英文询盘与辅助代码交付，了解具体操作方法。
+            </p>
+          </div>
+          <a href="/cases/" class="action-link text-sm shrink-0">
+            查看全部应用案例
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {cases.map((c) => (
+            <CaseCard
+              href={`/cases/${c.id}/`}
+              title={c.data.title}
+              industry={c.data.industry}
+              summary={c.data.summary}
+              results={c.data.results}
+              stack={c.data.stack}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ── 8. 技术指南与知识库 ── -->
+  {guides.length > 0 && (
+    <section class="py-16 sm:py-22 bg-slate-50/75 border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="section-eyebrow">
+              <Icon name="compass" size={14} /> 技术沉淀
+            </span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              AI 工程与落地指南
+            </h2>
+            <p class="mt-2 text-slate-500">
+              我们把研发与项目实践沉淀成系统指南与技术博客，持续分享 AI Agent、RAG 与大模型应用方法。
+            </p>
+          </div>
+          <div class="flex items-center gap-5 shrink-0">
+            <a href="/guides/" class="action-link text-sm">
+              全部技术指南
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <a href="/blog/" class="text-sm font-medium text-slate-600 hover:text-brand-700 transition-colors">
+              技术博客 →
+            </a>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {guides.map((g, i) => (
+            <a
+              href={`/guides/${g.id}/`}
+              class="group flex flex-col rounded-2xl border border-slate-200/75 bg-white p-6 shadow-[var(--shadow-card)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-brand-200 transition-all"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 group-hover:bg-brand-gradient group-hover:text-white transition-colors">
+                  <Icon name="compass" size={20} />
+                </span>
+                <span class="text-xs font-mono font-semibold text-slate-300">0{i + 1}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 leading-snug group-hover:text-brand-700 transition-colors">
+                {g.data.title}
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-3 flex-1">
+                {g.data.description}
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+                阅读指南
+                <Icon name="arrow-right" size={13} class="transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ── 9. 产品高频问答 ── -->
+  <div class="bg-white">
+    <FAQ
+      faqs={homeFaqs}
+      title="产品与部署常见问题"
+      subtitle="快速了解版本入口、私有化部署授权与旗下品牌信息"
+      emitSchema={false}
+    />
+    <div class="text-center pb-6">
+      <a href="/faq/" class="action-link text-sm">
+        查看全部常见问题
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
   </div>
+
+  <!-- ── 10. 品牌 CTA 横幅 ── -->
+  <CTASection />
 </BaseLayout>

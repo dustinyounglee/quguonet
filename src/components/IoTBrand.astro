@@ -2,15 +2,52 @@
 import { IOT } from '../lib/site';
 import Icon from './Icon.astro';
 ---
-<aside class="iot-brand">
-  <div class="flex items-center gap-4">
-    <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-emerald-900"><Icon name="iot" size={26}/></span>
-    <h2 class="text-2xl font-semibold tracking-tight">{IOT.name}<span class="ml-2 text-base font-normal text-slate-600">物联网</span></h2>
+<aside class="relative overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-br from-brand-50/80 via-white to-white p-7 sm:p-10 shadow-[var(--shadow-card)]">
+  <div class="absolute inset-0 bg-grid opacity-55 pointer-events-none"></div>
+  <div class="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-brand-200/30 blur-3xl pointer-events-none"></div>
+
+  <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-md shadow-brand-500/20">
+          <Icon name="iot" size={24} />
+        </span>
+        <div>
+          <span class="inline-flex items-center text-xs font-semibold text-brand-700 bg-brand-100/90 px-2.5 py-0.5 rounded-full">
+            旗下物联网品牌
+          </span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            {IOT.name}
+            <span class="ml-2 text-base font-medium text-slate-500">物联网软硬件一体化平台</span>
+          </h2>
+        </div>
+      </div>
+
+      <p class="mt-4 text-slate-600 leading-relaxed max-w-2xl">
+        {IOT.summary}
+      </p>
+
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {IOT.capabilities.map((cap) => (
+          <li class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-brand-100 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs">
+            <Icon name="check" size={13} class="text-brand-500 shrink-0" />
+            {cap}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
+      <a
+        href={IOT.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary px-6 py-3.5 text-sm whitespace-nowrap"
+      >
+        进入趣果云官网
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+      <span class="text-xs text-slate-400 text-center lg:text-right">www.quguoyun.cn</span>
+    </div>
   </div>
-  <p class="leading-7 text-slate-600">{IOT.summary}</p>
-  <a class="action-link" href={IOT.url}>进入趣果云 <Icon name="arrow-up-right" size={16}/></a>
 </aside>
-<style>
-  .iot-brand { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:clamp(1rem,4vw,3.5rem); padding:1.8rem 0; border-block:1px solid #d2ddd5; }
-  @media(max-width:760px) { .iot-brand { grid-template-columns:1fr; gap:.75rem; } }
-</style>

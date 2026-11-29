@@ -308,7 +308,7 @@ const CAPS = [
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">落地案例</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {relCases.map((c) => (
-            <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} />
+            <CaseCard href={`/cases/${c.id}/`} title={c.data.title} industry={c.data.industry} summary={c.data.summary} results={c.data.results} stack={c.data.stack} />
           ))}
         </div>
       </div>

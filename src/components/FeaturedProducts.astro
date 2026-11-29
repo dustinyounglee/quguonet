@@ -5,64 +5,254 @@ import Icon from './Icon.astro';
 const products = (await getCollection('products', (p) => p.data.featured))
   .sort((a, b) => a.data.order - b.data.order);
 ---
-<div class="product-pair">
-  {products.map(({ data: product }) => (
-    <article class:list={['feature-card', product.slug === 'relayme' ? 'visual' : 'mail']}>
-      {product.slug === 'relayme' ? (
-        <img class="feature-photo" src="/images/products/relayme/showcase-perfume.webp" width="1200" height="800"
-          alt="Relayme 视觉示例，蓝绿色光影中的香水瓶" fetchpriority="high" />
-      ) : (
-        <div class="mail-art" aria-hidden="true">
-          <div class="letter">
-            <div class="letter-head"><Icon name="mail" size={17} /> 询盘摘要</div>
-            <div class="letter-title">Request for quotation</div>
-            <div class="letter-line"><span>数量</span><b>500 件</b></div>
-            <div class="letter-line"><span>交期</span><b>请确认最早发货日期</b></div>
+<div class="space-y-8 lg:space-y-10">
+  {products.map(({ data: product }) => {
+    const isRelayme = product.slug === 'relayme';
+    const isEmail = product.slug === 'ai-email';
+    const topFeatures = product.features.slice(0, 4);
+
+    return (
+      <article class="group rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:border-brand-200/90 transition-all duration-300">
+        <div class="grid lg:grid-cols-12 items-stretch">
+          <!-- 内容列 -->
+          <div class:list={[
+            'lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center',
+            isEmail ? 'lg:order-2' : 'lg:order-1',
+          ]}>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-sm shadow-brand-500/20">
+                <Icon name={product.icon} size={20} />
+              </span>
+              <span class="text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full">
+                核心软件 · {product.category}
+              </span>
+              {product.offers && product.offers[0] && (
+                <span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full">
+                  私有部署 ¥{product.offers[0].price.toLocaleString('zh-CN')}
+                </span>
+              )}
+            </div>
+
+            <h3 class="mt-5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              <a href={`/products/${product.slug}/`} class="hover:text-brand-700 transition-colors">
+                {product.name}
+              </a>
+            </h3>
+            <p class="mt-2.5 text-base sm:text-lg font-medium text-brand-700">
+              {product.tagline}
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              {product.summary}
+            </p>
+
+            <!-- 核心能力要点 -->
+            <ul class="mt-6 grid sm:grid-cols-2 gap-3">
+              {topFeatures.map((feat) => (
+                <li class="flex items-start gap-2.5 rounded-xl bg-slate-50/90 border border-slate-100 px-3.5 py-3">
+                  <span class="mt-0.5 shrink-0 inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                    <Icon name="check" size={12} />
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-slate-800 leading-snug">{feat.title}</div>
+                    <div class="text-xs text-slate-500 mt-0.5 leading-relaxed line-clamp-2">{feat.desc}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            {isEmail && (
+              <div class="mt-5 flex items-center gap-2.5 rounded-xl bg-brand-50/70 border border-brand-100 px-4 py-2.5 text-xs sm:text-sm text-slate-700">
+                <Icon name="shield" size={16} class="text-brand-600 shrink-0" />
+                <span>标准私有部署授权 <b>¥6,800</b>（1 台设备 · 1 个域名 · 50 用户），支持自有服务器 / NAS 与内网 AI。</span>
+              </div>
+            )}
+
+            <!-- 操作入口 -->
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href={`/products/${product.slug}/`} class="btn-primary px-5 py-2.5 text-sm">
+                了解产品详情
+                <Icon name="arrow-right" size={15} />
+              </a>
+              {product.externalUrl && (
+                <a
+                  href={product.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary px-4 py-2.5 text-sm"
+                >
+                  {product.externalLabel ?? '访问官网'}
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              )}
+              {product.additionalLinks.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary px-4 py-2.5 text-sm"
+                >
+                  {link.label}
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <!-- 视觉展示列 -->
+          <div class:list={[
+            'lg:col-span-6 relative overflow-hidden bg-gradient-to-br from-brand-50/90 via-white to-brand-50/50 p-6 sm:p-8 lg:p-10 flex items-center justify-center',
+            isEmail
+              ? 'lg:order-1 border-b lg:border-b-0 lg:border-r border-slate-100'
+              : 'lg:order-2 border-t lg:border-t-0 lg:border-l border-slate-100',
+          ]}>
+            <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+            <div class="absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-brand-200/35 blur-3xl pointer-events-none"></div>
+
+            {isRelayme ? (
+              <!-- Relayme 可视化工作流画布展示 -->
+              <div class="relative w-full rounded-2xl bg-white shadow-[var(--shadow-elevated)] ring-1 ring-slate-900/5 overflow-hidden">
+                <div class="flex items-center justify-between gap-2 px-4 h-10 bg-slate-50 border-b border-slate-100">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                    <span class="ml-2 text-[11px] font-medium text-slate-500">relayme.cn · 视觉 AI 工作流</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-medium text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                    流程可复用
+                  </span>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-4">
+                  <!-- 节点流步骤条 -->
+                  <div class="flex items-center justify-between gap-1.5 rounded-xl bg-slate-50/90 border border-slate-100 px-3 py-2.5">
+                    {[
+                      { icon: 'app', label: '商品参考图', active: false },
+                      { icon: 'sparkles', label: '场景图生成', active: true },
+                      { icon: 'eye', label: '选定首帧', active: false },
+                      { icon: 'bolt', label: '短片导出', active: false },
+                    ].map((node, idx) => (
+                      <>
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class:list={[
+                            'h-7 w-7 shrink-0 rounded-lg grid place-items-center',
+                            node.active
+                              ? 'bg-brand-gradient text-white shadow-sm shadow-brand-500/30'
+                              : 'bg-white text-brand-600 border border-brand-100',
+                          ]}>
+                            <Icon name={node.icon} size={14} />
+                          </span>
+                          <span class:list={[
+                            'text-[11px] font-medium truncate hidden sm:inline',
+                            node.active ? 'text-slate-900 font-semibold' : 'text-slate-500',
+                          ]}>
+                            {node.label}
+                          </span>
+                        </div>
+                        {idx < 3 && <Icon name="arrow-right" size={13} class="text-brand-300 shrink-0" />}
+                      </>
+                    ))}
+                  </div>
+
+                  <!-- 真实作品四宫格 -->
+                  <div class="grid grid-cols-2 gap-2.5">
+                    {(product.gallery ?? []).slice(0, 4).map((img, i) => {
+                      const tags = ['商品主视觉', '包装阵列', '场景延展', '人像棚拍'];
+                      return (
+                        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-900/5">
+                          <img
+                            src={img.src}
+                            alt={img.alt}
+                            width="600"
+                            height="450"
+                            loading={i === 0 ? 'eager' : 'lazy'}
+                            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                          />
+                          <span class="absolute bottom-2 left-2 text-[10px] font-medium text-white bg-slate-900/65 backdrop-blur-sm px-2 py-0.5 rounded-md">
+                            {tags[i] ?? '成片示例'}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <!-- 趣果私邮 AI 企业邮箱工作台展示 -->
+              <div class="relative w-full rounded-2xl bg-white shadow-[var(--shadow-elevated)] ring-1 ring-slate-900/5 overflow-hidden">
+                <div class="flex items-center justify-between gap-2 px-4 h-10 bg-slate-50 border-b border-slate-100">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                    <span class="ml-2 text-[11px] font-medium text-slate-500">quguo.email · 趣果私邮</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-medium text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                    私有部署 · 内网 AI
+                  </span>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-3.5">
+                  <!-- 收件列表摘要 -->
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2.5 rounded-xl border border-brand-200 bg-brand-50/60 px-3 py-2.5">
+                      <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-brand-gradient text-white">高优询盘</span>
+                      <div class="min-w-0 flex-1">
+                        <div class="text-xs font-semibold text-slate-900 truncate">Re: Request for quotation — 500 units</div>
+                        <div class="text-[11px] text-slate-500 truncate">buyer@globaltrade.com · 刚刚收到</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3 py-2">
+                      <span class="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">订单跟进</span>
+                      <span class="text-xs text-slate-600 truncate flex-1">Shipment confirmation &amp; packing list #A2049</span>
+                      <span class="text-[10px] text-slate-400 shrink-0">14:20</span>
+                    </div>
+                  </div>
+
+                  <!-- AI 关键信息提取 -->
+                  <div class="rounded-xl border border-brand-100 bg-gradient-to-br from-brand-50/70 to-white p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700">
+                        <Icon name="sparkles" size={14} /> AI 询盘要点提取
+                      </span>
+                      <span class="text-[10px] text-slate-400">多语言自动识别</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                      <div class="rounded-lg bg-white border border-slate-100 px-2.5 py-2">
+                        <div class="text-[10px] text-slate-400">采购数量</div>
+                        <div class="text-xs font-bold text-slate-900 mt-0.5">500 件</div>
+                      </div>
+                      <div class="rounded-lg bg-white border border-slate-100 px-2.5 py-2">
+                        <div class="text-[10px] text-slate-400">产品型号</div>
+                        <div class="text-xs font-bold text-brand-700 mt-0.5">需确认</div>
+                      </div>
+                      <div class="rounded-lg bg-white border border-slate-100 px-2.5 py-2">
+                        <div class="text-[10px] text-slate-400">客户诉求</div>
+                        <div class="text-xs font-bold text-slate-900 mt-0.5">报价与交期</div>
+                      </div>
+                    </div>
+
+                    <!-- 回复草稿 -->
+                    <div class="rounded-lg bg-white border border-slate-100 p-3">
+                      <div class="text-[10px] font-semibold text-slate-500 mb-1">英文回复草稿（待人工核对报价后发送）</div>
+                      <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Thank you for your inquiry on 500 units. Could you kindly confirm the exact model number so we can share our best quotation and earliest shipping date?
+                      </p>
+                      <div class="mt-2.5 flex items-center gap-2">
+                        <span class="text-[10px] font-semibold bg-brand-gradient text-white px-2.5 py-1 rounded-md">插入回复框</span>
+                        <span class="text-[10px] font-medium bg-slate-50 border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md">切换中文核对</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
-      )}
-      <div class="feature-body">
-        <p class="feature-type">{product.category}</p>
-        <h2><a href={`/products/${product.slug}/`}>{product.shortName}</a></h2>
-        <p class="feature-desc">{product.tagline}</p>
-        <div class="feature-links">
-          <a href={`/products/${product.slug}/`} aria-label={`了解${product.shortName}`}>了解产品 <Icon name="arrow-right" size={16}/></a>
-          <a href={product.externalUrl}>{product.externalLabel} <Icon name="arrow-up-right" size={14}/></a>
-          {product.additionalLinks.map(link => (
-            <a href={link.href}>{link.label} <Icon name="arrow-up-right" size={14}/></a>
-          ))}
-        </div>
-      </div>
-    </article>
-  ))}
+      </article>
+    );
+  })}
 </div>
-
-<style>
-  .product-pair { display:grid; gap:1.1rem; grid-template-columns:1.23fr 1fr; }
-  .feature-card { position:relative; display:flex; align-items:end; min-width:0; overflow:hidden; isolation:isolate; min-height:clamp(24rem,34vw,30rem); border-radius:1.4rem; }
-  .visual { background:#063d41; color:white; }
-  .feature-photo { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:55% 42%; }
-  .visual::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,#072a2dfc 0%,#072a2de5 24%,#072a2d55 49%,transparent 70%); }
-  .feature-body { padding:clamp(1.35rem,3vw,2.6rem); width:100%; }
-  .feature-type { font-size:.85rem; font-weight:600; letter-spacing:.1em; }
-  h2 { font-size:clamp(2.15rem,3.8vw,3.8rem); font-weight:650; letter-spacing:-.055em; line-height:1.16; margin:.45rem 0 .6rem; }
-  .feature-desc { font-size:clamp(.94rem,1.4vw,1.08rem); line-height:1.65; }
-  .feature-links { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1.1rem; margin-top:1.1rem; }
-  .feature-links a { display:inline-flex; align-items:center; gap:.25rem; min-height:2.5rem; font-size:.83rem; font-weight:650; }
-  .feature-links a:first-child { border:1px solid currentColor; border-radius:2rem; padding:0 .9rem; }
-  a:hover { text-decoration:underline; text-underline-offset:.24em; }
-  .mail { background:linear-gradient(140deg,#e3ede8,#e6eee2 62%,#dce9dd); color:#133b32; display:flex; flex-direction:column; justify-content:space-between; align-items:stretch; }
-  .mail-art { position:relative; display:grid; place-items:center; flex:1; padding:1.7rem 1.5rem .25rem; }
-  .letter { position:relative; width:min(76%,17rem); background:#fff; padding:.85rem 1.1rem .8rem; border:1px solid #cbdcd2; border-radius:.7rem; box-shadow:0 12px 30px #294d3715; transform:rotate(-3deg); }
-  .letter::before { content:''; position:absolute; z-index:-1; inset:.3rem -.42rem -.4rem .35rem; border:1px solid #c8d8cc; border-radius:.7rem; background:#f9fbf7; transform:rotate(5deg); }
-  .letter-head,.letter-line { display:flex; align-items:center; gap:.4rem; font-size:.72rem; }
-  .letter-head { color:#26684a; font-weight:650; }
-  .letter-title { font-family:Georgia,serif; font-size:1.23rem; margin:.32rem 0 .55rem; }
-  .letter-line { justify-content:space-between; border-top:1px solid #e4ebe5; padding:.28rem 0; color:#41564c; }
-  .letter-line b { font-weight:550; }
-  @media(max-width:740px) {
-    .product-pair { grid-template-columns:1fr; }
-    .feature-card { min-height:22rem; }
-    .mail-art { padding-top:1.6rem; }
-  }
-</style>

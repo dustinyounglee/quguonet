@@ -2,7 +2,7 @@
 
 /* ============================================================
    趣果科技 — 设计令牌
-   品牌主色沿用原站翠绿 #2dc26b，渐变辅色 #18b27c
+   严格保持品牌主色翠绿 #2dc26b，渐变辅色 #18b27c
    ============================================================ */
 @theme {
   --color-brand-50: #ecfdf3;
@@ -19,14 +19,17 @@
 
   --color-accent: #18b27c; /* 渐变辅色（偏青绿） */
 
-  --color-dark-950: #020617; /* 深色页面背景（用于 agent 等深色 hero） */
+  --color-dark-950: #020617;
 
-  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui,
-    -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04),
-    0 4px 16px rgba(16, 24, 40, 0.06);
-  --shadow-card-hover: 0 8px 28px rgba(15, 118, 75, 0.12);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 20px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 12px 32px rgba(15, 118, 75, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 24px 64px -12px rgba(15, 118, 75, 0.16),
+    0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
 html {
@@ -39,6 +42,7 @@ body {
   color: #0f172a;
   background: #ffffff;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 /* 品牌渐变工具类 */
@@ -52,15 +56,96 @@ body {
   color: transparent;
 }
 
-/* 细网格背景（用于 hero 等区块的科技感底纹） */
+/* 细网格背景（浅色区块与深色区块） */
 .bg-grid {
-  background-image: linear-gradient(rgba(45, 194, 107, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(45, 194, 107, 0.06) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(45, 194, 107, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 194, 107, 0.065) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgba(45, 194, 107, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 194, 107, 0.09) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
+/* 柔和品牌光晕（Hero 与重点区块） */
+.hero-surface {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(62% 58% at 12% 0%, rgba(45, 194, 107, 0.12) 0%, transparent 70%),
+    radial-gradient(50% 48% at 92% 12%, rgba(24, 178, 124, 0.1) 0%, transparent 68%);
+}
+
+/* 统一交互按钮与链接 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background-image: linear-gradient(135deg, var(--color-brand-500) 0%, var(--color-accent) 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -6px rgba(45, 194, 107, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -6px rgba(31, 166, 89, 0.5);
+  filter: brightness(1.03);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.btn-secondary:hover {
+  border-color: var(--color-brand-300);
+  color: var(--color-brand-700);
+  background: var(--color-brand-50);
+  transform: translateY(-1px);
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  color: var(--color-brand-700);
+  font-weight: 600;
+  transition: color 150ms ease, gap 150ms ease;
+}
+.action-link:hover {
+  color: var(--color-brand-800);
+  gap: 0.5rem;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-brand-700);
+  background: var(--color-brand-50);
+  border: 1px solid var(--color-brand-100);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
 /* ============================================================
-   长文排版（指南 / 博客）— 不依赖 typography 插件，保持依赖精简
+   长文排版（指南 / 博客 / 案例）
    ============================================================ */
 .prose {
   color: #334155;
@@ -75,7 +160,7 @@ body {
   font-weight: 700;
   color: #0f172a;
   scroll-margin-top: 6rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 .prose h3 {
   margin-top: 1.8em;
@@ -101,7 +186,7 @@ body {
 .prose li::marker { color: var(--color-brand-500); }
 .prose blockquote {
   margin: 1.6em 0;
-  padding: 0.2em 1.2em;
+  padding: 0.5em 1.2em;
   border-left: 4px solid var(--color-brand-400);
   background: var(--color-brand-50);
   border-radius: 0 0.5rem 0.5rem 0;
@@ -140,12 +225,15 @@ body {
 .prose img { border-radius: 0.75rem; margin: 1.6em 0; }
 .prose h2 + p, .prose h3 + p { margin-top: 0.6em; }
 
-.catalog-shell { width:min(100% - 2.25rem,76rem); margin-inline:auto; }
-.catalog-intro { display:grid; grid-template-columns:auto minmax(17rem,29rem); justify-content:space-between; align-items:end; gap:2rem; padding:clamp(2.7rem,6vw,5.8rem) 0 clamp(1.8rem,3.5vw,3.1rem); }
-.catalog-intro h1 { color:#102e26; font-size:clamp(2.3rem,4.9vw,4.6rem); font-weight:650; line-height:1.16; letter-spacing:-.06em; }
-.catalog-intro p { color:#48594f; line-height:1.85; max-width:34em; }
-.action-link { display:inline-flex; align-items:center; gap:.4rem; width:fit-content; color:#155b3d; font-weight:650; text-underline-offset:.24em; }
-.action-link:hover { text-decoration:underline; }
-:focus-visible { outline:3px solid #257b59; outline-offset:3px; }
-@media(max-width:800px) { .catalog-intro { grid-template-columns:1fr; gap:.9rem; } }
-@media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} }
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

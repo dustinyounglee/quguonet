@@ -1,12 +1,60 @@
 ---
+import { SITE } from '../lib/site';
 import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  title = '准备好使用趣果的 AI 软件了吗？',
+  subtitle = '直接浏览软件产品详情与官网入口，或联系产品支持团队了解私有化部署与团队授权方案。',
+  primaryLabel = '联系产品支持',
+  primaryHref = '/contact/',
+  secondaryLabel = '浏览软件产品',
+  secondaryHref = '/products/',
+} = Astro.props;
 ---
-<aside class="max-w-6xl mx-auto px-5 py-10">
-  <div class="flex flex-wrap items-center justify-between gap-5 border-y border-slate-200 py-6">
-    <p class="font-medium text-emerald-950">探索趣果的软件产品</p>
-    <div class="flex flex-wrap gap-5 text-sm">
-      <a class="action-link" href="/products/">查看产品目录 <Icon name="arrow-right" size={15}/></a>
-      <a class="action-link" href="/contact/">联系产品支持</a>
+<section class="px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+  <div class="max-w-7xl mx-auto bg-brand-gradient rounded-3xl px-6 sm:px-12 lg:px-16 py-12 sm:py-16 text-center relative overflow-hidden shadow-[0_24px_60px_-16px_rgba(31,166,89,0.45)]">
+    <div class="absolute inset-0 bg-grid opacity-35 pointer-events-none"></div>
+    <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-950/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-3xl mx-auto">
+      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">{title}</h2>
+      <p class="mt-4 text-base sm:text-lg text-white/90 leading-relaxed">{subtitle}</p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href={primaryHref}
+          class="inline-flex items-center justify-center gap-2 bg-white text-brand-700 font-semibold px-6 py-3.5 rounded-xl hover:bg-brand-50 transition-all shadow-md hover:-translate-y-0.5 w-full sm:w-auto"
+        >
+          {primaryLabel}
+          <Icon name="arrow-right" size={17} />
+        </a>
+        <a
+          href={secondaryHref}
+          class="inline-flex items-center justify-center gap-2 text-white font-medium px-6 py-3.5 rounded-xl ring-1 ring-white/40 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all w-full sm:w-auto"
+        >
+          {secondaryLabel}
+        </a>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/85">
+        <a href={`tel:${SITE.phone}`} class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <Icon name="phone" size={15} /> {SITE.phone}
+        </a>
+        <a href={`mailto:${SITE.email}`} class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <Icon name="mail" size={15} /> {SITE.email}
+        </a>
+        <span class="inline-flex items-center gap-1.5 text-white/75">
+          <Icon name="clock" size={15} /> {SITE.hours}
+        </span>
+      </div>
     </div>
   </div>
-</aside>
+</section>
