@@ -22,7 +22,7 @@ export const SITE = {
   // 联系方式（dustin@ 为对外咨询邮箱）
   email: 'dustin@quguonet.com',
   phone: '400-865-0758',
-  address: '佛山市顺德区大良街道南国东路388号美的广场写字楼1303',
+  address: '佛山市顺德区大良街道近良社区同晖路83号嘉德新地楼3座408',
   addressHK: 'FLAT/RM 1101, 11/F, TOWER 1, CHEUNG SHA WAN PLAZA, 833 CHEUNG SHA WAN ROAD, LAI CHI KOK, KL, HONG KONG',
   hours: '周一至周五 9:00–18:30',
   icp: '粤ICP备14025116号-1',
