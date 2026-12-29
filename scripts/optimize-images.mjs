@@ -6,11 +6,12 @@ import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MAX_EDGE = 1200;      // 长边上限（缩略图展示足够，含 retina 余量）
+const MAX_EDGE = 1280;      // 长边上限（缩略图与灯箱展示足够，含 retina 余量）
 const QUALITY = 80;         // WebP 质量
 const DIRS = [
   'public/images/products/jobs123',
   'public/images/products/relayme',
+  'public/images/xe',
 ];
 
 const isRaster = (f) => ['.png', '.jpg', '.jpeg'].includes(extname(f).toLowerCase());

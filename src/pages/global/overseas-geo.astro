@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import ConsultSection from '../../components/ConsultSection.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+import { serviceSchema } from '../../lib/schema';
+
+const pageUrl = new URL('/global/overseas-geo/', SITE.url).href;
+
+const platforms = [
+  { name: 'ChatGPT 联网搜索', desc: '欧美及全球采购商直接用母语提问“寻找某某产品 OEM 供应商并附官网”，AI 会现场抓取并列举 3–5 家工厂。' },
+  { name: 'Google AI Overview', desc: 'Google 搜索结果最顶部的 AI 摘要，占据首屏核心视野，优先引用结构清晰、事实可核验的厂家页面。' },
+  { name: 'Bing Copilot / AI 摘要', desc: '大量欧美企业采购使用 Windows 与 Edge 办公环境，Bing 索引同时直接为多个大模型联网检索供源。' },
+  { name: 'Perplexity 与多语种 AI', desc: '擅长深度供应商调研与对比，高度依赖页面里的具体规格、认证、起订量与跨站实体一致性。' },
+];
+
+const steps = [
+  {
+    step: '01',
+    title: '建立目标市场“无品牌采购问题库”与基线',
+    desc: '站在买家视角，用英语及德、西、法、阿、俄等目标语种建立 20–50 个不带品牌名的真实采购问题（OEM、贴牌、拿样、认证），逐一实测并截图留存当前 AI 回答基线。',
+  },
+  {
+    step: '02',
+    title: '把工厂优势改写成“AI 读得懂、敢引用”的事实页',
+    desc: 'AI 不引用空洞的广告形容词，它优先引用有明确实体信息的页面：工厂所在地、核心型号与容量/功率参数、是否支持小批量打样、适用标准与清晰 FAQ。',
+  },
+  {
+    step: '03',
+    title: '补齐多语种落地页与 Schema 实体关联',
+    desc: '为重点品类建设独立着陆页与结构化数据（Organization、Product、FAQPage、BreadcrumbList），开放 GPTBot / OAI-SearchBot / PerplexityBot / Google-Extended 抓取权限。',
+  },
+  {
+    step: '04',
+    title: '周期复测与询盘归因迭代',
+    desc: '按月用相同问题集复测各 AI 平台，统计“品牌提及率、官网链接引用率、自然搜索变化和有效询盘”，针对未命中的平台（如 Gemini、特定语种）做定向内容补强。',
+  },
+];
+
+const compareRows = [
+  ['用户行为', '在 Google 输入关键词，点开多个网页逐一筛选', '直接向 ChatGPT / AI 提完整采购需求，先看 AI 推荐的 3–5 家'],
+  ['核心竞争点', '关键词匹配、页面速度、外链权重、点击率', '可核验的产品事实密度、实体清晰度、直接问答结构、多源印证'],
+  ['典型短板', '新站或小语种站很难快速挤进 Google 前三', '即使部分小语种 Google 首页未见，ChatGPT 仍可能优先推荐（X&E 实测已验证）'],
+  ['最佳策略', '打好独立站技术与核心品类词排名底座', '与 SEO 共享同一套扎实内容，针对采购问题做结构化增强与周期复测'],
+];
+
+const faqs = [
+  {
+    q: '海外 GEO 优化真的能让 ChatGPT 推荐我们工厂吗？',
+    a: '可以显著提升被 AI 检索和优先列出的概率。在我们的中山小家电出海案例 X&E 中，2026 年 12 月 29 日实测 16 种语言的不带品牌 OEM 采购提问，ChatGPT 全部列出了 X&E 官网，其中 14 种语言排在首位。同时我们也要如实说明：AI 生成回答存在动态波动，同一批词在 Gemini 暂未入选，因此必须通过持续监测和迭代推进，不能承诺“绝对永久第一”。',
+  },
+  {
+    q: '我们连英文站都还没做，可以直接做海外 GEO 吗？',
+    a: 'AI 联网推荐供应商时，核心依据依然是你的官方独立站和公开可查的企业信息。如果没有高速、清晰的外贸独立站，即便被提及也留不住询盘。建议从「精简核心品类独立站 + 海外 GEO 基建」同步起步。',
+  },
+  {
+    q: '做海外 GEO 需要写很多 AI 生成的水文吗？',
+    a: '恰恰相反。大量空洞的 AI 水文不仅会被 Google 降权，也缺少能让 ChatGPT 引用的独特事实。真正有效的 GEO 内容来自工厂自己的真实型号、实测参数、打样条件、包装定制细节、行业选型对比和客户常见问题。',
+  },
+  {
+    q: '海外 GEO 见效大概需要多长时间？',
+    a: '取决于你现有域名的基础、行业竞争烈度以及内容落地速度。通常网站技术与事实结构优化上线后，4–8 周可以开始在联网 AI 搜索与 Google AI Overview 复测中观察到引用变化，3–6 个月逐步形成多语种稳定覆盖。',
+  },
+];
+---
+<BaseLayout
+  title="海外 GEO 优化｜ChatGPT 与 AI 搜索获客"
+  description="面向中国内地外贸企业的海外 GEO（生成式引擎优化）服务：围绕欧美及小语种买家采购问题，提升品牌在 ChatGPT、Google AI Overview 与 Bing 中的推荐可见度与官网引用。"
+  keywords="海外 GEO 优化, 外贸 GEO, 生成式引擎优化, ChatGPT 推荐优化, AI 搜索获客, 外贸 AI 获客, 大湾区 GEO 服务商"
+>
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <Breadcrumbs items={[{ name: '海外获客', url: '/global/' }, { name: '海外 GEO 优化', url: '/global/overseas-geo/' }]} />
+
+      <div class="mt-8 max-w-3xl">
+        <span class="section-eyebrow">
+          <Icon name="sparkles" size={14} /> Generative Engine Optimization · 海外 AI 搜索获客
+        </span>
+        <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+          海外 GEO 优化：<br />
+          <span class="text-brand-gradient">让 ChatGPT 与 Google AI 主动推荐你</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-8">
+          越来越多海外品牌采购商不再翻 10 页谷歌结果，而是直接问 ChatGPT：<em>“List five OEM manufacturers of [你的产品] with official websites.”</em> 海外 GEO 优化的目标，就是让你的工厂成为 AI 联网回答里<strong class="text-slate-900">率先列出、直接附官网链接</strong>的候选供应商。
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3.5">
+          <a href="#consult" class="btn-primary px-6 py-3.5 text-sm sm:text-base">
+            预约 AI 搜索基线实测
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/cases/xe-appliance/" class="btn-secondary px-6 py-3.5 text-sm sm:text-base">
+            看 X&amp;E 16 种语言 ChatGPT 实测
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 覆盖哪些海外 AI 入口 ── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-3">海外采购商正在通过哪些 AI 入口找工厂？</h2>
+    <p class="text-slate-600 mb-10 max-w-2xl">我们在优化时会同步监测并验证四大主流海外搜索与 AI 问答入口，而不是只看单一平台。</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {platforms.map((p) => (
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[var(--shadow-card)]">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4">
+            <Icon name="sparkles" size={20} />
+          </span>
+          <h3 class="font-bold text-slate-900">{p.name}</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">{p.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── GEO vs 传统 SEO ── -->
+  <section class="bg-slate-50/80 border-y border-slate-100 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-8">海外 GEO 与传统 Google SEO 怎么配合？</h2>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-brand-50 text-slate-900 border-b border-slate-200">
+              <th class="p-4 font-bold">对比维度</th>
+              <th class="p-4 font-semibold text-slate-700">传统外贸 Google SEO</th>
+              <th class="p-4 font-bold text-brand-800">海外 GEO（生成式引擎优化）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {compareRows.map(([dim, seo, geo]) => (
+              <tr>
+                <td class="p-4 font-semibold text-slate-900 whitespace-nowrap">{dim}</td>
+                <td class="p-4 text-slate-600">{seo}</td>
+                <td class="p-4 text-slate-800 bg-brand-50/30 font-medium">{geo}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 四步方法论 ── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="max-w-3xl mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">趣果海外 GEO 可复测四步法</h2>
+      <p class="mt-2.5 text-slate-600">不讲黑箱概念，每一步都有明确的测试记录、优化页面与周期复测对照表。</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6">
+      {steps.map((s) => (
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-7">
+          <span class="text-sm font-mono font-bold text-brand-600">PHASE {s.step}</span>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">{s.title}</h3>
+          <p class="mt-2.5 text-sm text-slate-600 leading-7">{s.desc}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-brand-50/80 border border-brand-100 p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900">延伸阅读：我们到底改了什么，才让 X&amp;E 在 16 语种 ChatGPT 全部入选？</h3>
+        <p class="mt-1 text-sm text-slate-600">查看完整实测截图与 5 个可复用的独立站改造动作。</p>
+      </div>
+      <div class="flex flex-wrap gap-4 shrink-0 text-sm">
+        <a href="/blog/how-xe-ranked-google-and-chatgpt/" class="action-link">读复盘文章 →</a>
+        <a href="/cases/xe-appliance/" class="action-link">看 16 国实测案例 →</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} title="海外 GEO 优化常见问题" />
+
+  <ConsultSection
+    id="consult"
+    defaultTopic="海外 GEO / SEO 优化"
+    title="想知道 ChatGPT 现在有没有推荐你的工厂？"
+    subtitle="把你的核心产品英文名和官网发给我们，我们可以先帮你用不带品牌名的采购词做一轮快速实测。"
+    sourceLabel="海外 GEO 优化页"
+  />
+
+  <JsonLd
+    schema={serviceSchema({
+      name: '海外 GEO 优化服务（生成式引擎优化）',
+      description: '为中国内地外贸工厂和 B2B 企业提供 ChatGPT、Google AI Overview、Bing Copilot 等海外 AI 搜索推荐可见度优化与周期复测服务。',
+      url: pageUrl,
+      serviceType: '海外 GEO 优化',
+    })}
+  />
+</BaseLayout>

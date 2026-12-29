@@ -14,6 +14,7 @@ const services = defineCollection({
   schema: z.object({
     slug: z.string(),
     name: z.string(),
+    seoTitle: z.string().optional(),
     shortName: z.string(),
     order: z.number().default(0),
     // 'agent' | 'app' | 'llm' | 'iot' —— 用于选取内置 SVG 图标
@@ -49,6 +50,7 @@ const cases = defineCollection({
     stack: z.array(z.string()).default([]),
     services: z.array(z.string()).default([]), // 关联 service slug
     cover: z.string().optional(),
+    keywords: z.string().optional(),
     pubDate: z.coerce.date(),
     order: z.number().default(0),
     draft: z.boolean().default(false),
@@ -95,6 +97,7 @@ const products = defineCollection({
   schema: z.object({
     slug: z.string(),
     name: z.string(),
+    seoTitle: z.string().optional(),
     shortName: z.string(),
     order: z.number().default(0),
     icon: z.string(),

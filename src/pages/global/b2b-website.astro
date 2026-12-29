@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import ConsultSection from '../../components/ConsultSection.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+import { serviceSchema } from '../../lib/schema';
+
+const pageUrl = new URL('/global/b2b-website/', SITE.url).href;
+
+const painPoints = [
+  {
+    title: '海外访问卡顿、图片加载 5 秒以上',
+    desc: '很多外贸站把服务器放在国内或塞满臃肿 WordPress 插件，欧美采购商点开白屏几秒直接关闭，Google Core Web Vitals 也不达标。',
+  },
+  {
+    title: '满屏公司口号，找不到买家关心的参数',
+    desc: '海外 B2B 采购商看重的是：你是不是源头工厂、支不支持 OEM/ODM、最小起订量与拿样政策、产品规格表和认证，而不是空泛的“Quality First”。',
+  },
+  {
+    title: '多语言机翻混乱、缺少 SEO/GEO 底层代码',
+    desc: '没有规范的目录式 URL、缺少 hreflang、缺少 Product/FAQ 结构化数据，导致搜索引擎和 ChatGPT 抓不懂你的产品优势。',
+  },
+  {
+    title: '询盘入口隐蔽，销售不知道客户看中哪款',
+    desc: '只留一个通用 Contact 页，买家看完型号还要手动复制型号发邮件，转化率极低，也无法统计哪些产品页真正带来询盘。',
+  },
+];
+
+const compareRows = [
+  ['访问速度（欧美/全球）', '静态 HTML + 全球边缘分发，毫秒级首屏', '依赖服务器与插件缓存，装多易变慢', '依赖平台模板，定制空间受限'],
+  ['Google SEO 与 GEO 适配', '纯净语义 HTML、结构化数据、hreflang 完全可控', '需叠加多个 SEO 插件，代码冗余多', '偏向 C 端电商逻辑，B2B OEM 场景较弱'],
+  ['多语言 B2B 产品目录', '按品类、型号、参数表与拿样说明深度定制', '多语言插件常引发冲突或卡顿', '多语言与 B2B 询盘功能多需额外付费插件'],
+  ['数据与网站所有权', '代码、域名、内容与询盘数据 100% 归企业', '归企业，但需持续维护插件安全漏洞', '平台强绑定，按月/年持续付费'],
+];
+
+const deliverables = [
+  {
+    step: '01',
+    title: '采购词调研与站点信息架构',
+    desc: '根据目标国家和产品线，先拆出核心品类页、OEM/ODM 专题页、应用场景页与多语言 URL 结构，再动手设计页面。',
+  },
+  {
+    step: '02',
+    title: 'B2B 转化型产品目录与规格系统',
+    desc: '支持按型号对比参数、下载 PDF 规格书、标明打样与定制流程，每个型号旁自带“带型号自动填充”的询价入口。',
+  },
+  {
+    step: '03',
+    title: 'SEO / GEO 原生技术底座',
+    desc: '内置规范 Canonical、Sitemap、hreflang、Product / FAQ / Organization JSON-LD、WebP/AVIF 响应式图片与全站高速访问优化。',
+  },
+  {
+    step: '04',
+    title: '上线验收、追踪与移交培训',
+    desc: '配置 Google Search Console、海外表单送达测试、询盘来源页追踪，并交付内容维护手册，团队自己就能持续上新产品。',
+  },
+];
+
+const faqs = [
+  {
+    q: '做一套外贸 B2B 独立站一般需要多少钱？',
+    a: '费用取决于目标语言数量、产品 SKU 规模、是否需要多语言深度文案整理以及自定义交互模块。我们坚持按范围一次性清晰报价，不含隐性年费绑架；欢迎发来产品目录，我们先给出透明的配置区间。',
+  },
+  {
+    q: '你们用什么技术建外贸独立站？以后自己更新产品麻烦吗？',
+    a: '我们主要采用面向现代 SEO 与全球速度优化的静态/混合架构（如 Astro / Next.js + 全球 CDN），也可根据客户团队习惯对接轻量 CMS 后台。上线后业务员或运营可以直接在后台新增产品型号、修改参数和发文章，不需要懂代码。',
+  },
+  {
+    q: '建站包含英文或小语种文案撰写吗？',
+    a: '包含基于你现有中文资料和产品规格的海外买家视角梳理与专业多语言润色。我们会重点核对行业术语、认证表述和 OEM 条件，避免出现让海外采购商一眼看穿的生硬机翻。',
+  },
+  {
+    q: '建完站是不是就有 Google 排名和询盘了？',
+    a: '建站相当于把“合规、高速、能承接转化”的展厅盖好，同时打通 Google 抓取和 AI 理解的地基。像我们的中山小家电案例 X&E，是在扎实独立站的基础上，持续围绕买家采购问题优化内容和外部信号才稳定排进前列的。如果希望建站后持续拉升排名，可以搭配海外 SEO / GEO 持续优化。',
+  },
+];
+---
+<BaseLayout
+  title="外贸独立站建设｜B2B 工厂多语言独立站开发"
+  description="专为中国内地与大湾区制造工厂打造的高速 B2B 外贸独立站：静态高速架构、全球 CDN、多语言型号目录与原生 Google SEO / GEO 底层代码，让海外买家看完就能发询盘。"
+  keywords="外贸独立站建设, B2B 外贸独立站, 工厂外贸建站, 佛山外贸建站, 大湾区外贸独立站, 多语言独立站开发"
+>
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <Breadcrumbs items={[{ name: '海外获客', url: '/global/' }, { name: '外贸独立站建设', url: '/global/b2b-website/' }]} />
+
+      <div class="mt-8 max-w-3xl">
+        <span class="section-eyebrow">
+          <Icon name="rocket" size={14} /> B2B 工厂出海建站标准
+        </span>
+        <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+          外贸独立站建设：<br />
+          <span class="text-brand-gradient">为 Google 排名与 OEM 询价而生</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-8">
+          外贸独立站不是中文官网的英文翻译件，而是工厂在海外 24 小时接待采购商的线上展厅。我们采用高速静态架构与原生 SEO/GEO 代码，把你的产能、型号、认证和打样政策讲清楚，让海外买家搜得到、信得过、愿意留询盘。
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3.5">
+          <a href="#consult" class="btn-primary px-6 py-3.5 text-sm sm:text-base">
+            获取建站方案与报价区间
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/cases/xe-appliance/" class="btn-secondary px-6 py-3.5 text-sm sm:text-base">
+            查看中山 X&amp;E 建站实测案例
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 痛点排查 ── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="max-w-2xl mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">为什么 80% 的工厂外贸站建完就“吃灰”？</h2>
+      <p class="mt-2.5 text-slate-600">对照检查一下，你现有的网站或准备外包的建站方案有没有踩这四个坑：</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6">
+      {painPoints.map((p, i) => (
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[var(--shadow-card)]">
+          <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">常见误区 0{i + 1}</span>
+          <h3 class="mt-3.5 text-lg font-bold text-slate-900">{p.title}</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-7">{p.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── 建站方案横向对比表 ── -->
+  <section class="bg-slate-50/80 border-y border-slate-100 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">B2B 工厂外贸站技术选型对比</h2>
+        <p class="mt-2.5 text-slate-600">C 端零售适合 Shopify，但重规格、重搜索排名、重询盘转化的 B2B 工厂，架构选对能省下大量后期推广费。</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-brand-50 text-slate-900 border-b border-slate-200">
+              <th class="p-4 font-bold">评估维度</th>
+              <th class="p-4 font-bold text-brand-800">趣果高速静态 / 现代 B2B 架构</th>
+              <th class="p-4 font-semibold text-slate-600">传统 WordPress 模板站</th>
+              <th class="p-4 font-semibold text-slate-600">通用 SaaS 建站平台</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {compareRows.map(([dim, ours, wp, saas]) => (
+              <tr>
+                <td class="p-4 font-semibold text-slate-900 whitespace-nowrap">{dim}</td>
+                <td class="p-4 text-slate-800 bg-brand-50/30 font-medium">{ours}</td>
+                <td class="p-4 text-slate-600">{wp}</td>
+                <td class="p-4 text-slate-600">{saas}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-slate-500">
+        延伸阅读：<a href="/blog/b2b-export-website-selection/" class="action-link">《外贸独立站建站选 WordPress、Shopify 还是静态架构？深度对比》→</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── 交付四步 ── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-10">趣果外贸独立站完整交付清单</h2>
+    <div class="grid sm:grid-cols-2 gap-6">
+      {deliverables.map((d) => (
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-7">
+          <span class="text-sm font-mono font-bold text-brand-600">STEP {d.step}</span>
+          <h3 class="mt-2 text-lg font-bold text-slate-900">{d.title}</h3>
+          <p class="mt-2.5 text-sm text-slate-600 leading-7">{d.desc}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-slate-900 text-white p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <p class="text-xs font-semibold text-brand-300">真实落地参考</p>
+        <h3 class="mt-1.5 text-xl font-bold">看看中山 X&amp;E 独立站如何把“品类词”变成按型号询价</h3>
+        <p class="mt-2 text-sm text-slate-300">Google 英文 6 组核心采购词全进前二，ChatGPT 16 种语言实测 14 次首位列出。</p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/cases/xe-appliance/" class="btn-primary px-5 py-3 text-sm">查看 X&amp;E 案例</a>
+        <a href="/global/overseas-geo/" class="inline-flex items-center gap-1.5 rounded-xl border border-white/25 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors">
+          了解海外 GEO →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} title="外贸独立站建设常见问题" />
+
+  <ConsultSection
+    id="consult"
+    defaultTopic="外贸独立站建设"
+    title="把你的产品目录发给我们，评估 B2B 独立站结构与报价"
+    subtitle="告诉我们你的主营产品、预计语言版本和现有网站（如有），工作日内回复建站建议与架构规划。"
+    sourceLabel="外贸独立站建设页"
+  />
+
+  <JsonLd
+    schema={serviceSchema({
+      name: 'B2B 外贸独立站建设服务',
+      description: '面向中国内地及大湾区外贸工厂的多语言 B2B 独立站设计与开发，采用高速静态架构与原生 Google SEO / 海外 GEO 代码底座。',
+      url: pageUrl,
+      serviceType: '外贸独立站建设',
+    })}
+  />
+</BaseLayout>

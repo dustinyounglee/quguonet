@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
-<BaseLayout title={`#${tag} 相关文章`} description={`趣果科技博客中关于「${tag}」的全部文章。`} keywords={tag} noindex={posts.length < 2}>
+<BaseLayout title={`#${tag} 相关文章`} description={`趣果科技博客中关于「${tag}」的全部文章。`} keywords={tag} noindex={true}>
   <section class="bg-gradient-to-b from-brand-50/70 to-white border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
       <Breadcrumbs items={[{ name: '博客', url: '/blog/' }, { name: `#${tag}`, url: `/blog/tags/${tag}/` }]} />

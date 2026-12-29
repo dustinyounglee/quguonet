@@ -7,6 +7,7 @@ import Mockup from '../components/Mockup.astro';
 import CaseCard from '../components/CaseCard.astro';
 import FAQ from '../components/FAQ.astro';
 import CTASection from '../components/CTASection.astro';
+import ConsultSection from '../components/ConsultSection.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { SITE } from '../lib/site';
 import { productSchema } from '../lib/schema';
@@ -29,7 +30,7 @@ const primaryLinks = [
   ...product.additionalLinks.map((l) => ({ label: l.label, href: l.href, external: true })),
 ];
 ---
-<BaseLayout title={product.name} description={product.summary} keywords={product.keywords}>
+<BaseLayout title={product.seoTitle ?? product.name} description={product.summary} keywords={product.keywords}>
   <!-- ── Hero ── -->
   <section class="relative overflow-hidden hero-surface border-b border-slate-100">
     <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
@@ -363,11 +364,35 @@ const primaryLinks = [
   <!-- ── FAQ ── -->
   <FAQ faqs={product.faqs} title={`${product.shortName} 常见问题`} />
 
-  <!-- ── CTA ── -->
-  <CTASection
-    title={`开始了解与使用 ${product.shortName}`}
-    subtitle="欢迎前往对应产品官网体验，或直接联系趣果产品支持团队确认账户、部署与授权细节。"
-  />
+  {product.slug === 'ai-email' && (
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-slate-900">延伸阅读：外贸企业邮箱选型与部署实操</h2>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
+          <a href="/blog/buyout-vs-subscription-enterprise-email/" class="action-link">50 人公司买断制 vs 订阅制三年成本对比 →</a>
+          <a href="/blog/quguo-email-private-deploy/" class="action-link">自有服务器 / NAS 私有部署实操说明 →</a>
+          <a href="/blog/quguo-email-inquiry-workflow/" class="action-link">外贸英文询盘自动整理示例 →</a>
+          <a href="/guides/foreign-trade-inquiry-system-guide/" class="action-link">外贸邮箱与询盘跟进选型指南 →</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ── CTA / 咨询 ── -->
+  {product.slug === 'ai-email' ? (
+    <ConsultSection
+      id="consult"
+      defaultTopic="趣果私邮 AI 企业邮箱"
+      title="评估 50 人买断制私有部署或申请演示"
+      subtitle="告诉我们当前团队人数、是否已有自有服务器或 NAS，以及主要往来邮件语种，扫码加企业微信快速沟通。"
+      sourceLabel="趣果私邮产品页"
+    />
+  ) : (
+    <CTASection
+      title={`开始了解与使用 ${product.shortName}`}
+      subtitle="欢迎前往对应产品官网体验，或直接联系趣果产品支持团队确认账户、部署与授权细节。"
+    />
+  )}
 
   <JsonLd schema={productSchema({
     name: product.name,

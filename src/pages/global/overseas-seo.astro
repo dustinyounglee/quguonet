@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import ConsultSection from '../../components/ConsultSection.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+import { serviceSchema } from '../../lib/schema';
+
+const pageUrl = new URL('/global/overseas-seo/', SITE.url).href;
+
+const keywordLayers = [
+  {
+    layer: '核心品类 + 工厂词',
+    examples: 'glass air fryer OEM / ODM / manufacturer / supplier / factory China',
+    intent: '高意向 B2B 找源头工厂，直接决定主品类页的自然询盘质量',
+  },
+  {
+    layer: '贴牌与定制服务词',
+    examples: 'private label ... / custom logo ... / wholesale supplier with samples',
+    intent: '品牌商与进口商确认贴牌、起订量与拿样政策的关键决策词',
+  },
+  {
+    layer: '规格参数与场景长尾词',
+    examples: '4.5L glass air fryer / steam glass air fryer / commercial ...',
+    intent: '竞争度更低、转化精准，买家往往已带着具体需求找对应型号',
+  },
+  {
+    layer: '小语种本地采购词',
+    examples: '德语 / 西班牙语 / 法语 / 韩语 / 葡语 / 俄语 本地习惯叫法',
+    intent: '避开英语红海竞争，抢占欧洲、拉美、日韩与中东增量市场',
+  },
+];
+
+const checklist = [
+  {
+    title: '技术 SEO 体检与彻底修复',
+    items: [
+      '统一 HTTP/HTTPS 与 www/主域 301 重定向，消除重复内容权重分流',
+      '优化 Core Web Vitals（静态 HTML 边缘缓存、WebP/AVIF、消除 CLS 抖动）',
+      '部署规范化 Sitemap（含准确 lastmod）、robots.txt、Canonical 与多语种 hreflang',
+    ],
+  },
+  {
+    title: '页面结构与采购意图对齐',
+    items: [
+      '一页打透一组核心采购意图，杜绝把所有产品堆在首页或单页简介里',
+      '重构 Title、H1、品类说明、型号对比表与 FAQ 结构化数据（JSON-LD）',
+      '建立「支柱品类页 ↔ 型号详情页 ↔ 选型文章」双向内链权重闭环',
+    ],
+  },
+  {
+    title: '数据驱动的持续排名增长',
+    items: [
+      '全程接入 Google Search Console，监控核心词曝光、平均排名与点击率',
+      '按月复盘未进首页的潜力词，定向补充产品参数、实测资料与买家答疑',
+      '结合海外 GEO 优化，让同一批高质量页面同时获得自然搜索与 AI 推荐',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: '外贸 Google SEO 和投 Google Ads 竞价广告怎么选？',
+    a: 'Google Ads 见效快，但停投即停流，且热门工业品/消费品点击成本逐年走高；Google SEO 属于长期资产，排名稳定后每次点击不额外扣费，而且海外 B2B 采购商对自然搜索前列的工厂天然信任度更高。成熟外贸团队通常用 Ads 测品、用 SEO + GEO 沉淀长期免费询盘。',
+  },
+  {
+    q: '外贸 SEO 优化需要多久能看到排名？',
+    a: '技术修复和页面重构上线后，Google 通常在 2–6 周完成重新抓取与索引评估；长尾型号词和小语种词一般在 1–3 个月内开始出现明显排名与曝光，竞争激烈的英语核心品类词往往需要 3–6 个月持续优化。',
+  },
+  {
+    q: '你们会用黑帽群发外链吗？会不会导致网站被谷歌 K 站？',
+    a: '坚决不做黑帽群发、垃圾目录站或隐藏关键词堆积。Google 的 Helpful Content 与 Spam 算法对作弊站点惩罚极严。我们所有优化都围绕真实产品信息、纯净静态代码、买家搜索意图和合规品牌背书展开，确保长期安全复利。',
+  },
+  {
+    q: '怎么验收 Google SEO 效果？',
+    a: '以客户自己拥有权限的 Google Search Console 数据为核心依据：查看非品牌采购词的自然曝光量、点击量、目标关键词排名走势，以及绑定在询盘页的真实询盘数量。',
+  },
+];
+---
+<BaseLayout
+  title="外贸 Google SEO 优化｜B2B 独立站谷歌自然排名"
+  description="专注中国制造工厂与 B2B 外贸企业的外贸 Google SEO 优化服务：围绕英语及小语种 OEM/ODM 采购词重构页面、修复技术 SEO 瓶颈，稳定提升谷歌自然搜索排名与免费询盘。"
+  keywords="外贸 Google SEO, 外贸 SEO 优化, B2B 谷歌排名优化, 独立站 SEO, 小语种外贸 SEO, 佛山外贸 SEO"
+>
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <Breadcrumbs items={[{ name: '海外获客', url: '/global/' }, { name: '外贸 Google SEO', url: '/global/overseas-seo/' }]} />
+
+      <div class="mt-8 max-w-3xl">
+        <span class="section-eyebrow">
+          <Icon name="chart" size={14} /> 白帽技术 SEO · 面向 B2B 采购词
+        </span>
+        <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+          外贸 Google SEO 优化：<br />
+          <span class="text-brand-gradient">抢占海外买家自然搜索首页</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-8">
+          Google 依然是全球 B2B 采购商寻找中国源头工厂的第一入口，也是 ChatGPT、Google AI Overview 等大模型联网检索的重要底层来源。我们从技术底座、采购词矩阵到多语种内容，帮外贸企业把自然搜索做成停不下来的长期询盘渠道。
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3.5">
+          <a href="#consult" class="btn-primary px-6 py-3.5 text-sm sm:text-base">
+            免费做一次独立站 SEO 体检
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/cases/xe-appliance/" class="btn-secondary px-6 py-3.5 text-sm sm:text-base">
+            看 X&amp;E 谷歌 6 词全进前二实测
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── B2B 采购词四层矩阵 ── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="max-w-3xl mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">B2B 外贸 SEO 不是堆大词，而是打透四层采购词</h2>
+      <p class="mt-2.5 text-slate-600">普通 C 端词流量大却全是零售买家；真正给工厂带来大单的，是下面这四类高采购意图词：</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-brand-50 text-slate-900 border-b border-slate-200">
+            <th class="p-4 font-bold">词库层级</th>
+            <th class="p-4 font-bold">典型英文 / 小语种写法示例</th>
+            <th class="p-4 font-bold">商业价值与落地页策略</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {keywordLayers.map((k) => (
+            <tr>
+              <td class="p-4 font-semibold text-slate-900 whitespace-nowrap">{k.layer}</td>
+              <td class="p-4 font-mono text-xs text-brand-800 bg-slate-50/70">{k.examples}</td>
+              <td class="p-4 text-slate-600">{k.intent}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 三大核心优化工作 ── -->
+  <section class="bg-slate-50/80 border-y border-slate-100 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-10">我们具体帮你优化哪三块？</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        {checklist.map((c, i) => (
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[var(--shadow-card)]">
+            <span class="text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">0{i + 1}</span>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">{c.title}</h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-600 leading-6">
+              {c.items.map((it) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" size={16} class="text-brand-500 mt-1 shrink-0" />
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-6 text-sm">
+        <a href="/global/b2b-website/" class="action-link">先看高速外贸独立站建站标准 →</a>
+        <a href="/global/overseas-geo/" class="action-link">搭配海外 GEO（ChatGPT 推荐优化）→</a>
+        <a href="/guides/overseas-b2b-geo-seo-guide/" class="action-link">阅读完整 SEO + GEO 实战指南 →</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} title="外贸 Google SEO 常见问题" />
+
+  <ConsultSection
+    id="consult"
+    defaultTopic="海外 GEO / SEO 优化"
+    title="把现有网址发给我们，免费排查 Google 收录与技术瓶颈"
+    subtitle="我们会检查你网站的海外速度、301 规范化、核心采购词页面结构与索引状态，给出可落地的优化清单。"
+    sourceLabel="外贸 Google SEO 页"
+  />
+
+  <JsonLd
+    schema={serviceSchema({
+      name: '外贸 Google SEO 优化服务',
+      description: '为中国内地外贸独立站提供技术 SEO 修复、B2B 采购词规划、多语言页面结构优化与 Search Console 持续增长服务。',
+      url: pageUrl,
+      serviceType: '外贸 Google SEO 优化',
+    })}
+  />
+</BaseLayout>

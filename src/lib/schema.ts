@@ -7,6 +7,14 @@ import { SITE, IOT } from './site';
 const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
 
+const AREA_SERVED = [
+  { '@type': 'Country', name: '中国' },
+  { '@type': 'AdministrativeArea', name: '广东省' },
+  { '@type': 'City', name: '佛山市' },
+  { '@type': 'Place', name: '粤港澳大湾区' },
+  { '@type': 'Place', name: '香港' },
+];
+
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
@@ -54,31 +62,35 @@ export function organizationSchema() {
         },
       },
     ],
-    areaServed: { '@type': 'Country', name: 'CN' },
-    knowsLanguage: ['zh-CN'],
+    areaServed: AREA_SERVED,
+    knowsLanguage: ['zh-CN', 'en'],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: SITE.phone,
       contactType: 'sales',
       email: SITE.email,
-      areaServed: 'CN',
+      areaServed: ['CN', 'HK'],
       availableLanguage: ['zh-CN'],
     },
     award: [SITE.qualification],
     knowsAbout: [
-      '视觉 AI 工作流',
+      '外贸独立站建设',
+      '海外 GEO 优化',
+      '外贸 Google SEO',
+      'B2B 制造业出海获客',
       'AI 企业邮箱',
+      '企业邮箱私有化部署',
       '外贸询盘处理',
-      'AI 智能体',
+      'WhatsApp 外贸接入',
       'ERP 与企业信息化',
-      'IM 即时通讯',
-      '小程序电商',
-      '音视频直播',
-      '智慧园区',
       '物联网设备管理',
     ],
-    brand: { '@type': 'Brand', name: IOT.name, url: IOT.url },
-    sameAs: SITE.sameAs,
+    brand: [
+      { '@type': 'Brand', name: '趣果私邮', url: 'https://quguo.email' },
+      { '@type': 'Brand', name: IOT.name, url: IOT.url },
+      { '@type': 'Brand', name: 'Relayme', url: 'https://relayme.cn' },
+    ],
+    ...(SITE.sameAs.length > 0 ? { sameAs: SITE.sameAs } : {}),
   };
 }
 
@@ -93,6 +105,30 @@ export function websiteSchema() {
     description: SITE.description,
     inLanguage: 'zh-CN',
     publisher: { '@id': ORG_ID },
+  };
+}
+
+export function serviceSchema(opts: {
+  name: string;
+  description: string;
+  url: string;
+  serviceType: string;
+  audience?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${opts.url}#service`,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    serviceType: opts.serviceType,
+    provider: { '@id': ORG_ID },
+    areaServed: AREA_SERVED,
+    audience: {
+      '@type': 'BusinessAudience',
+      audienceType: opts.audience ?? '中国内地及粤港澳大湾区制造工厂与外贸 B2B 企业',
+    },
   };
 }
 
@@ -114,7 +150,7 @@ export function productSchema(opts: {
     sameAs: opts.sites,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: opts.category,
-    operatingSystem: 'Web',
+    operatingSystem: 'Web, Linux, NAS',
     provider: { '@id': ORG_ID },
     offers: opts.offers?.map((offer) => ({ '@type': 'Offer', ...offer })),
   };

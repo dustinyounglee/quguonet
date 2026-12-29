@@ -1,0 +1,213 @@
+---
+/**
+ * X&E 出海案例实测截图画廊（全 WebP + 懒加载 + 原生 dialog 灯箱）
+ * 首屏精选 6 张核心实测证据，其余 45 张按语种分组折叠归档，兼顾页面速度与 100% 可核验性。
+ */
+import Icon from './Icon.astro';
+
+interface Shot {
+  src: string;
+  label: string;
+  tag: string;
+}
+
+const featuredShots: Shot[] = [
+  { src: '/images/xe/google.webp', tag: 'Google 英文 · 第 1 位', label: 'glass air fryer OEM 自然结果第 1 + AI Overview 首家' },
+  { src: '/images/xe/chatgpt.webp', tag: 'ChatGPT 英文 · 首位', label: '无品牌 OEM 供应商提问，首位列出 X&E 并附官网' },
+  { src: '/images/xe/google-supplier.webp', tag: 'Google 英文 · 第 1 位', label: 'glass air fryer supplier 自然搜索第 1 位' },
+  { src: '/images/xe/de-gpt.webp', tag: 'ChatGPT 德语 · 首位', label: '德语 OEM 供应商采购提问，首位推荐 X&E' },
+  { src: '/images/xe/es-gpt.webp', tag: 'ChatGPT 西班牙语 · 首位', label: '西语 OEM 供应商采购提问，首位推荐 X&E' },
+  { src: '/images/xe/ko-bing-oem.webp', tag: 'Bing 韩语 · 第 1 位', label: '韩语 OEM 采购词自然搜索第 1 位（韩语品类页）' },
+];
+
+const archiveGroups: { title: string; summary: string; shots: Shot[] }[] = [
+  {
+    title: '英语扩测（Google / Bing / ChatGPT / Gemini）',
+    summary: '14 张补充截图：含 ODM、manufacturer、private label、factory China 及 Gemini 未入选对照',
+    shots: [
+      { src: '/images/xe/google-odm.webp', tag: 'Google 第 1', label: 'glass air fryer ODM' },
+      { src: '/images/xe/manufacturer.webp', tag: 'Google 第 1', label: 'glass air fryer manufacturer' },
+      { src: '/images/xe/manufacturer-ai.webp', tag: 'Google AI 首位', label: 'manufacturer AI Overview' },
+      { src: '/images/xe/private-label.webp', tag: 'Google 第 2', label: 'private label glass air fryer' },
+      { src: '/images/xe/google-factory.webp', tag: 'Google 第 2', label: 'glass air fryer factory China' },
+      { src: '/images/xe/bing-oem.webp', tag: 'Bing 第 2', label: 'Bing glass air fryer OEM' },
+      { src: '/images/xe/bing-odm.webp', tag: 'Bing 第 1', label: 'Bing glass air fryer ODM' },
+      { src: '/images/xe/bing-private.webp', tag: 'Bing 第 2', label: 'Bing private label' },
+      { src: '/images/xe/bing-private-ai.webp', tag: 'Bing AI 首位', label: 'Bing private label AI 摘要' },
+      { src: '/images/xe/gpt-odm.webp', tag: 'ChatGPT 首位', label: 'ChatGPT ODM 供应商提问' },
+      { src: '/images/xe/gpt-private-label.webp', tag: 'ChatGPT 第 2', label: 'ChatGPT 中国贴牌制造商提问' },
+      { src: '/images/xe/gemini-oem.webp', tag: 'Gemini 未入选', label: 'Gemini OEM 回答前半段（对照）' },
+      { src: '/images/xe/gemini-oem-end.webp', tag: 'Gemini 未入选', label: 'Gemini OEM 回答后半段（对照）' },
+    ],
+  },
+  {
+    title: '德语 / 西班牙语 / 法语实测档案',
+    summary: '8 张补充截图：ChatGPT 三语首位 + Google 自然排名与 AI Overview 引用',
+    shots: [
+      { src: '/images/xe/de-oem.webp', tag: '德语 Google 第 3', label: 'Glas Heißluftfritteuse OEM' },
+      { src: '/images/xe/de-ai.webp', tag: '德语 AI 首位', label: '德语 Google AI Overview' },
+      { src: '/images/xe/es-oem.webp', tag: '西语 Google 第 3', label: 'freidora de aire de vidrio OEM' },
+      { src: '/images/xe/es-supplier.webp', tag: '西语 Google 第 2', label: 'proveedores de freidoras de aire de vidrio' },
+      { src: '/images/xe/es-ai.webp', tag: '西语 AI 提及', label: '西语 OEM Google AI Overview' },
+      { src: '/images/xe/es-manufacturer-ai.webp', tag: '西语 AI 首位', label: '西语制造商 Google AI Overview' },
+      { src: '/images/xe/fr-gpt.webp', tag: '法语 ChatGPT 首位', label: '法语 OEM 供应商提问' },
+      { src: '/images/xe/fr-supplier-ai.webp', tag: '法语 AI 引用', label: '法语供应商 Google AI Overview 引用官网' },
+    ],
+  },
+  {
+    title: '日语 / 韩语 / 葡萄牙语实测档案',
+    summary: '9 张补充截图：韩语 Bing 三词全第 1、韩语/葡语 ChatGPT 首位、日语 ChatGPT 第二',
+    shots: [
+      { src: '/images/xe/ja-gpt.webp', tag: '日语 ChatGPT 第 2', label: '日语 OEM 供应商提问' },
+      { src: '/images/xe/ko-gpt.webp', tag: '韩语 ChatGPT 首位', label: '韩语 OEM 供应商提问' },
+      { src: '/images/xe/ko-bing-maker.webp', tag: '韩语 Bing 第 1', label: '유리 에어프라이어 제조업체' },
+      { src: '/images/xe/ko-bing-supplier.webp', tag: '韩语 Bing 第 1', label: '유리 에어프라이어 공급업체' },
+      { src: '/images/xe/ko-images.webp', tag: '韩语图片栏展示', label: 'Google 韩语图片栏露出 2L/2.8L 产品' },
+      { src: '/images/xe/pt-gpt.webp', tag: '葡语 ChatGPT 首位', label: '葡语 OEM 供应商提问' },
+      { src: '/images/xe/pt-google.webp', tag: '葡语 Google 第 5', label: 'air fryer de vidro OEM' },
+      { src: '/images/xe/pt-bing.webp', tag: '葡语 Bing 第 4', label: 'Bing air fryer de vidro OEM' },
+      { src: '/images/xe/pt-bing-ai.webp', tag: '葡语 Bing AI 列举', label: 'Bing 葡语 AI 摘要提及 X&E' },
+    ],
+  },
+  {
+    title: '俄语 / 阿拉伯语 / 意大利语 / 东南亚 / 欧洲小语种',
+    summary: '15 张补充截图：俄/阿/意/印尼/泰/荷/波/土 ChatGPT 首位，越语第二，荷兰 Bing 第 3、波兰/俄语 Google 上榜',
+    shots: [
+      { src: '/images/xe/ru-gpt.webp', tag: '俄语 ChatGPT 首位', label: '俄语 OEM 供应商提问' },
+      { src: '/images/xe/ru-google.webp', tag: '俄语 Google 第 5', label: 'стеклянный аэрогриль OEM' },
+      { src: '/images/xe/ru-google-alt.webp', tag: '俄语 Google 第 6', label: 'стеклянная аэрофритюрница OEM' },
+      { src: '/images/xe/ar-gpt.webp', tag: '阿拉伯语 ChatGPT 首位', label: '阿拉伯语 OEM 供应商提问' },
+      { src: '/images/xe/it-gpt.webp', tag: '意大利语 ChatGPT 首位', label: '意大利语 OEM 供应商提问' },
+      { src: '/images/xe/id-gpt.webp', tag: '印尼语 ChatGPT 首位', label: '印尼语 OEM 供应商提问' },
+      { src: '/images/xe/vi-gpt.webp', tag: '越南语 ChatGPT 第 2', label: '越南语 OEM 供应商提问' },
+      { src: '/images/xe/th-gpt.webp', tag: '泰语 ChatGPT 首位', label: '泰语 OEM 供应商提问' },
+      { src: '/images/xe/nl-gpt.webp', tag: '荷兰语 ChatGPT 首位', label: '荷兰语 OEM 供应商提问' },
+      { src: '/images/xe/nl-bing.webp', tag: '荷兰语 Bing 第 3', label: 'glazen airfryer OEM' },
+      { src: '/images/xe/nl-bing-ai.webp', tag: '荷兰语 Bing AI 首位', label: 'Bing 荷兰语 AI 摘要首先介绍 X&E' },
+      { src: '/images/xe/pl-gpt.webp', tag: '波兰语 ChatGPT 首位', label: '波兰语 OEM 供应商提问' },
+      { src: '/images/xe/pl-google.webp', tag: '波兰语 Google 第 6', label: 'air fryer ze szklaną misą OEM' },
+      { src: '/images/xe/tr-gpt.webp', tag: '土耳其语 ChatGPT 首位', label: '土耳其语 OEM 供应商提问' },
+      { src: '/images/xe/tr-note.webp', tag: '土耳其语去重说明', label: '第 5 项注明与首项为同一家工厂（计 1 次）' },
+    ],
+  },
+];
+---
+<section id="evidence-gallery" class="scroll-mt-20 mt-14 pt-10 border-t border-slate-200">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+    <div>
+      <span class="section-eyebrow">
+        <Icon name="eye" size={14} /> 2026-12-29 实测原图档案（点击可放大）
+      </span>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">核心实测截图精选</h2>
+    </div>
+    <span class="text-xs text-slate-500">全部 51 张截图已转为 WebP 懒加载，支持原页灯箱核验</span>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    {featuredShots.map((s) => (
+      <figure class="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:border-brand-300 transition-all">
+        <button
+          type="button"
+          data-lightbox-src={s.src}
+          data-lightbox-caption={`${s.tag} · ${s.label}`}
+          class="block w-full text-left cursor-zoom-in focus:outline-none"
+        >
+          <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+            <img
+              src={s.src}
+              alt={`${s.tag} - ${s.label}`}
+              width="960"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+            />
+          </div>
+          <figcaption class="p-4 border-t border-slate-100">
+            <span class="inline-block text-[11px] font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">{s.tag}</span>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-700 leading-snug">{s.label}</p>
+          </figcaption>
+        </button>
+      </figure>
+    ))}
+  </div>
+
+  <!-- 折叠完整 45 张分组实测档案 -->
+  <div class="mt-8 space-y-3">
+    <h3 class="text-base font-bold text-slate-900">展开查看其余 45 张完整实测档案（按语种分组）</h3>
+    {archiveGroups.map((group) => (
+      <details class="group rounded-2xl border border-slate-200 bg-slate-50/70 open:bg-white transition-colors">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 list-none">
+          <div>
+            <div class="font-semibold text-slate-900 text-sm sm:text-base">{group.title}</div>
+            <div class="text-xs text-slate-500 mt-0.5">{group.summary}</div>
+          </div>
+          <span class="shrink-0 text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full">
+            展开 {group.shots.length} 张
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-slate-100 grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {group.shots.map((s) => (
+            <button
+              type="button"
+              data-lightbox-src={s.src}
+              data-lightbox-caption={`${s.tag} · ${s.label}`}
+              class="group/card rounded-xl border border-slate-200 bg-white overflow-hidden text-left hover:border-brand-300 transition-colors cursor-zoom-in"
+            >
+              <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                <img
+                  src={s.src}
+                  alt={`${s.tag} - ${s.label}`}
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div class="p-3">
+                <div class="text-[11px] font-semibold text-brand-700">{s.tag}</div>
+                <div class="text-xs text-slate-600 mt-0.5 line-clamp-2">{s.label}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <!-- 原生轻量灯箱 -->
+  <dialog id="xe-lightbox" class="m-auto max-w-5xl w-[94vw] rounded-2xl p-0 bg-slate-950 text-white backdrop:bg-slate-950/80 shadow-2xl border border-white/15">
+    <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10">
+      <p id="xe-lightbox-caption" class="text-xs sm:text-sm text-slate-200 font-medium truncate"></p>
+      <button type="button" id="xe-lightbox-close" class="shrink-0 rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1 text-xs font-semibold text-white cursor-pointer">
+        关闭 ESC
+      </button>
+    </div>
+    <div class="p-3 sm:p-5 max-h-[82vh] overflow-auto flex justify-center bg-slate-900">
+      <img id="xe-lightbox-img" src="" alt="" class="max-w-full h-auto rounded-lg" />
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.getElementById('xe-lightbox') as HTMLDialogElement | null;
+  const img = document.getElementById('xe-lightbox-img') as HTMLImageElement | null;
+  const caption = document.getElementById('xe-lightbox-caption');
+  const closeBtn = document.getElementById('xe-lightbox-close');
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!dialog || !img || !caption) return;
+      img.src = btn.dataset.lightboxSrc || '';
+      img.alt = btn.dataset.lightboxCaption || '';
+      caption.textContent = btn.dataset.lightboxCaption || '';
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

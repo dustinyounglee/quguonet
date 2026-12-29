@@ -1,0 +1,222 @@
+---
+import ExportCase from '../../components/ExportCase.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import ConsultSection from '../../components/ConsultSection.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+import { serviceSchema } from '../../lib/schema';
+
+const pageUrl = new URL('/global/', SITE.url).href;
+
+const pillars = [
+  {
+    num: '01',
+    title: '外贸独立站建设',
+    subtitle: '高速静态多语言建站 · 围绕 B2B 选型与询价设计',
+    href: '/global/b2b-website/',
+    points: [
+      '按目标市场采购习惯规划多语言品类页、型号参数表与 OEM/ODM 能力页',
+      '摒弃臃肿缓慢的传统模板，采用静态预渲染 + 全球边缘分发，欧美访问秒开',
+      '上线前验证海外访问、表单送达、Google 收录基建与询盘归因配置',
+    ],
+    cta: '查看独立站建站标准',
+  },
+  {
+    num: '02',
+    title: '海外 GEO 优化',
+    subtitle: 'ChatGPT / Google AI / Bing 推荐可见度优化',
+    href: '/global/overseas-geo/',
+    points: [
+      '用目标市场语言建立不带品牌名的采购问题库，记录 AI 当前推荐基线',
+      '把工厂实景、认证、打样条件和规格差异整理成 AI 可核验、可引用的结构化网页',
+      '周期复测 ChatGPT、Google AI Overview、Perplexity 引用链接，持续补齐内容缺口',
+    ],
+    cta: '查看海外 GEO 方法论',
+  },
+  {
+    num: '03',
+    title: '外贸 Google SEO 优化',
+    subtitle: '抢占欧美及小语种自然排名，降低广告依赖',
+    href: '/global/overseas-seo/',
+    points: [
+      '拆解核心品类词、OEM/ODM 代工词、规格长尾词与对比词，一词一意图布局页面',
+      '修复技术 SEO 瓶颈（301 规范化、Sitemap、hreflang、结构化数据、图片性能）',
+      '持续追踪 Google Search Console 曝光、点击、着陆页转化与有效询盘质量',
+    ],
+    cta: '查看谷歌 SEO 优化方案',
+  },
+];
+
+const audiences = [
+  {
+    title: '珠三角及内地制造工厂（OEM / ODM）',
+    desc: '有真实产线、起订量、样品和认证优势，想跳出纯拼低价的 B2B 平台，直接对接海外品牌商与进口商。',
+  },
+  {
+    title: '已有英文网站却常年没询盘的外贸公司',
+    desc: '花过钱做模板站，但海外打开慢、Google 搜不到核心产品词、问 ChatGPT 根本没有自家品牌。',
+  },
+  {
+    title: '希望降低谷歌竞价成本的出海团队',
+    desc: 'Google Ads 单次点击越来越贵，希望把预算沉淀到自有独立站的自然搜索排名和 AI 推荐资产上。',
+  },
+];
+
+const faqs = [
+  {
+    q: '已经有英文独立站，还需要重新建站吗？',
+    a: '不需要一上来就推倒重建。我们会先做一轮免费初步诊断，检查现有站点的海外访问速度、Google 收录情况、产品规格呈现和询盘转化路径。如果现有站点支持自由扩展页面结构、Schema 和多语言，就在原站优化；如果属于老旧封闭模板严重影响 SEO/GEO，再建议重构。',
+  },
+  {
+    q: '海外 GEO 和传统 Google SEO 是什么关系？',
+    a: '传统 Google SEO 争取的是谷歌自然搜索首页排名；海外 GEO（生成式引擎优化）争取的是当海外采购商直接问 ChatGPT、Google AI Overview、Bing Copilot 或 Perplexity 推荐供应商时，AI 能准确识别你的工厂优势并附上官网链接。两者底层依赖同一套高速、结构清晰、事实可核验的独立站内容，配合推进效果最好。',
+  },
+  {
+    q: '怎么判断海外 GEO / SEO 到底有没有效果？',
+    a: '我们反对口头汇报，坚持三层可复测指标：① 目标语种无品牌采购词的 Google / Bing 自然排名与 Search Console 点击增长；② 固定问题集在 ChatGPT、Google AI 摘要中的品牌提及和官网链接引用；③ 带着具体型号、数量和目标市场的有效询盘。需要坦诚说明：搜索排名与 AI 回答受算法和地区影响会波动，任何负责任的团队都不会承诺“绝对包第 1”。',
+  },
+  {
+    q: '建站和持续优化怎么报价？周期大概多久？',
+    a: '独立站建设按目标语言数量、产品目录复杂度、定制模块与数据迁移范围一次性评估报价，通常 3–6 周完成核心版本上线；海外 SEO 与 GEO 持续优化按覆盖市场、月度内容产出与监测频率按季或按年合作。已有网站的企业也可以只咨询海外 GEO / SEO 优化。',
+  },
+  {
+    q: '我们不在佛山或广东，其他省市的外贸企业能合作吗？',
+    a: '可以。趣果科技扎根佛山顺德、贴近大湾区制造产业带，同时也通过线上协同服务全国内地的外贸工厂和出口贸易团队。大湾区客户还支持预约面对面看厂沟通。',
+  },
+];
+---
+<BaseLayout
+  title="海外 GEO / SEO 获客与外贸独立站建设"
+  description="趣果科技为中国内地及大湾区外贸工厂提供 B2B 多语言独立站建设、外贸 Google SEO 与海外 GEO 优化，围绕买家采购词获取高质量海外询盘，附中山小家电 16 语种实测案例。"
+  keywords="外贸独立站建设, 海外 GEO 优化, 外贸 Google SEO, B2B 独立站获客, 佛山外贸建站, 大湾区企业出海, 海外询盘获取"
+>
+  <!-- ── Hero ── -->
+  <section class="relative overflow-hidden hero-surface border-b border-slate-100">
+    <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pb-22">
+      <Breadcrumbs items={[{ name: '海外 GEO / SEO 获客', url: '/global/' }]} />
+
+      <div class="mt-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <span class="section-eyebrow">
+            <Icon name="compass" size={14} /> 服务大湾区及中国内地外贸工厂
+          </span>
+          <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+            海外 GEO / SEO 获客与<br />
+            <span class="text-brand-gradient">B2B 外贸独立站建设</span>
+          </h1>
+          <p class="mt-5 text-base sm:text-lg leading-8 text-slate-600">
+            海外采购商不再只逛传统 B2B 展会和平台，越来越多人直接在 <strong class="text-slate-900">Google 搜索 OEM 工厂</strong>，或向 <strong class="text-slate-900">ChatGPT 询问供应商名单</strong>。我们帮中国制造企业把产品规格、供货与打样能力做成多语言独立站资产，持续把搜索流量转化为有效询盘。
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a class="btn-primary px-6 py-3.5 text-sm sm:text-base" href="#consult">
+              预约免费站点/市场诊断
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a class="btn-secondary px-6 py-3.5 text-sm sm:text-base" href="/cases/xe-appliance/">
+              查看 X&amp;E 16 语种实测
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <ExportCase />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 为什么传统外贸网站没询盘 ── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="max-w-3xl mb-10">
+      <span class="section-eyebrow">
+        <Icon name="target" size={14} /> 适用企业
+      </span>
+      <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">哪三类中国内地外贸企业最适合这套方案？</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      {audiences.map((item, i) => (
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[var(--shadow-card)]">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700 font-mono text-sm font-bold">
+            0{i + 1}
+          </span>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">{item.title}</h3>
+          <p class="mt-2.5 text-sm text-slate-600 leading-7">{item.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── 三大核心交付模块（Hub → Spoke 分发） ── -->
+  <section class="bg-slate-50/80 border-y border-slate-100 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="section-eyebrow">
+          <Icon name="layers" size={14} /> 交付体系
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">从建站底座到持续排名：三大模块可组合也可单选</h2>
+        <p class="mt-2.5 text-slate-600">点击下方任意模块，查看详细交付清单、对比表与技术细节。</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        {pillars.map((p) => (
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[var(--shadow-card)] flex flex-col">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">模块 {p.num}</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">{p.title}</h3>
+            <p class="mt-1 text-xs font-medium text-brand-700">{p.subtitle}</p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-600 leading-6 flex-1">
+              {p.points.map((pt) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" size={16} class="text-brand-500 mt-1 shrink-0" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={p.href} class="mt-6 pt-4 border-t border-slate-100 action-link text-sm">
+              {p.cta}
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 询盘之后的协同闭环 ── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+    <div class="rounded-3xl bg-brand-50/80 border border-brand-100 p-7 sm:p-10">
+      <h2 class="text-2xl font-bold text-slate-900">海外买家发来询盘后，怎么接住不丢单？</h2>
+      <p class="mt-3 text-slate-700 leading-7 max-w-3xl">
+        每一条询盘都应记录来源市场、来源页面和产品型号。邮件询价可接入<strong>趣果私邮 AI 企业邮箱</strong>自动提炼型号、数量和交期并起草多语言回复；习惯即时沟通的采购商，可以通过 <strong>WhatsApp 接入方案</strong>持续跟进。
+      </p>
+      <div class="flex flex-wrap gap-6 mt-6 text-sm">
+        <a class="action-link" href="/products/ai-email/">了解趣果私邮 AI 企业邮箱 →</a>
+        <a class="action-link" href="/products/whatsapp/">查看 WhatsApp 接入规划 →</a>
+        <a class="action-link" href="/guides/overseas-b2b-geo-seo-guide/">阅读《外贸独立站与 GEO/SEO 实战指南》→</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} title="海外独立站与 GEO / SEO 常见问题" />
+
+  <ConsultSection
+    id="consult"
+    defaultTopic="海外 GEO / SEO 优化"
+    title="先聊一款主打产品和一个目标市场"
+    subtitle="发给我们主营产品、目标国家和现有网址（如有），我们会先做一轮 Google 与 ChatGPT 现状排查再约沟通。"
+    sourceLabel="海外获客总览页"
+  />
+
+  <JsonLd
+    schema={serviceSchema({
+      name: '海外 GEO / SEO 获客与 B2B 外贸独立站建设',
+      description: '为中国内地及大湾区外贸工厂提供多语言独立站建设、外贸 Google SEO 优化与海外 GEO（ChatGPT/AI搜索）可见度优化服务。',
+      url: pageUrl,
+      serviceType: '外贸独立站建设与海外 GEO / SEO 营销服务',
+    })}
+  />
+</BaseLayout>

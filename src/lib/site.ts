@@ -17,8 +17,8 @@ export const SITE = {
   inventionPatents: 3,
   softwareCopyrights: 33,
   description:
-    '佛山市趣果网络科技有限公司扎根佛山顺德，面向珠三角及粤港澳大湾区制造企业和外贸团队，提供趣果私邮 AI 企业邮箱、海外 GEO / SEO 获客与独立站建设、WhatsApp 接入咨询。',
-  slogan: '企业邮箱、海外获客与 WhatsApp 接入',
+    '佛山市趣果网络科技有限公司扎根佛山顺德，服务大湾区及中国内地外贸工厂与 B2B 企业，提供外贸独立站建设、海外 GEO / Google SEO 获客优化、趣果私邮买断制 AI 企业邮箱与 WhatsApp 接入方案。',
+  slogan: '外贸独立站、海外 GEO / SEO、AI 企业邮箱与 WhatsApp 接入',
   // 联系方式（dustin@ 为对外咨询邮箱）
   email: 'dustin@quguonet.com',
   phone: '400-865-0758',
@@ -179,58 +179,89 @@ export const IOT = {
 
 export const BUSINESS = [
   {
+    label: '海外获客', title: '海外 GEO / SEO 与独立站', icon: 'compass', href: '/global/',
+    benefit: '让海外买家在 Google 和 ChatGPT 找到你',
+    desc: '为中国制造工厂与 B2B 外贸企业建设高速多语言独立站，通过 Google SEO 与海外 GEO 优化承接 OEM/ODM 采购词，持续获取有效询盘。',
+    link: '查看建站与 GEO 方案',
+  },
+  {
     label: '企业邮箱', title: '趣果私邮 AI 企业邮箱', icon: 'mail', href: '/products/ai-email/',
-    benefit: '从邮件里找出采购要求',
-    desc: '从多轮邮件中提取型号、数量和交期，生成多语言回复草稿。业务员核对后发送，支持在自有服务器或 NAS 上部署。',
-    link: '查看功能与授权',
+    benefit: '一次性买断私有部署，AI 自动理清外贸询盘',
+    desc: '依托 2 项企业邮箱发明专利，自动识别询盘、提炼型号数量交期并生成多语言回复草稿，支持自有服务器与 NAS 私有部署（¥6,800 / 50 用户）。',
+    link: '查看功能与买断授权',
   },
   {
-    label: '海外获客', title: '海外 GEO / SEO 获客与询盘', icon: 'compass', href: '/global/',
-    benefit: '让买家找到产品并询价',
-    desc: '建设或优化多语言独立站，围绕买家的选型问题展示规格和供货条件，跟踪搜索排名、AI 引用和有效询盘。',
-    link: '了解独立站与获客方案',
-  },
-  {
-    label: 'WhatsApp 接入', title: 'WhatsApp 接入', icon: 'message', href: '/products/whatsapp/',
-    benefit: '接入海外客户的即时对话',
-    desc: '先评估现有号码、客服分工和常见问题。后续计划由 AI 回答常规咨询，涉及价格、交期或特殊要求时转交业务员。',
+    label: 'WhatsApp 接入', title: 'WhatsApp 接入方案', icon: 'message', href: '/products/whatsapp/',
+    benefit: '接住海外客户即时沟通，告别时差漏回',
+    desc: '针对外贸团队多号分散、下班漏复与客户沉淀痛点，提供 WhatsApp 接入评估与协同规划，逐步对接 AI 常规问答与业务员接管流程。',
     link: '查看接入与智能回复规划',
   },
 ];
 
 export const NAV: NavItem[] = [
-  ...BUSINESS.map(({ label, href }) => ({ label, href })),
-  { label: '应用案例', href: '/cases/' },
-  { label: '更多产品', href: '/products/', children: [
-    { label: 'Relayme 视觉 AI 工作流', href: '/products/relayme/', icon: 'layers' },
-    { label: '智能开发 Agent', href: '/products/ai-coding-agent/', icon: 'agent' },
-    { label: '亚马逊数据助手', href: '/products/amazon-analytics/', icon: 'chart' },
-    { label: '趣果云物联网', href: IOT.url, icon: 'iot' },
-    { label: '历年定制项目与技术档案', href: '/services/', icon: 'database' },
-  ] },
-  { label: '关于趣果', href: '/about/' },
+  {
+    label: '海外获客',
+    href: '/global/',
+    children: [
+      { label: '海外获客总览', href: '/global/', desc: '大湾区及内地工厂出海独立站与询盘方案', icon: 'compass' },
+      { label: '外贸独立站建设', href: '/global/b2b-website/', desc: '高速静态多语言站，围绕型号与 OEM 询价设计', icon: 'rocket' },
+      { label: '海外 GEO 优化', href: '/global/overseas-geo/', desc: '让 ChatGPT、Google AI 与 Bing 主动推荐你的工厂', icon: 'sparkles' },
+      { label: '外贸 Google SEO', href: '/global/overseas-seo/', desc: '围绕欧美与小语种采购词抢占谷歌自然排名', icon: 'chart' },
+      { label: 'X&E 16 国实测案例', href: '/cases/xe-appliance/', desc: '中山小家电 Google 第 1、ChatGPT 14 语种首位', icon: 'award', badge: '实测' },
+    ],
+  },
+  { label: '企业邮箱', href: '/products/ai-email/' },
+  { label: 'WhatsApp 接入', href: '/products/whatsapp/' },
+  { label: '出海案例', href: '/cases/' },
+  {
+    label: '出海指南',
+    href: '/guides/',
+    children: [
+      { label: '深度实战指南', href: '/guides/', desc: '外贸独立站、海外 GEO/SEO 与企业邮箱选型手册', icon: 'compass' },
+      { label: '外贸与技术博客', href: '/blog/', desc: '案例复盘、建站对比与买断制邮箱成本拆解', icon: 'document' },
+      { label: '常见问题 FAQ', href: '/faq/', desc: '建站报价、GEO 评估、私有部署与支持方式', icon: 'message' },
+    ],
+  },
+  {
+    label: '关于与更多',
+    href: '/about/',
+    children: [
+      { label: '关于趣果科技', href: '/about/', desc: '始于 2013 · 国家高新 · 3 项发明专利 · 33 软著', icon: 'award' },
+      { label: '全部产品目录', href: '/products/', desc: '外贸核心产品与其他自研 AI 软件总览', icon: 'cube' },
+      { label: 'Relayme 视觉 AI 工作流', href: '/products/relayme/', icon: 'layers' },
+      { label: '智能开发 Agent', href: '/products/ai-coding-agent/', icon: 'agent' },
+      { label: '亚马逊数据助手', href: '/products/amazon-analytics/', icon: 'chart' },
+      { label: '趣果云物联网', href: IOT.url, icon: 'iot' },
+      { label: '历年定制项目档案', href: '/services/', icon: 'database' },
+    ],
+  },
 ];
 
 export const FOOTER_LINKS: Record<string, NavChild[]> = {
-  '外贸产品与服务': [
-    ...BUSINESS.map(({ title, href }) => ({ label: title, href })),
+  '海外获客方案': [
+    { label: '海外 GEO / SEO 总览', href: '/global/' },
+    { label: '外贸独立站建设', href: '/global/b2b-website/' },
+    { label: '海外 GEO 优化', href: '/global/overseas-geo/' },
+    { label: '外贸 Google SEO 优化', href: '/global/overseas-seo/' },
+    { label: 'X&E 玻璃空炸出海案例', href: '/cases/xe-appliance/' },
+  ],
+  '外贸软件与接入': [
+    { label: '趣果私邮 AI 企业邮箱', href: '/products/ai-email/' },
+    { label: 'WhatsApp 接入方案', href: '/products/whatsapp/' },
     { label: '全部产品目录', href: '/products/' },
-  ],
-  '旗下品牌': [
-    { label: '趣果云物联网', href: IOT.url },
-    { label: 'Relayme 国内版', href: 'https://relayme.cn' },
-    { label: 'Relayme 国际版', href: 'https://relayme.ai' },
     { label: '趣果私邮官网', href: 'https://quguo.email' },
+    { label: '趣果云物联网', href: IOT.url },
   ],
-  '资源': [
-    { label: '技术指南', href: '/guides/' },
-    { label: '技术博客', href: '/blog/' },
-    { label: '应用案例', href: '/cases/' },
-    { label: '常见问题', href: '/faq/' },
+  '实战内容与问答': [
+    { label: '外贸与 GEO 实战指南', href: '/guides/' },
+    { label: '外贸独立站与 GEO 复盘', href: '/blog/' },
+    { label: '客户与场景案例', href: '/cases/' },
+    { label: '常见问题 FAQ', href: '/faq/' },
   ],
-  '公司': [
-    { label: '关于趣果', href: '/about/' },
-    { label: '历年定制项目与技术档案', href: '/services/' },
-    { label: '联系与支持', href: '/contact/' },
+  '公司与联系': [
+    { label: '关于趣果科技', href: '/about/' },
+    { label: '历年定制项目档案', href: '/services/' },
+    { label: '联系与商务咨询', href: '/contact/' },
+    { label: 'Relayme 国内版', href: 'https://relayme.cn' },
   ],
 };
