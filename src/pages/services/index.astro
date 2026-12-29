@@ -10,7 +10,7 @@ const topics = (await getCollection('services', (s) => s.data.kind === 'service'
   .sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout
-  title="技术档案 · 企业 AI 软件工程实践"
+  title="历年定制项目与技术档案"
   description="趣果科技历年软件开发实践档案，涵盖 AI Agent、企业 AI 应用与大模型 RAG 知识库的技术选型、工程架构与实施方法。"
 >
   <section class="relative overflow-hidden hero-surface border-b border-slate-100">
@@ -18,17 +18,35 @@ const topics = (await getCollection('services', (s) => s.data.kind === 'service'
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
       <Breadcrumbs items={[{ name: '技术档案', url: '/services/' }]} />
       <span class="mt-7 section-eyebrow">
-        <Icon name="database" size={14} /> 工程方法论存档
+        <Icon name="database" size={14} /> 趣果科技 · 工程档案
       </span>
-      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">技术档案</h1>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">历年定制项目与技术档案</h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
-        这里整理并保留趣果科技在企业软件与 AI 工程项目中积累的实践方法，涵盖智能体编排、企业应用落地与 RAG 知识库架构。如需了解当前主推的标准软件与官网入口，请直接前往
-        <a class="action-link ml-1" href="/products/">软件产品目录 →</a>
+        这里整理并保留趣果科技在企业软件与 AI 工程项目中积累的实践方法，涵盖智能体编排、企业应用落地与 RAG 知识库架构。查看当前外贸业务与其他自研产品，请前往
+        <a class="action-link ml-1" href="/products/">产品与服务目录 →</a>
       </p>
     </div>
   </section>
 
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <h2 class="text-2xl font-bold">历年定制开发方向</h2>
+    <div class="mt-6 mb-12 grid sm:grid-cols-2 gap-5">
+      {[
+        ['企业信息化', 'ERP 管理系统、企业即时通信与企业邮箱。'],
+        ['小程序与电商', '小程序电商系统与移动支付对接。'],
+        ['音视频与直播', '音视频应用、在线直播与电商内容展示。'],
+        ['智慧园区与物联网', '联网电路板、设备管理和多租户运营平台。'],
+      ].map(([name, desc]) => (
+        <article class="rounded-2xl bg-slate-50 p-6">
+          <h3 class="text-lg font-semibold">{name}</h3>
+          <p class="mt-2 text-slate-600">{desc}</p>
+        </article>
+      ))}
+    </div>
+    <div class="flex flex-wrap items-center justify-between mb-6 gap-3">
+      <h2 class="text-2xl font-bold">AI 工程技术档案</h2>
+      <a class="action-link" href="/contact/">联系原项目支持 →</a>
+    </div>
     <div class="grid md:grid-cols-3 gap-6">
       {topics.map(({ data }) => (
         <ServiceCard
@@ -47,8 +65,8 @@ const topics = (await getCollection('services', (s) => s.data.kind === 'service'
           <Icon name="sparkles" size={20} />
         </span>
         <div>
-          <div class="font-semibold text-slate-900">正在寻找开箱即用的标准软件？</div>
-          <p class="text-sm text-slate-600 mt-0.5">查看 Relayme 视觉 AI 工作流、趣果私邮 AI 企业邮箱以及旗下趣果云物联网平台。</p>
+          <div class="font-semibold text-slate-900">了解现在的外贸产品与服务</div>
+          <p class="text-sm text-slate-600 mt-0.5">了解企业邮箱、海外 GEO / SEO 获客和 WhatsApp 接入。</p>
         </div>
       </div>
       <a href="/products/" class="btn-primary px-5 py-2.5 text-sm shrink-0">

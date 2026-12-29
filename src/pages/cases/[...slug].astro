@@ -85,6 +85,8 @@ const relServices = allServices.filter((s) => c.services?.includes(s.data.slug))
     )}
   </div>
 
-  <CTASection />
+  {id === 'xe-appliance' ? (
+    <CTASection title="你的工厂主要出口什么产品？" subtitle="从一款产品和一个目标市场开始，评估独立站和海外 GEO 需求。" primaryLabel="咨询企业出海" primaryHref="/global/#consult" secondaryLabel="了解出海服务" secondaryHref="/global/" />
+  ) : <CTASection />}
   <JsonLd schema={articleSchema({ headline: c.title, description: c.summary, url, image: c.cover, datePublished: c.pubDate.toISOString() })} />
 </BaseLayout>

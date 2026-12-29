@@ -17,8 +17,8 @@ export const SITE = {
   inventionPatents: 3,
   softwareCopyrights: 33,
   description:
-    '佛山市趣果网络科技有限公司成立于 2013 年，是国家高新技术企业，拥有 3 项发明专利与 33 项软件著作权。2024 年起全面押注自研 AI 标准软件，推出 Relayme 视觉 AI 工作流与趣果私邮 AI 企业邮箱，并持续运营旗下趣果云物联网品牌。',
-  slogan: '视觉 AI 工作流与企业邮箱',
+    '佛山市趣果网络科技有限公司扎根佛山顺德，面向珠三角及粤港澳大湾区制造企业和外贸团队，提供趣果私邮 AI 企业邮箱、海外 GEO / SEO 获客与独立站建设、WhatsApp 接入咨询。',
+  slogan: '企业邮箱、海外获客与 WhatsApp 接入',
   // 联系方式（dustin@ 为对外咨询邮箱）
   email: 'dustin@quguonet.com',
   phone: '400-865-0758',
@@ -177,49 +177,43 @@ export const IOT = {
   capabilities: ['联网电路板方案', '云端设备管理', '移动支付对接', '多租户运营平台'],
 };
 
-export const PRODUCT_NAV: NavChild[] = [
+export const BUSINESS = [
   {
-    label: 'Relayme 视觉 AI 工作流',
-    href: '/products/relayme/',
-    desc: '节点画布生成商品图与广告短片',
-    icon: 'layers',
-    badge: '主推',
+    label: '企业邮箱', title: '趣果私邮 AI 企业邮箱', icon: 'mail', href: '/products/ai-email/',
+    benefit: '从邮件里找出采购要求',
+    desc: '从多轮邮件中提取型号、数量和交期，生成多语言回复草稿。业务员核对后发送，支持在自有服务器或 NAS 上部署。',
+    link: '查看功能与授权',
   },
   {
-    label: '趣果私邮 AI 企业邮箱',
-    href: '/products/ai-email/',
-    desc: '外贸询盘梳理、多语言回复与私有部署',
-    icon: 'mail',
-    badge: '主推',
+    label: '海外获客', title: '海外 GEO / SEO 获客与询盘', icon: 'compass', href: '/global/',
+    benefit: '让买家找到产品并询价',
+    desc: '建设或优化多语言独立站，围绕买家的选型问题展示规格和供货条件，跟踪搜索排名、AI 引用和有效询盘。',
+    link: '了解独立站与获客方案',
   },
   {
-    label: '智能开发 Agent',
-    href: '/products/ai-coding-agent/',
-    desc: '类 Codex 自主编程与测试修复智能体',
-    icon: 'agent',
-  },
-  {
-    label: '亚马逊 AI 数据分析助手',
-    href: '/products/amazon-analytics/',
-    desc: 'MCP 自动取数与竞品广告诊断',
-    icon: 'chart',
+    label: 'WhatsApp 接入', title: 'WhatsApp 接入', icon: 'message', href: '/products/whatsapp/',
+    benefit: '接入海外客户的即时对话',
+    desc: '先评估现有号码、客服分工和常见问题。后续计划由 AI 回答常规咨询，涉及价格、交期或特殊要求时转交业务员。',
+    link: '查看接入与智能回复规划',
   },
 ];
 
 export const NAV: NavItem[] = [
-  { label: '软件产品', href: '/products/', children: PRODUCT_NAV },
-  { label: '物联网', href: IOT.url, external: true },
+  ...BUSINESS.map(({ label, href }) => ({ label, href })),
   { label: '应用案例', href: '/cases/' },
-  { label: '技术指南', href: '/guides/' },
-  { label: '技术博客', href: '/blog/' },
+  { label: '更多产品', href: '/products/', children: [
+    { label: 'Relayme 视觉 AI 工作流', href: '/products/relayme/', icon: 'layers' },
+    { label: '智能开发 Agent', href: '/products/ai-coding-agent/', icon: 'agent' },
+    { label: '亚马逊数据助手', href: '/products/amazon-analytics/', icon: 'chart' },
+    { label: '趣果云物联网', href: IOT.url, icon: 'iot' },
+    { label: '历年定制项目与技术档案', href: '/services/', icon: 'database' },
+  ] },
   { label: '关于趣果', href: '/about/' },
 ];
 
 export const FOOTER_LINKS: Record<string, NavChild[]> = {
-  '软件产品': [
-    { label: 'Relayme 视觉 AI 工作流', href: '/products/relayme/' },
-    { label: '趣果私邮 AI 企业邮箱', href: '/products/ai-email/' },
-    { label: '智能开发 Agent', href: '/products/ai-coding-agent/' },
+  '外贸产品与服务': [
+    ...BUSINESS.map(({ title, href }) => ({ label: title, href })),
     { label: '全部产品目录', href: '/products/' },
   ],
   '旗下品牌': [
@@ -236,7 +230,7 @@ export const FOOTER_LINKS: Record<string, NavChild[]> = {
   ],
   '公司': [
     { label: '关于趣果', href: '/about/' },
-    { label: '技术档案', href: '/services/' },
+    { label: '历年定制项目与技术档案', href: '/services/' },
     { label: '联系与支持', href: '/contact/' },
   ],
 };

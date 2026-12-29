@@ -15,16 +15,34 @@ const [relayme, mail] = await Promise.all([
 
 const groups = [
   {
-    icon: 'layers',
-    name: 'Relayme 视觉 AI 工作流',
-    desc: '关于国内版与国际版入口、商品图转视频流程与计费预估',
-    items: relayme!.data.faqs,
-  },
-  {
     icon: 'mail',
     name: '趣果私邮 AI 企业邮箱',
     desc: '关于外贸询盘梳理、服务器 / NAS 私有部署与授权说明',
     items: mail!.data.faqs,
+  },
+  {
+    icon: 'compass',
+    name: '海外 GEO / SEO 获客与询盘',
+    desc: '独立站建设、搜索优化和效果评估',
+    items: [
+      { q: '有英文官网，还需要重建独立站吗？', a: '先评估现有站点的访问速度、收录和询价流程。能更新内容并追踪询盘的站点，可以在原站上优化。' },
+      { q: '如何判断海外获客是否有效？', a: '分别查看采购词的自然搜索排名、AI 回答引用的页面和销售确认的有效询盘。搜索排名与 AI 提及都不能直接等同于成交。' },
+    ],
+  },
+  {
+    icon: 'message',
+    name: 'WhatsApp 接入',
+    desc: '接入准备和自动回复计划',
+    items: [
+      { q: '咨询接入需要准备什么？', a: '请说明当前 WhatsApp 使用方式、团队人数、常用语言和典型问题。请勿发送验证码、密码或客户隐私信息。' },
+      { q: '现在可以开启 AI 自动回复吗？', a: '目前可咨询接入方案，自动回复仍在规划中。计划先覆盖常规产品问答，报价和交期由业务员确认。' },
+    ],
+  },
+  {
+    icon: 'layers',
+    name: 'Relayme 视觉 AI 工作流',
+    desc: '关于国内版与国际版入口、商品图转视频流程与计费预估',
+    items: relayme!.data.faqs,
   },
   {
     icon: 'iot',
@@ -52,8 +70,8 @@ const allQuestions = groups.flatMap((g) => g.items);
 ---
 <BaseLayout
   title="产品常见问题 · 官网入口与部署方式"
-  description="趣果科技解答 Relayme 国内与国际入口、商品图转视频、趣果私邮私有部署授权以及趣果云物联网品牌等常见问题。"
-  keywords="Relayme 常见问题, 趣果私邮私有部署, 趣果云物联网, AI 企业邮箱授权"
+  description="了解趣果私邮部署授权、海外 GEO / SEO 获客、WhatsApp 接入与其他产品支持。"
+  keywords="WhatsApp 接入, 海外 GEO / SEO, 趣果私邮私有部署, 趣果云物联网, AI 企业邮箱授权"
 >
   <section class="relative overflow-hidden hero-surface border-b border-slate-100">
     <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
@@ -64,7 +82,7 @@ const allQuestions = groups.flatMap((g) => g.items);
       </span>
       <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">产品常见问题</h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-        快速了解 Relayme 国内与国际版本、趣果私邮的服务器 / NAS 私有部署授权，以及旗下趣果云物联网平台的相关解答。
+        了解邮箱部署、海外询盘、WhatsApp 接入，以及其他自研软件和旗下品牌的使用与支持方式。
       </p>
     </div>
   </section>

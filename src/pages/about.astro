@@ -5,43 +5,15 @@ import IoTBrand from '../components/IoTBrand.astro';
 import ClientWall from '../components/ClientWall.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, STATS, IOT, CREDENTIALS, MILESTONES, HERITAGE_TO_AI } from '../lib/site';
+import { SITE, STATS, CREDENTIALS, MILESTONES, HERITAGE_TO_AI } from '../lib/site';
 
-const businessLines = [
-  {
-    icon: 'layers',
-    badge: '视觉创作',
-    title: 'Relayme 视觉 AI 工作流',
-    desc: '面向创作者与电商团队的节点画布工具，从商品参考图高效产出成组图片与广告短片，支持流程复用与国内 / 国际双站访问。',
-    href: '/products/relayme/',
-    linkLabel: '查看产品详情',
-    external: false,
-  },
-  {
-    icon: 'mail',
-    badge: '2 项邮箱发明专利底座',
-    title: '趣果私邮 AI 企业邮箱',
-    desc: '面向外贸及重视数据主权的企业团队，自动梳理询盘与长邮件并起草多语言回复，支持自有服务器与 NAS 私有部署及内网大模型。',
-    href: '/products/ai-email/',
-    linkLabel: '查看产品详情',
-    external: false,
-  },
-  {
-    icon: 'iot',
-    badge: '旗下物联网品牌',
-    title: '趣果云物联网平台',
-    desc: IOT.summary,
-    href: IOT.url,
-    linkLabel: '进入趣果云官网',
-    external: true,
-  },
-];
+import BusinessCards from '../components/BusinessCards.astro';
 
 const principles = [
   {
     icon: 'target',
     title: '从真实工作流出发',
-    desc: '不追逐华而不实的概念演示，只围绕商品出片、外贸询盘与设备运营这些真实高频环节做产品。',
+    desc: '从采购商搜索产品、发出询价，到业务员核对规格和跟进回复，围绕实际工作流程设计产品。',
   },
   {
     icon: 'shield',
@@ -57,7 +29,7 @@ const principles = [
 ---
 <BaseLayout
   title="关于趣果科技 · 始于 2013 年 · 国家高新技术企业"
-  description="佛山市趣果网络科技有限公司成立于 2013 年，是国家高新技术企业，拥有 3 项发明专利（2 项企业邮箱、1 项 ERP）与 33 项软件著作权。历年深耕企业软件、ERP/IM、小程序电商、直播、智慧园区与趣果云 IoT，2024 年起全面押注自研 AI 标准软件。"
+  description="佛山市趣果网络科技有限公司成立于 2013 年，是国家高新技术企业，拥有 3 项发明专利（2 项企业邮箱、1 项 ERP）与 33 项软件著作权。历年深耕企业软件、ERP/IM、小程序电商、直播、智慧园区与趣果云 IoT，现聚焦企业邮箱、海外获客和 WhatsApp 接入。"
   keywords="趣果科技, 佛山市趣果网络科技有限公司, 国家高新技术企业, 发明专利, 软件著作权, Relayme, 趣果私邮, 趣果云, 关于我们"
 >
   <!-- ── 1. Hero ── -->
@@ -80,7 +52,7 @@ const principles = [
 
         <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.16]">
           十三年硬核技术沉淀，<br />
-          <span class="text-brand-gradient">全面押注 AI 标准软件</span>
+          <span class="text-brand-gradient">服务大湾区外贸团队</span>
         </h1>
 
         <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -344,7 +316,7 @@ const principles = [
           <Icon name="cube" size={14} /> 业务版图
         </span>
         <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-          核心 AI 软件与旗下品牌
+          企业邮箱、海外获客与 WhatsApp 接入
         </h2>
       </div>
       <a href="/services/" class="action-link text-sm">
@@ -353,31 +325,7 @@ const principles = [
       </a>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
-      {businessLines.map((item) => (
-        <div class="flex flex-col rounded-2xl border border-slate-100 bg-white p-7 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:border-brand-200 transition-all">
-          <div class="flex items-center justify-between gap-2 mb-5">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-sm shadow-brand-500/20">
-              <Icon name={item.icon} size={22} />
-            </span>
-            <span class="text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-100 px-2.5 py-1 rounded-full">
-              {item.badge}
-            </span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">{item.title}</h3>
-          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">{item.desc}</p>
-          <a
-            href={item.href}
-            target={item.external ? '_blank' : undefined}
-            rel={item.external ? 'noopener noreferrer' : undefined}
-            class="action-link mt-5 text-sm"
-          >
-            {item.linkLabel}
-            <Icon name={item.external ? 'arrow-up-right' : 'arrow-right'} size={15} />
-          </a>
-        </div>
-      ))}
-    </div>
+    <BusinessCards />
   </section>
 
   <!-- ── 6. 产品原则、双地办公与趣果云 ── -->

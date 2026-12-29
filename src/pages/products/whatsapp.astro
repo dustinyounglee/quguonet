@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+
+const email = `mailto:${SITE.email}?subject=${encodeURIComponent('咨询 WhatsApp 接入')}&body=${encodeURIComponent('主营产品：\n客户常用语言：\n当前 WhatsApp 使用方式：\n接待人数：\n希望自动回复的问题（请勿附客户隐私）：')}`;
+const steps = [
+  ['接入评估', '梳理现有号码和接待方式', '说明团队现在如何接收消息、谁负责回复、哪些时段容易漏接。根据实际情况确认接入范围。'],
+  ['AI 回复规划', '整理可以直接回答的问题', '先从已确认的产品规格、目录和样品申请流程开始。未来可按企业提供的资料自动回复，并追问缺少的型号或数量。'],
+  ['人工跟进规划', '把交易承诺交给业务员', '报价、折扣、交期和投诉需要结合订单判断。计划将这些对话连同已知采购信息交给业务员处理。'],
+];
+---
+<BaseLayout title="WhatsApp 接入与 AI 智能回复规划" description="面向大湾区外贸团队的 WhatsApp 接入咨询。了解如何整理常见问题、规划多语言 AI 自动回复和人工跟进。">
+  <section class="hero-surface border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-5 pt-8 pb-16">
+      <Breadcrumbs items={[{ name: '产品与服务', url: '/products/' }, { name: 'WhatsApp 接入', url: '/products/whatsapp/' }]} />
+      <div class="grid lg:grid-cols-2 gap-12 items-center mt-12">
+        <div>
+          <span class="section-eyebrow">外贸客户沟通 · 接入咨询</span>
+          <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight">WhatsApp 接入</h1>
+          <p class="mt-5 text-lg leading-8 text-slate-700">海外客户在下班后问样品、要目录，第二天业务员还要从头问一遍型号和数量。我们从这些高频对话入手，帮团队规划哪些消息可以自动回复，哪些需要人工接手。</p>
+          <p class="mt-4 text-sm leading-6 text-slate-600">目前开放接入方案咨询，AI 自动回复功能仍在规划中。</p>
+          <div class="mt-7 flex flex-wrap gap-5 items-center">
+            <a class="btn-primary px-6 py-3" href={email}>邮件咨询接入方案</a>
+            <a href="/contact/" class="action-link">电话或微信咨询 →</a>
+          </div>
+        </div>
+        <aside class="rounded-3xl bg-slate-900 p-6 sm:p-9 text-white shadow-xl">
+          <p class="text-sm font-medium text-brand-300">规划中的对话示例 · 样品询价</p>
+          <p class="mt-6 rounded-2xl rounded-tl-sm bg-white text-slate-900 p-4 mr-8" lang="en">Can I get two samples of your 4.5 L model? How much is shipping to Dubai?</p>
+          <p class="mt-4 ml-8 rounded-2xl rounded-tr-sm bg-brand-100 text-slate-900 p-4" lang="en">Could you share the model number or a product link? Our sales team will confirm the sample price and shipping cost to Dubai.</p>
+          <div class="mt-6 pt-5 border-t border-white/20 text-sm leading-6">
+            <strong class="text-brand-300">业务员待跟进</strong>
+            <p class="mt-1">客户想要 2 台 4.5 L 样品，目的地为迪拜。待核对具体型号后，再确认样品价格和运费。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-5 py-16">
+    <h2 class="font-bold text-3xl">从接入到自动回复</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-8">
+      {steps.map(([stage,title,detail]) => (
+        <article class="border-t border-brand-300 pt-5">
+          <p class="text-sm text-brand-700">{stage}</p>
+          <h3 class="mt-3 font-bold text-xl">{title}</h3>
+          <p class="mt-3 text-slate-600 leading-7">{detail}</p>
+        </article>
+      ))}
+    </div>
+    <div class="flex flex-wrap gap-6 mt-10">
+      <a href="/products/ai-email/" class="action-link">用趣果私邮处理邮件询盘 →</a>
+      <a href="/global/" class="action-link">了解海外 GEO / SEO 获客 →</a>
+    </div>
+  </section>
+</BaseLayout>
