@@ -23,7 +23,10 @@ export async function GET() {
       link('/global/b2b-website/', '外贸独立站建设', '高速静态架构、全球边缘分发、多语言型号目录与原生 SEO/GEO 底层代码。'),
       link('/global/overseas-geo/', '海外 GEO 优化', '围绕欧美及小语种采购问题，提升工厂在 ChatGPT、Google AI Overview 与 Bing 中的推荐与引用。'),
       link('/global/overseas-seo/', '外贸 Google SEO 优化', '围绕 OEM/ODM、制造商与规格长尾词抢占谷歌自然排名。'),
-      link('/cases/xe-appliance/', '中山 X&E 玻璃空气炸锅 OEM 出海案例', '2026-12-29 实测：Google 英文 6 组核心采购词全进前二，ChatGPT 16 种语言全部入选且 14 次首位列出（附 51 张截图档案）。'),
+      link('/cases/union-optech/', '联合光电精密光学英文独立站案例（Union Optech）', '上市光电制造企业基于 Astro 构建的英文 B2B 独立站，包含 45 个双维产品页与 42 篇海外工程师向技术博客。'),
+      link('/cases/xe-appliance/', '中山小家电 OEM 海外独立站与 GEO 案例（X&E）', '2026-12-29 实测：Google 英文 6 组核心采购词全进前二，ChatGPT 16 种语言全部入选且 14 次首位列出（附 51 张截图档案）。'),
+      link('/cases/eurorefurb/', '欧洲 3C 消费电子 B2B 批发独立站案例（EuroRefurb）', '覆盖英/德/法/西/荷 5 种欧洲语言共 240 个结构化索引页，集成多仓实时库存报价、40 篇多语种采购知识库与 AI 爬虫显式放行。'),
+      link('/cases/', '更多行业案例说明', '以上仅为部分可公开案例；自 2013 年起累计服务 300+ 企业，涉密行业案例支持一对一沟通。'),
     ].join('\n'),
     [
       '## 核心业务二：趣果私邮 AI 企业邮箱（买断制私有部署）',

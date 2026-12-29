@@ -95,13 +95,13 @@ const relServices = allServices.filter((s) => c.services?.includes(s.data.slug))
     )}
   </div>
 
-  {id === 'xe-appliance' ? (
+  {['xe-appliance', 'union-optech', 'eurorefurb'].includes(id) ? (
     <ConsultSection
       id="consult"
       defaultTopic="海外 GEO / SEO 优化"
-      title="想评估你的主打产品能不能做出类似效果？"
-      subtitle="告诉我们你的主营品类、目标海外市场和现有官网（如有），我们先帮你查一遍 Google 和 ChatGPT 的当前推荐现状。"
-      sourceLabel="X&E 出海案例页"
+      title="想了解同行业更多案例，或评估你的产品出海方案？"
+      subtitle="告诉我们你的主营品类、目标海外市场和现有官网（如有），我们可以分享更多脱敏行业参考并做一轮 Google / AI 搜索现状排查。"
+      sourceLabel={id === 'union-optech' ? '联合光电案例页' : id === 'eurorefurb' ? 'EuroRefurb 案例页' : 'X&E 出海案例页'}
     />
   ) : <CTASection />}
   <JsonLd schema={articleSchema({ headline: c.title, description: c.summary, url, image: c.cover, datePublished: c.pubDate.toISOString() })} />

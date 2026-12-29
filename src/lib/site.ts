@@ -207,7 +207,7 @@ export const NAV: NavItem[] = [
       { label: '外贸独立站建设', href: '/global/b2b-website/', desc: '高速静态多语言站，围绕型号与 OEM 询价设计', icon: 'rocket' },
       { label: '海外 GEO 优化', href: '/global/overseas-geo/', desc: '让 ChatGPT、Google AI 与 Bing 主动推荐你的工厂', icon: 'sparkles' },
       { label: '外贸 Google SEO', href: '/global/overseas-seo/', desc: '围绕欧美与小语种采购词抢占谷歌自然排名', icon: 'chart' },
-      { label: 'X&E 16 国实测案例', href: '/cases/xe-appliance/', desc: '中山小家电 Google 第 1、ChatGPT 14 语种首位', icon: 'award', badge: '实测' },
+      { label: '多行业出海案例库', href: '/cases/', desc: '精密光学、小家电 OEM、欧洲 3C 批发等公开代表案例', icon: 'award', badge: '实测' },
     ],
   },
   { label: '企业邮箱', href: '/products/ai-email/' },
@@ -243,7 +243,7 @@ export const FOOTER_LINKS: Record<string, NavChild[]> = {
     { label: '外贸独立站建设', href: '/global/b2b-website/' },
     { label: '海外 GEO 优化', href: '/global/overseas-geo/' },
     { label: '外贸 Google SEO 优化', href: '/global/overseas-seo/' },
-    { label: 'X&E 玻璃空炸出海案例', href: '/cases/xe-appliance/' },
+    { label: '多行业出海实测案例', href: '/cases/' },
   ],
   '外贸软件与接入': [
     { label: '趣果私邮 AI 企业邮箱', href: '/products/ai-email/' },

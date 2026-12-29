@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CaseCard from '../../components/CaseCard.astro';
-import CTASection from '../../components/CTASection.astro';
+import ConsultSection from '../../components/ConsultSection.astro';
 import Icon from '../../components/Icon.astro';
 
 const cases = (await getCollection('cases', (c) => !c.data.draft)).sort(
@@ -11,8 +11,8 @@ const cases = (await getCollection('cases', (c) => !c.data.draft)).sort(
 );
 ---
 <BaseLayout
-  title="企业出海与 AI 产品应用案例"
-  description="从中山小家电海外独立站、商品照制作短视频、处理外贸询盘到分析跨境店铺数据与辅助开发，了解趣果软件的具体使用场景与步骤。"
+  title="多行业出海与 AI 软件应用案例"
+  description="精选可公开代表案例：涵盖精密光学上市制造企业、中山小家电 OEM 工厂、欧洲 5 语种 3C B2B 批发平台及外贸 AI 询盘处理场景；更多涉密行业案例支持一对一沟通。"
 >
   <section class="relative overflow-hidden hero-surface border-b border-slate-100">
     <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>
@@ -21,9 +21,9 @@ const cases = (await getCollection('cases', (c) => !c.data.draft)).sort(
       <span class="mt-7 section-eyebrow">
         <Icon name="target" size={14} /> 场景与实践
       </span>
-      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">应用案例</h1>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">多行业出海与软件应用案例</h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-        了解品牌营销、外贸、电商与研发团队如何使用趣果的 AI 软件。标有“场景示例”的案例使用示意数据说明方案。
+        这里精选展示精密光学制造、小家电 OEM 出口与欧洲多语种 3C 批发等部分可公开案例，以及软件应用示例。出于商业保密约定，更多制造与外贸项目不在线上公开罗列。
       </p>
     </div>
   </section>
@@ -48,7 +48,25 @@ const cases = (await getCollection('cases', (c) => !c.data.draft)).sort(
         <p class="text-slate-500">案例整理中，欢迎<a href="/contact/" class="text-brand-700 font-medium">联系我们</a>获取与你行业相关的落地参考。</p>
       </div>
     )}
+    <!-- 保密与更多案例说明 -->
+    <div class="mt-12 rounded-2xl border border-brand-100 bg-brand-50/60 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div class="max-w-3xl">
+        <h2 class="text-lg font-bold text-slate-900">以上仅为部分可公开代表案例，我们还有更多跨行业实践</h2>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          趣果科技自 2013 年成立以来已服务 300+ 企业客户，覆盖精密光学、小家电、精工五金、机械设备、新能源、金融与跨境贸易等领域。受客户商业保密约定，许多独立站运营细节与内部企业系统不作公开展示；如需了解与你所在细分行业更贴近的参考案例，欢迎预约一对一沟通。
+        </p>
+      </div>
+      <a href="#consult" class="btn-primary px-5 py-3 text-sm shrink-0">
+        预约同行业案例交流
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
   </section>
 
-  <CTASection />
+  <ConsultSection
+    id="consult"
+    title="想看与你行业更贴近的参考案例？"
+    subtitle="告诉我们你的主营行业和当前出海/邮箱需求，我们在合规脱敏前提下分享对应行业的落地思路。"
+    sourceLabel="应用案例目录页"
+  />
 </BaseLayout>

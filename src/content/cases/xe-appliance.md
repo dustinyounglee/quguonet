@@ -23,7 +23,7 @@ order: 0
 
 ## 核心实测结论与测试口径
 
-2026 年 12 月 29 日，我们使用不带品牌名的真实 B2B 采购词，对广东中山小家电工厂 [X&E Appliances 官网](https://www.xeappliance.com/) 及其[玻璃空气炸锅 OEM 品类页](https://www.xeappliance.com/en/product-category/glass-air-fryer/)进行了跨搜索引擎与多语种 AI 实测（测试环境为日本东京网络、Google 开启个性化结果，以下均为当次单次测试记录，不同地区、账号与时间的排序会动态变化）：
+2026 年 12 月 29 日，我们使用不带品牌名的真实 B2B 采购词，对广东中山小家电工厂 <a href="https://www.xeappliance.com/" target="_blank" rel="nofollow noopener noreferrer">X&amp;E Appliances 官网</a> 及其<a href="https://www.xeappliance.com/en/product-category/glass-air-fryer/" target="_blank" rel="nofollow noopener noreferrer">玻璃空气炸锅 OEM 品类页</a>进行了跨搜索引擎与多语种 AI 实测（测试环境为日本东京网络、Google 开启个性化结果，以下均为当次单次测试记录，不同地区、账号与时间的排序会动态变化）：
 
 - **Google 英文自然搜索（6 组核心采购词）**：4 组排**第 1 位**（`glass air fryer OEM`、`ODM`、`manufacturer`、`supplier`），2 组排**第 2 位**（`private label glass air fryer`、`glass air fryer factory China`）；Google AI Overview 在 OEM / manufacturer / supplier 词中均**首个列出 X&E**。
 - **ChatGPT 联网采购提问（16 种语言）**：分别用英语、德语、西班牙语、法语、日语、韩语、葡萄牙语、俄语、阿拉伯语、意大利语、印尼语、越南语、泰语、荷兰语、波兰语、土耳其语要求列出 5 家玻璃空气炸锅 OEM 供应商并附官网，**16 种语言全部入选，其中 14 种列在首位（占比 87.5%）**，日语与越南语列在第二位。

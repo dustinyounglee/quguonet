@@ -32,6 +32,8 @@ const CORE_MONEY_PATHS = new Set([
   '/products/ai-email',
   '/products/whatsapp',
   '/cases/xe-appliance',
+  '/cases/union-optech',
+  '/cases/eurorefurb',
 ]);
 
 const EXPORT_CONTENT_PATHS = new Set([
