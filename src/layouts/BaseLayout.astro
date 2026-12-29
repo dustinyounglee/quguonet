@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../lib/site';
 import SEO from '../components/SEO.astro';
+import ContactDock from '../components/ContactDock.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -48,6 +49,7 @@ const baiduVerification = import.meta.env.PUBLIC_BAIDU_VERIFICATION;
       <slot />
     </main>
     <Footer />
+    <ContactDock />
 
   </body>
 </html>

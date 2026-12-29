@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ConsultSection from '../components/ConsultSection.astro';
+const offers = [
+  ['趣果私邮 AI 企业邮箱','¥6,800 一次性软件授权','1 台设备、1 个域名、50 个用户。服务器、安装和可选更新服务按实际环境确认。','核对授权规模、邮件收发与账号配置。','/products/ai-email/'],
+  ['外贸独立站建设','按项目报价','根据语种、产品数量、资料迁移和定制模块估算。核心版本通常需要 3–6 周，具体排期取决于资料与需求。','检查手机浏览、产品目录、搜索收录配置和询盘送达。','/global/b2b-website/'],
+  ['海外 GEO / SEO 优化','按季或按年合作','根据目标市场、语种、内容更新量和复测频率评估。已有网站可单独优化。','核对页面改动、关键词表现、AI 引用记录和有效询盘。','/global/'],
+  ['WhatsApp 接入咨询','按接入范围评估','先梳理号码、接待人数和已有系统。AI 自动回复尚在规划中。','确认接入条件、客户分配和人工跟进流程。','/products/whatsapp/'],
+  ['软硬件定制开发','分阶段核算','分别列明软件模块、样机、物料、第三方接口、现场联调和维护成本。','按确认的功能清单、样机测试与联调记录验收。','/custom/'],
+];
+---
+<BaseLayout title="服务与报价｜企业邮箱、外贸建站与软硬件开发" description="了解趣果私邮授权价格、外贸独立站工期、海外 GEO 与 SEO 服务范围、WhatsApp 接入和软硬件开发报价依据。">
+  <section class="hero-surface border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-5 pt-8 pb-14">
+      <Breadcrumbs items={[{name:'服务与报价',url:'/pricing/'}]} />
+      <h1 class="text-4xl sm:text-5xl font-bold mt-10">服务与报价</h1>
+      <p class="mt-5 text-slate-600 leading-8 max-w-2xl">企业邮箱按标准授权购买，建站与开发按项目评估，持续优化按服务周期合作。选择一项服务，了解费用包含什么、交付时怎么验收。</p>
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-5 py-10">
+    {offers.map(([title,price,scope,acceptance,url])=>(
+      <article class="grid md:grid-cols-[1fr_1.45fr_auto] gap-5 py-8 border-b border-slate-200 items-center">
+        <div>
+          <h2 class="font-bold text-xl">{title}</h2>
+          <p class="mt-2 font-semibold text-brand-700">{price}</p>
+        </div>
+        <div class="text-sm text-slate-600 leading-7"><p>{scope}</p><p class="mt-1"><strong>验收参考</strong>　{acceptance}</p></div>
+        <div class="flex md:flex-col gap-4 items-center">
+          <a class="btn-primary px-5 py-2.5 text-sm" href={'/pricing/?topic='+encodeURIComponent(title)+'#consult'}>咨询报价</a>
+          <a href={url} class="action-link text-sm">查看详情 →</a>
+        </div>
+      </article>
+    ))}
+    <h2 class="mt-12 text-2xl font-bold">合作前，先确认三件事</h2>
+    <ol class="mt-5 space-y-4 text-slate-700">
+      <li>01　双方确认交付清单、时间节点和各阶段验收负责人。</li>
+      <li>02　列明域名、服务器、第三方平台费用及续费责任，约定账号、数据和源码的交付范围。</li>
+      <li>03　将上线后的维护期限、响应方式和新增需求的计费方式写入报价单。</li>
+    </ol>
+  </section>
+  <ConsultSection title="获取适合你们团队的报价" subtitle="选好方向，写下产品、现有条件和期望交付时间，方便我们判断工作量。" sourceLabel="服务与报价" />
+</BaseLayout>

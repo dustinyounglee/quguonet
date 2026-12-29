@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../lib/site';
+const qr = '/brand/wechat-qr.png?v=dustin-20261229';
+---
+<aside data-report-page={Astro.url.pathname} aria-label="快捷咨询" class="dock fixed z-40 flex bg-white text-slate-800 shadow-xl border border-slate-200 text-xs font-semibold">
+  <a href={`tel:${SITE.phone}`} aria-label={`拨打 ${SITE.phone}`}>
+    <Icon name="phone" size={19}/>电话<span class="tip">{SITE.phone}</span>
+  </a>
+  <button id="wechat-open" aria-haspopup="dialog" aria-controls="wechat-panel">
+    <Icon name="wechat" size={21}/>微信
+    <span class="tip" aria-hidden="true"><img loading="lazy" src={qr} alt="" width="180" height="180"/>扫码添加 Dustin</span>
+  </button>
+  <a id="diagnose" class="bg-brand-700 text-white" href="/contact/#consult"><Icon name="compass" size={19}/>免费诊断</a>
+  <a href="#main-content" class="up"><Icon name="arrow-right" class="-rotate-90" size={18}/>顶部</a>
+</aside>
+<dialog id="wechat-panel" aria-labelledby="wechat-title" class="m-auto rounded-3xl p-6 text-center shadow-xl backdrop:bg-slate-900/60">
+  <form method="dialog" class="flex justify-between items-center gap-4">
+    <h2 id="wechat-title" class="text-lg font-bold">微信联系 Dustin</h2>
+    <button class="text-2xl w-9 h-9 rounded-full bg-slate-100 cursor-pointer" aria-label="关闭">×</button>
+  </form>
+  <img class="mx-auto my-3" loading="lazy" src={qr} alt="Dustin 的微信二维码" width="248" height="248"/>
+  <p class="text-sm text-slate-600">请扫码添加，手机可长按识别或保存图片</p>
+  <a class="action-link mt-4" download="Dustin.png" href={qr}>保存二维码</a>
+</dialog>
+<script>
+  import { measure } from '../lib/consultMetrics';
+  measure('view');
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (link?.protocol === 'tel:') measure('phone');
+    if (link?.hash === '#consult') measure('diagnosis');
+    if (event.target.closest('#wechat-open')) measure('wechat_open');
+  });
+  const panel = document.querySelector<HTMLDialogElement>('#wechat-panel')!;
+  document.querySelector('#wechat-open')?.addEventListener('click', () => panel.showModal());
+  if (document.getElementById('consult')) document.getElementById('diagnose')?.setAttribute('href','#consult');
+</script>
+<style>
+  .dock { inset:auto 0 0; padding-bottom:env(safe-area-inset-bottom); }
+  .dock > * { position:relative; flex:1; display:flex; align-items:center; justify-content:center; gap:.4rem; min-height:54px; cursor:pointer }
+  .dock > *:hover { background:#f1f5f9;color:#0f172a }
+  .dock .up,.tip { display:none }
+  @media(max-width:1023px){
+    :global(body){padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+    :global(html){scroll-padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  }
+  @media(min-width:1024px) and (max-width:1439px){
+    :global(main), :global(footer){padding-right:66px}
+  }
+  @media(min-width:1024px){
+    .dock { inset:50% 6px auto auto; transform:translateY(-50%); flex-direction:column; border-radius:14px; padding:3px }
+    .dock > *, .dock .up { display:flex; width:58px; min-height:62px; flex-direction:column; border-radius:10px; gap:4px }
+    .tip { position:absolute; right:100%; width:max-content; padding:14px; background:white; border-radius:12px; box-shadow:0 5px 30px #0f172a22; font-size:16px }
+    .tip img { margin-bottom:6px }
+    .dock > *:is(:hover,:focus-visible) .tip { display:block }
+  }
+</style>

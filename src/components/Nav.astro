@@ -31,7 +31,7 @@ const isActive = (href: string) =>
             {item.external && <Icon name="arrow-up-right" size={13} class="opacity-50" />}
           </a>
           {item.children && (
-            <div class="absolute top-full left-0 pt-2.5 w-80 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-150">
+            <div class:list={[item.href === '/about/' ? 'right-0' : 'left-0', 'absolute top-full pt-2.5 w-80 max-h-[calc(100dvh-4rem)] overflow-y-auto opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-150']}>
               <div class="bg-white rounded-2xl shadow-[0_20px_50px_rgba(15,23,42,0.12)] border border-slate-100 p-2">
                 <div class="space-y-0.5">
                   {item.children.map((child) => (
@@ -94,22 +94,27 @@ const isActive = (href: string) =>
     </button>
   </nav>
 
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white max-h-[80vh] overflow-y-auto shadow-lg">
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white max-h-[calc(100dvh-8rem)] overflow-y-auto shadow-lg">
     <div class="px-4 py-4 space-y-1">
-      {NAV.map((item) => (
+      {NAV.map((item, index) => (
         <div>
-          <a
-            href={item.href}
-            target={item.external ? '_blank' : undefined}
-            rel={item.external ? 'noopener noreferrer' : undefined}
-            class="flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-slate-800 rounded-xl hover:bg-brand-50"
-          >
-            <span>{item.label}</span>
-            {item.external && <Icon name="arrow-up-right" size={14} class="text-slate-400" />}
-          </a>
+          <div class="flex items-center">
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              class="flex-1 flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-slate-800 rounded-xl hover:bg-brand-50"
+            >
+              <span>{item.label}</span>
+              {item.external && <Icon name="arrow-up-right" size={14} class="text-slate-400" />}
+            </a>
+            {item.children && <button aria-controls={`submenu-${index}`} aria-expanded="false" aria-label={item.label+'子菜单'} class="group p-3">
+              <Icon name="arrow-right" class="rotate-90 group-aria-expanded:-rotate-90" size={16}/>
+            </button>}
+          </div>
           {item.children && (
-            <div class="ml-3 mt-0.5 mb-1.5 border-l-2 border-brand-100 pl-3 space-y-0.5">
-              {item.children.map((child) => (
+            <div id={`submenu-${index}`} hidden class="ml-3 mt-0.5 mb-1.5 border-l-2 border-brand-100 pl-3 space-y-0.5">
+              {item.children.filter(child => child.href !== item.href).map((child) => (
                 <a href={child.href} class="block px-3 py-2 rounded-lg hover:bg-brand-50">
                   <div class="text-sm font-medium text-slate-700">{child.label}</div>
                   {child.desc && <div class="text-xs text-slate-400 mt-0.5">{child.desc}</div>}
@@ -132,6 +137,19 @@ const isActive = (href: string) =>
 <script>
   const toggle = document.getElementById('mobile-menu-toggle');
   const menu = document.getElementById('mobile-menu');
+  menu?.querySelectorAll('button[aria-controls]').forEach(button => {
+    const submenu = document.getElementById(button.getAttribute('aria-controls')!)!;
+    button.addEventListener('click', () => {
+      submenu.hidden = !submenu.hidden;
+      button.setAttribute('aria-expanded', String(!submenu.hidden));
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      toggle.click();
+      toggle.focus();
+    }
+  });
   toggle?.addEventListener('click', () => {
     const isHidden = menu?.classList.toggle('hidden');
     toggle.setAttribute('aria-expanded', String(isHidden === false));

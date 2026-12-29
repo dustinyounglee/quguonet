@@ -12,7 +12,7 @@ interface Props {
   eyebrow?: string;
   title?: string;
   subtitle?: string;
-  defaultTopic?: '外贸独立站建设' | '海外 GEO / SEO 优化' | '趣果私邮 AI 企业邮箱' | 'WhatsApp 接入咨询';
+  defaultTopic?: '外贸独立站建设' | '海外 GEO / SEO 优化' | '趣果私邮 AI 企业邮箱' | 'WhatsApp 接入咨询' | '软硬件定制开发';
   sourceLabel?: string;
 }
 
@@ -30,6 +30,7 @@ const topics = [
   '海外 GEO / SEO 优化',
   '趣果私邮 AI 企业邮箱',
   'WhatsApp 接入咨询',
+  '软硬件定制开发',
 ] as const;
 
 const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
@@ -54,7 +55,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
             <Icon name="wechat" size={14} /> 推荐方式 · 微信联系 Dustin
           </span>
           <h3 class="mt-4 text-xl font-bold">微信扫码，直接聊产品与方案</h3>
-          <p class="mt-1.5 text-sm text-white/85">发来现有网址或主营品类，工作日内给出初步排查意见</p>
+          <p class="mt-1.5 text-sm text-white/85">手机可长按识别或保存二维码</p>
           <div class="mt-5 mx-auto aspect-square w-56 max-w-full rounded-2xl overflow-hidden bg-white shadow-xl">
             <img
               src="/brand/wechat-qr.png?v=dustin-20261229"
@@ -80,14 +81,14 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
       <!-- 右侧：结构化需求单（零后端失败，支持一键复制发微信 + 邮件发送） -->
       <div class="lg:col-span-7 rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-[var(--shadow-card)]">
         <h3 class="text-lg font-bold text-slate-900">1 分钟整理你的需求（生成后可一键复制发微信）</h3>
-        <p class="mt-1 text-xs text-slate-500">请勿填写密码或客户隐私数据；系统会自动附带当前页面信息，方便快速对接。</p>
+        <p class="mt-1 text-xs text-slate-500">需求单会附带当前页面和访问渠道。请勿填写密码或客户隐私信息。</p>
 
         <form id={uid} class="mt-5 space-y-4" data-consult-form data-email={SITE.email} data-source={sourceLabel}>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-2">想咨询的方向</label>
             <div class="grid grid-cols-2 gap-2">
               {topics.map((t) => (
-                <label class="cursor-pointer">
+                <label class="cursor-pointer last:col-span-2">
                   <input
                     type="radio"
                     name="topic"
@@ -95,7 +96,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
                     checked={t === defaultTopic}
                     class="peer sr-only"
                   />
-                  <span class="flex items-center justify-center text-center rounded-xl border border-slate-200 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 transition-all peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-800 hover:border-brand-300">
+                  <span class="flex items-center justify-center text-center rounded-xl border border-slate-200 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 transition-all peer-focus-visible:ring-2 peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-800 hover:border-brand-300">
                     {t}
                   </span>
                 </label>
@@ -171,7 +172,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
             </button>
           </div>
 
-          <p data-status class="hidden text-xs font-medium text-brand-700 bg-brand-50 border border-brand-200 rounded-xl px-3.5 py-2.5"></p>
+          <p data-status role="status" class="hidden text-xs font-medium text-brand-700 bg-brand-50 border border-brand-200 rounded-xl px-3.5 py-2.5"></p>
         </form>
       </div>
     </div>
@@ -179,7 +180,13 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
 </section>
 
 <script>
+  import { consultSource, measure } from '../lib/consultMetrics';
   document.querySelectorAll<HTMLFormElement>('[data-consult-form]').forEach((form) => {
+    form.addEventListener('submit', event => event.preventDefault());
+    const requested = new URLSearchParams(location.search).get('topic');
+    for (const option of form.querySelectorAll<HTMLInputElement>('input[name="topic"]')) {
+      if (option.value === requested) option.checked = true;
+    }
     const buildSummary = () => {
       const fd = new FormData(form);
       const topic = String(fd.get('topic') || '外贸出海咨询');
@@ -188,7 +195,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
       const website = String(fd.get('website') || '暂无').trim();
       const contact = String(fd.get('contact') || '未填写').trim();
       const note = String(fd.get('note') || '希望预约初步诊断').trim();
-      const pageUrl = window.location.href;
+      const pageUrl = location.origin + location.pathname;
       const source = form.dataset.source || '官网';
       const body = [
         `【咨询方向】${topic}`,
@@ -197,6 +204,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
         `【现有网址】${website}`,
         `【联系方式】${contact}`,
         `【核心诉求】${note}`,
+        `【来源渠道】${consultSource}`,
         `【来源页面】${source} (${pageUrl})`,
       ].join('\n');
       return { topic, body };
@@ -213,22 +221,27 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
       const { body } = buildSummary();
       try {
         await navigator.clipboard.writeText(body);
-        showStatus('已复制需求单！直接扫描 Dustin 的微信二维码，粘贴发给我们即可。');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = body;
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        const copied = document.execCommand('copy');
         ta.remove();
-        showStatus('已复制需求单！直接扫描 Dustin 的微信二维码，粘贴发给我们即可。');
+        if (!copied) {
+          showStatus('复制失败，请改用邮件或直接联系 Dustin。');
+          return;
+        }
       }
+      measure('copy');
+      showStatus('已复制需求单，请添加 Dustin 的微信后粘贴发送。');
     });
 
     form.querySelector('[data-mail-btn]')?.addEventListener('click', () => {
       const { topic, body } = buildSummary();
       const email = form.dataset.email || 'dustin@quguonet.com';
       const url = `mailto:${email}?subject=${encodeURIComponent(`官网咨询｜${topic}`)}&body=${encodeURIComponent(body)}`;
+      measure('mail_intent');
       window.location.href = url;
       showStatus(`已尝试唤起邮件客户端收件人 ${email}；若未弹出，建议直接点击“一键复制需求单”并扫码发微信。`);
     });

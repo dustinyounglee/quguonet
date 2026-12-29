@@ -25,6 +25,7 @@ function getContentLastmod(path) {
 }
 
 const CORE_MONEY_PATHS = new Set([
+  '/custom', '/pricing',
   '/global',
   '/global/b2b-website',
   '/global/overseas-geo',

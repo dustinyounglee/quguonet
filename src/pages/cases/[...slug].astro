@@ -66,6 +66,14 @@ const relServices = allServices.filter((s) => c.services?.includes(s.data.slug))
     </div>
 
     <!-- 正文 -->
+    {['union-optech','xe-appliance','eurorefurb'].includes(id) && (
+      <figure class="mt-10">
+        <a href={`/images/sites/${id}.webp`} target="_blank" rel="noopener">
+          <img src={`/images/sites/${id}.webp`} width="1908" height="838" class="rounded-xl border border-slate-200" alt={c.title+' · 官网首页截图'} />
+        </a>
+        <figcaption class="text-sm text-slate-500 mt-2">客户官网实景 · 点击查看大图</figcaption>
+      </figure>
+    )}
     <article class="prose mt-10"><Content /></article>
 
     {id === 'xe-appliance' && <XeEvidenceGallery />}
