@@ -1,7 +1,7 @@
 ---
 /**
  * 低摩擦 B2B 咨询转化区块：
- * 左侧直出企业微信二维码与 400 电话（符合内地外贸老板沟通习惯），
+ * 左侧直出微信二维码与 400 电话（符合内地外贸老板沟通习惯），
  * 右侧提供结构化需求速填卡，自动记录来源页 URL，支持一键复制发微信或唤起邮件发送。
  */
 import Icon from './Icon.astro';
@@ -20,7 +20,7 @@ const {
   id = 'consult',
   eyebrow = '免费初步诊断 · 1 对 1 沟通',
   title = '先从一款核心产品和一个目标市场开始评估',
-  subtitle = '扫码添加企业微信最快，也可填写下方需求单（自动附带当前页面），方便我们提前做好竞品与站点排查。',
+  subtitle = '扫码添加 Dustin 的微信最快，也可填写下方需求单（自动附带当前页面），方便我们提前做好竞品与站点排查。',
   defaultTopic = '海外 GEO / SEO 优化',
   sourceLabel = '官网咨询',
 } = Astro.props;
@@ -45,22 +45,22 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
     </div>
 
     <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-      <!-- 左侧：企业微信扫码 + 电话 + 本地支持 -->
+      <!-- 左侧：微信扫码 + 电话 + 本地支持 -->
       <div class="lg:col-span-5 rounded-3xl bg-brand-gradient p-7 sm:p-8 text-white relative overflow-hidden shadow-[0_20px_50px_-16px_rgba(31,166,89,0.42)] flex flex-col justify-between">
         <div class="absolute inset-0 bg-grid opacity-30 pointer-events-none"></div>
         <div class="absolute -top-14 -right-14 h-44 w-44 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
         <div class="relative text-center">
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 border border-white/25 px-3 py-1 rounded-full">
-            <Icon name="wechat" size={14} /> 推荐方式 · 企业微信直连
+            <Icon name="wechat" size={14} /> 推荐方式 · 微信联系 Dustin
           </span>
           <h3 class="mt-4 text-xl font-bold">微信扫码，直接聊产品与方案</h3>
           <p class="mt-1.5 text-sm text-white/85">发来现有网址或主营品类，工作日内给出初步排查意见</p>
-          <div class="mt-5 mx-auto h-44 w-44 rounded-2xl bg-white p-2.5 shadow-xl">
+          <div class="mt-5 mx-auto aspect-square w-56 max-w-full rounded-2xl overflow-hidden bg-white shadow-xl">
             <img
-              src="/brand/wechat-qr.png"
-              alt="趣果科技企业微信二维码"
-              width="366"
-              height="368"
+              src="/brand/wechat-qr.png?v=dustin-20261229"
+              alt="Dustin 的微信好友二维码"
+              width="732"
+              height="732"
               loading="lazy"
               class="h-full w-full object-contain"
             />
@@ -163,7 +163,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <button type="button" data-copy-btn class="btn-primary px-5 py-3 text-sm cursor-pointer">
               <Icon name="check" size={16} />
-              一键复制需求单（发企业微信）
+              一键复制需求单（发微信）
             </button>
             <button type="button" data-mail-btn class="btn-secondary px-4 py-3 text-sm cursor-pointer">
               <Icon name="mail" size={16} />
@@ -213,7 +213,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
       const { body } = buildSummary();
       try {
         await navigator.clipboard.writeText(body);
-        showStatus('已复制需求单！直接扫描左侧企业微信二维码，粘贴发给我们即可。');
+        showStatus('已复制需求单！直接扫描 Dustin 的微信二维码，粘贴发给我们即可。');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = body;
@@ -221,7 +221,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        showStatus('已复制需求单！直接扫描左侧企业微信二维码，粘贴发给我们即可。');
+        showStatus('已复制需求单！直接扫描 Dustin 的微信二维码，粘贴发给我们即可。');
       }
     });
 
@@ -230,7 +230,7 @@ const uid = `consult-${Math.random().toString(36).slice(2, 8)}`;
       const email = form.dataset.email || 'dustin@quguonet.com';
       const url = `mailto:${email}?subject=${encodeURIComponent(`官网咨询｜${topic}`)}&body=${encodeURIComponent(body)}`;
       window.location.href = url;
-      showStatus(`已尝试唤起邮件客户端收件人 ${email}；若未弹出，建议直接点击“一键复制需求单”并扫码发企业微信。`);
+      showStatus(`已尝试唤起邮件客户端收件人 ${email}；若未弹出，建议直接点击“一键复制需求单”并扫码发微信。`);
     });
   });
 </script>

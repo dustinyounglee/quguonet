@@ -59,7 +59,7 @@ export async function GET() {
       '## 公司资质与联系',
       link('/about/', '关于趣果科技', '公司沿革、国家高新资质、3 项发明专利与 33 项软著。'),
       link('/faq/', '产品常见问题', '建站报价、GEO 效果评估、私有部署与授权问答。'),
-      link('/contact/', '联系与商务咨询', `电话 ${SITE.phone} / 邮箱 ${SITE.email} / 企业微信直连`),
+      link('/contact/', '联系与商务咨询', `电话 ${SITE.phone} / 邮箱 ${SITE.email} / 微信联系 Dustin`),
     ].join('\n'),
   ];
 
