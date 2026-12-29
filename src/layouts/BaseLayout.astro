@@ -35,8 +35,9 @@ const baiduVerification = import.meta.env.PUBLIC_BAIDU_VERIFICATION;
     <meta name="generator" content={Astro.generator} />
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
     {baiduVerification && <meta name="baidu-site-verification" content={baiduVerification} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} 博客`} href="/rss.xml" />
     <SEO title={title} description={description} {...seo} />
