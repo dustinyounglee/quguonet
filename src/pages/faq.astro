@@ -6,7 +6,7 @@ import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { faqSchema } from '../lib/schema';
-import { IOT, SITE } from '../lib/site';
+import { IOT, SITE, WHATSAPP_FAQ } from '../lib/site';
 
 const [relayme, mail] = await Promise.all([
   getEntry('products', 'relayme'),
@@ -17,7 +17,7 @@ const groups = [
   {
     icon: 'mail',
     name: '趣果私邮 AI 企业邮箱',
-    desc: '关于外贸询盘梳理、服务器 / NAS 私有部署与授权说明',
+    desc: '关于外贸询盘梳理、服务器 / NAS 自助部署与海外中继',
     items: mail!.data.faqs,
   },
   {
@@ -31,11 +31,11 @@ const groups = [
   },
   {
     icon: 'message',
-    name: 'WhatsApp 接入',
-    desc: '接入准备和自动回复计划',
+    name: 'WhatsApp AI 客服',
+    desc: 'AI 自动回复、App 人工接管与自动学习',
     items: [
       { q: '咨询接入需要准备什么？', a: '请说明当前 WhatsApp 使用方式、团队人数、常用语言和典型问题。请勿发送验证码、密码或客户隐私信息。' },
-      { q: '现在可以开启 AI 自动回复吗？', a: '目前可咨询接入方案，自动回复仍在规划中。计划先覆盖常规产品问答，报价和交期由业务员确认。' },
+      WHATSAPP_FAQ,
     ],
   },
   {
@@ -70,8 +70,8 @@ const allQuestions = groups.flatMap((g) => g.items);
 ---
 <BaseLayout
   title="产品常见问题 · 官网入口与部署方式"
-  description="了解趣果私邮部署授权、海外 GEO / SEO 获客、WhatsApp 接入与其他产品支持。"
-  keywords="WhatsApp 接入, 海外 GEO / SEO, 趣果私邮私有部署, 趣果云物联网, AI 企业邮箱授权"
+  description="了解趣果私邮部署与中继费用、海外 GEO / SEO 获客、WhatsApp 接入与其他产品支持。"
+  keywords="WhatsApp 接入, 海外 GEO / SEO, 趣果私邮私有部署, 趣果云物联网, AI 企业邮箱价格"
 >
   <section class="relative overflow-hidden hero-surface border-b border-slate-100">
     <div class="absolute inset-0 bg-grid opacity-70 pointer-events-none"></div>

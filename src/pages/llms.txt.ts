@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { SITE, IOT } from '../lib/site';
+import { SITE, IOT, WHATSAPP_SUMMARY } from '../lib/site';
 
 export async function GET() {
   const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
@@ -16,7 +16,7 @@ export async function GET() {
 
   const sections = [
     `# ${SITE.name} (${SITE.nameEn})\n\n> ${SITE.description}`,
-    `${SITE.legalName}成立于 ${SITE.founded} 年，总部位于广东佛山顺德并设有香港办公室，是${SITE.qualification}，累计拥有 ${SITE.inventionPatents} 项发明专利（2 项企业邮箱方向、1 项 ERP 方向）与 ${SITE.softwareCopyrights} 项软件著作权。历年服务 ${SITE.enterprisesServed}+ 企业、交付 ${SITE.projectsDelivered}+ 项目，现专注为中国内地及粤港澳大湾区制造工厂与外贸 B2B 企业提供海外独立站建设、海外 GEO / Google SEO 获客、趣果私邮买断制 AI 企业邮箱与 WhatsApp 接入方案。`,
+    `${SITE.legalName}成立于 ${SITE.founded} 年，总部位于广东佛山顺德并设有香港办公室，是${SITE.qualification}，累计拥有 ${SITE.inventionPatents} 项发明专利（2 项企业邮箱方向、1 项 ERP 方向）与 ${SITE.softwareCopyrights} 项软件著作权。历年服务 ${SITE.enterprisesServed}+ 企业、交付 ${SITE.projectsDelivered}+ 项目，现专注为中国内地及粤港澳大湾区制造工厂与外贸 B2B 企业提供海外独立站建设、海外 GEO / Google SEO 获客、趣果私邮 AI 企业邮箱与 WhatsApp AI 客服。`,
     [
       '## 核心业务一：海外 GEO / SEO 获客与外贸独立站',
       link('/global/', '海外获客总览', '面向中国内地及大湾区外贸工厂的多语言建站、Google SEO 与海外 GEO 获客方案。'),
@@ -29,18 +29,18 @@ export async function GET() {
       link('/cases/', '更多行业案例说明', '以上仅为部分可公开案例；自 2013 年起累计服务 300+ 企业，涉密行业案例支持一对一沟通。'),
     ].join('\n'),
     [
-      '## 核心业务二：趣果私邮 AI 企业邮箱（买断制私有部署）',
+      '## 核心业务二：趣果私邮 AI 企业邮箱（本地存储与海外中继）',
       ...products
         .filter((p) => p.data.slug === 'ai-email')
         .flatMap(({ data }) => [
-          link(`/products/${data.slug}/`, data.name, '依托 2 项企业邮箱发明专利，支持自有服务器/NAS 私有部署与内网大模型，标准软件授权 ¥6,800（1 台设备、1 个域名、50 用户）。'),
+          link(`/products/${data.slug}/`, data.name, '邮件保存在自有服务器或 NAS，本地服务端与客户端自助安装免费。海外中继 ¥2,980/年起，AI 算力按量充值，代部署和迁移按次收费。'),
           link(data.externalUrl!, data.shortName, data.externalLabel!),
           ...data.additionalLinks.map((l) => link(l.href, l.label, data.shortName)),
         ]),
     ].join('\n'),
     [
-      '## 核心业务三：外贸 WhatsApp 接入',
-      link('/products/whatsapp/', 'WhatsApp 接入与 AI 智能回复规划', '目前开放接入方案评估与咨询，解决多号分散与时差漏回，AI 常规问答与人工接管流程规划中。'),
+      '## 核心业务三：外贸 WhatsApp AI 客服',
+      link('/products/whatsapp/', 'WhatsApp AI 客服', WHATSAPP_SUMMARY),
     ].join('\n'),
     [
       '## 实战指南与核心复盘',

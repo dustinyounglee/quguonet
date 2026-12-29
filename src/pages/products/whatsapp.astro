@@ -5,59 +5,41 @@ import FAQ from '../../components/FAQ.astro';
 import ConsultSection from '../../components/ConsultSection.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import Icon from '../../components/Icon.astro';
-import { SITE } from '../../lib/site';
+import { SITE, WHATSAPP_FAQ, WHATSAPP_SUMMARY } from '../../lib/site';
 import { serviceSchema } from '../../lib/schema';
 
 const pageUrl = new URL('/products/whatsapp/', SITE.url).href;
 
-const painPoints = [
-  {
-    title: '时差导致下班漏回，买家转头找别人',
-    desc: '欧美、中东、拉美买家常在中国晚间发来 WhatsApp 问目录、要样品、问起订量，隔天早上再回往往已经凉了。',
-  },
-  {
-    title: '客户全在业务员个人手机上，离职即流失',
-    desc: '用个人 WhatsApp 号联系海外买家，聊天记录无法统一沉淀，员工流动、换手机或交接极易丢单。',
-  },
-  {
-    title: '个人号频发产品资料易触发风控封号',
-    desc: '外贸团队频繁加新客、发图册和报价链接，个人号存在封号风险，一旦封号历史客户群和记录全部中断。',
-  },
-  {
-    title: '重复回答基础规格，挤占谈单时间',
-    desc: '大量对话前期都在反复回答型号尺寸、电压认证、打样数量和付款方式，真正高意向谈价精力被稀释。',
-  },
-];
-
 const steps = [
   {
-    stage: '阶段 01 · 现已开放',
-    title: 'WhatsApp 现状评估与接入方案咨询',
-    desc: '梳理团队现有 WhatsApp 号码使用方式、接待人数、目标市场时区与高频咨询问题，评估官方 WhatsApp Business API 等合规接入路径，避免盲目上工具导致封号或流程断层。',
+    stage: '01 · 自动回复',
+    title: 'AI 先接待客户',
+    desc: '客户通过 WhatsApp 询问产品规格、起订量或样品，AI 根据已有资料用客户的语言回复，并追问缺少的型号和数量。',
   },
   {
-    stage: '阶段 02 · 规划中',
-    title: '基于企业资料的多语言 AI 常规预答',
-    desc: '将已确认的产品规格、目录链接、打样条件整理成知识库。未来上线后，海外客户在非工作时段咨询时，可先用客户母语回答基础问题，并追问缺少的型号、数量和目的港。',
+    stage: '02 · 人工接管',
+    title: '遇到新问题，业务员在 App 里回复',
+    desc: '如果资料里没有答案，AI 把对话转给业务员。业务员在 App 里查看前面的聊天记录，核实后直接回复客户。',
   },
   {
-    stage: '阶段 03 · 规划中',
-    title: '高意向商机与交易承诺无缝转人工',
-    desc: '涉及正式报价、阶梯折扣、交期承诺与客诉处理，AI 不越权答应，而是把已收集的型号、数量、国家摘要推送给对应业务员接手洽谈。',
+    stage: '03 · 自动学习',
+    title: '下次跟进，用上这次的答案',
+    desc: 'AI 自动学习业务员的答复。客户再次咨询或其他买家问到类似问题时，AI 会参考学到的内容，结合当前需求继续跟进。',
   },
 ];
 
 const boundaryRows = [
-  ['发送产品目录 / 基础参数 / 认证说明', '规划由 AI 基于企业确认资料自动回复', '业务员随时可查看记录'],
-  ['追问客户采购型号、数量、目的国家', '规划由 AI 多语言礼貌收集', '整理成结构化摘要交接'],
-  ['正式报价、样品运费、折扣与交期承诺', '不自动承诺，自动触发提醒', '必须由业务员核实后人工回复'],
-  ['独立站与邮件联动跟进', '记录来自哪个产品页 / 市场', '可与趣果私邮形成邮件 + 即时通讯双通道'],
+  ['产品规格、样品和目录', '根据已有资料回复，追问型号和数量', '在 App 里查看对话，按需补充'],
+  ['资料里没有的新问题', '转交人工，学习业务员的答复', '核实信息后在原对话里回复'],
+  ['下次遇到类似问题', '参考之前的人工答复，结合当前需求跟进', '遇到新条件时补充说明'],
+  ['报价、折扣和交期', '收集采购条件，交给业务员确认', '核对本次订单的价格、库存和排期'],
 ];
 
 const faqs = [
+  WHATSAPP_FAQ,
   {
-    q: '现在就可以直接开通 WhatsApp AI 自动回复吗？',
-    a: '需要如实说明：目前开放的是 WhatsApp 接入评估与前期方案咨询，AI 自动回复功能仍在规划与打磨中，尚未开放自助自动发送。提前沟通的团队可以优先整理常见问题与接入准备，进入首批内测。',
+    q: 'AI 会把上次的报价直接发给下一个客户吗？',
+    a: 'AI 会学习业务员如何回答问题。具体报价、折扣与交期仍由业务员根据这次的采购数量、目的地和排期确认。',
   },
   {
     q: '咨询 WhatsApp 接入前，我们需要准备哪些信息？',
@@ -74,80 +56,62 @@ const faqs = [
 ];
 ---
 <BaseLayout
-  title="外贸 WhatsApp 接入方案与 AI 智能回复规划"
-  description="面向中国内地及大湾区外贸团队的 WhatsApp 接入方案咨询：解决时差漏回、多号分散与客户沉淀痛点，规划官方合规接入、多语言 AI 常规问答与业务员人工接管流程。"
+  title="WhatsApp AI 客服｜App 人工接管与自动学习"
+  description={WHATSAPP_SUMMARY}
   keywords="外贸 WhatsApp 接入, WhatsApp Business API 接入, 外贸 WhatsApp 自动回复, WhatsApp AI 客服, 外贸即时沟通方案"
 >
   <section class="hero-surface border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
-      <Breadcrumbs items={[{ name: '产品与服务', url: '/products/' }, { name: 'WhatsApp 接入', url: '/products/whatsapp/' }]} />
+      <Breadcrumbs items={[{ name: '产品与服务', url: '/products/' }, { name: 'WhatsApp AI 客服', url: '/products/whatsapp/' }]} />
 
       <div class="grid lg:grid-cols-12 gap-12 items-center mt-10">
         <div class="lg:col-span-6">
           <span class="section-eyebrow">
-            <Icon name="message" size={14} /> 外贸客户即时沟通 · 接入咨询
+            <Icon name="message" size={14} /> 外贸客户服务 · WhatsApp
           </span>
           <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]">
-            外贸 WhatsApp 接入与<br />
-            <span class="text-brand-gradient">AI 智能回复规划</span>
+            WhatsApp AI 客服<br />
+            <span class="text-brand-gradient">从人工回复中学习</span>
           </h1>
           <p class="mt-5 text-base sm:text-lg leading-8 text-slate-600">
-            海外买家在下班后通过 WhatsApp 问样品、要目录、问 MOQ，第二天业务员还要从头问一遍型号和数量。我们帮中国外贸团队梳理 WhatsApp 合规接入方案，规划“常规问题自动收集、报价交期人工接管”的协同流程。
+            {WHATSAPP_SUMMARY}
           </p>
-          <div class="mt-4 inline-flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs font-medium text-amber-800">
-            <Icon name="clock" size={15} class="shrink-0" />
-            <span>状态说明：目前开放 WhatsApp 接入评估与方案咨询，AI 自动回复能力处于规划阶段。</span>
-          </div>
           <div class="mt-7 flex flex-wrap gap-3.5 items-center">
             <a class="btn-primary px-6 py-3.5 text-sm sm:text-base" href="#consult">
-              预约接入方案评估
+              联系团队接入
               <Icon name="arrow-right" size={16} />
             </a>
-            <a href="/products/ai-email/" class="btn-secondary px-5 py-3.5 text-sm sm:text-base">
-              先看趣果私邮 AI 企业邮箱
+            <a href="#workflow" class="btn-secondary px-5 py-3.5 text-sm sm:text-base">
+              查看接待流程
             </a>
           </div>
         </div>
 
         <aside class="lg:col-span-6 rounded-3xl bg-slate-900 p-6 sm:p-9 text-white shadow-xl">
           <div class="flex items-center justify-between gap-3">
-            <p class="text-sm font-medium text-brand-300">规划中的多语言对话示例 · 样品询价</p>
-            <span class="text-[11px] font-semibold bg-white/10 text-slate-200 px-2.5 py-1 rounded-full">AI 收集 → 业务员报价</span>
+            <p class="text-sm font-medium text-brand-300">对话示例 · 样品配件</p>
+            <span class="text-[11px] font-semibold bg-white/10 text-slate-200 px-2.5 py-1 rounded-full">WhatsApp</span>
           </div>
           <p class="mt-6 rounded-2xl rounded-tl-sm bg-white text-slate-900 p-4 mr-6 text-sm leading-6" lang="en">
-            Hi, can I get two samples of your 4.5 L glass air fryer? How much is shipping to Dubai?
+            Can I order two AF7030 samples with UK plugs?
           </p>
           <p class="mt-4 ml-6 rounded-2xl rounded-tr-sm bg-brand-100 text-slate-900 p-4 text-sm leading-6" lang="en">
-            Sure! Our 4.5 L model supports 1–5 pcs sample orders. Could you confirm your voltage preference (220V/UK plug) and target model (e.g. AF7030)? Our sales team will confirm the sample price and Dubai freight shortly.
+            Yes, you can order two samples. Let me check the plug options with our team.
           </p>
           <div class="mt-6 pt-5 border-t border-white/20 text-sm leading-6">
-            <strong class="text-brand-300">自动整理给业务员的跟进摘要</strong>
-            <p class="mt-1.5 text-slate-300">客户需求：4.5 L 玻璃空炸样品 2 台，目的地迪拜。待确认型号与插头电压后，由业务员给出样品价与运费。</p>
+            <strong class="text-brand-300">业务员在 App 里接手</strong>
+            <p class="mt-1.5 text-slate-300" lang="en">We can fit UK plugs on the AF7030. Which voltage do you need?</p>
+            <strong class="mt-4 block text-brand-300">AI 学习后，下次如何跟进？</strong>
+            <p class="mt-1.5 text-slate-300">再有买家问 AF7030 能否配英规插头，AI 就能参考这次答复，告诉对方可以选配，并继续确认电压。</p>
           </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- ── 痛点 ── -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-3">外贸团队用 WhatsApp 接海外客户的 4 个现实难题</h2>
-    <p class="text-slate-600 mb-10 max-w-2xl">工具不是目的，先看清卡在哪个环节，再决定怎么接入。</p>
-    <div class="grid sm:grid-cols-2 gap-6">
-      {painPoints.map((p, i) => (
-        <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[var(--shadow-card)]">
-          <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">痛点 0{i + 1}</span>
-          <h3 class="mt-3.5 text-lg font-bold text-slate-900">{p.title}</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-7">{p.desc}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- ── 三阶段路线 ── -->
-  <section class="bg-slate-50/80 border-y border-slate-100 py-16 sm:py-20">
+  <section id="workflow" class="scroll-mt-24 bg-slate-50/80 border-y border-slate-100 py-16 sm:py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-10">从接入评估到 AI 智能协同的三阶段路径</h2>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-10">从第一条消息到下一次跟进</h2>
       <div class="grid md:grid-cols-3 gap-6">
         {steps.map((s) => (
           <article class="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[var(--shadow-card)]">
@@ -163,8 +127,8 @@ const faqs = [
   <!-- ── AI 与人工分工边界 ── -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">严谨的商业边界：哪些交给 AI，哪些留给业务员？</h2>
-      <p class="mt-2.5 text-slate-600">外贸 B2B 订单金额高、定制条件多，我们坚持让 AI 做“永不疲倦的夜间接待与信息整理员”，不替业务员乱承诺价格。</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">哪些问题由 AI 回复，什么时候转人工？</h2>
+      <p class="mt-2.5 text-slate-600">产品规格可以复用，价格和交期要根据每笔订单重新确认。</p>
     </div>
 
     <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
@@ -172,7 +136,7 @@ const faqs = [
         <thead>
           <tr class="bg-brand-50 text-slate-900 border-b border-slate-200">
             <th class="p-4 font-bold">对话场景</th>
-            <th class="p-4 font-bold text-brand-800">AI 辅助边界（规划）</th>
+            <th class="p-4 font-bold text-brand-800">AI 辅助范围</th>
             <th class="p-4 font-semibold text-slate-700">外贸业务员职责</th>
           </tr>
         </thead>
@@ -189,28 +153,28 @@ const faqs = [
     </div>
 
     <div class="flex flex-wrap gap-6 mt-8 text-sm">
-      <a href="/products/ai-email/" class="action-link">用趣果私邮处理外贸邮件询盘 →</a>
+      <a href="#workflow" class="action-link">用趣果私邮处理外贸邮件询盘 →</a>
       <a href="/global/" class="action-link">用海外 GEO / SEO 获取更多海外买家 →</a>
       <a href="/guides/foreign-trade-inquiry-system-guide/" class="action-link">阅读《外贸企业邮箱与询盘跟进选型指南》→</a>
     </div>
   </section>
 
-  <FAQ faqs={faqs} title="WhatsApp 接入常见问题" />
+  <FAQ faqs={faqs} title="WhatsApp AI 客服常见问题" />
 
   <ConsultSection
     id="consult"
     defaultTopic="WhatsApp 接入咨询"
-    title="告诉我们你的团队接待方式，预约 WhatsApp 接入评估"
-    subtitle="说明主营产品、外贸部人数和日常客户咨询类型，我们会结合业务场景评估接入路径并登记首批内测意向。"
+    title="接入 WhatsApp，让团队一起跟进询盘"
+    subtitle="告诉我们现有号码、接待人数和常见问题，一起确定会话分配、AI 回复范围和人工接管条件。"
     sourceLabel="WhatsApp 接入页"
   />
 
   <JsonLd
     schema={serviceSchema({
-      name: '外贸 WhatsApp 接入方案与 AI 智能回复咨询',
-      description: '为中国内地及大湾区外贸企业提供 WhatsApp 合规接入评估、多语言 AI 常规问答规划与业务员人工接管流程设计。',
+      name: '外贸 WhatsApp 接入与 AI 自动回复',
+      description: WHATSAPP_SUMMARY,
       url: pageUrl,
-      serviceType: '外贸 WhatsApp 接入咨询',
+      serviceType: '外贸 WhatsApp 接入与客户接待',
     })}
   />
 </BaseLayout>

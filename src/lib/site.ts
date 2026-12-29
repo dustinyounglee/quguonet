@@ -3,6 +3,14 @@
  * 单一数据源，组件与 schema 统一从此读取，避免文案漂移。
  */
 
+export const WHATSAPP_SUMMARY =
+  '客户发来 WhatsApp 消息，AI 自动回复常见问题。遇到答不上来的问题，业务员在 App 里接手。AI 会自动学习这次人工回复，下次遇到类似问题时参考它继续跟进。';
+
+export const WHATSAPP_FAQ = {
+  q: 'WhatsApp 客户问到 AI 答不上来的问题怎么办？',
+  a: '对话会转给业务员。业务员在 App 里查看上下文，直接回复客户。AI 会自动学习这次答复，下次遇到类似问题时就能参考它继续跟进。',
+};
+
 export const SITE = {
   name: '趣果科技',
   nameEn: 'Quguonet',
@@ -17,7 +25,7 @@ export const SITE = {
   inventionPatents: 3,
   softwareCopyrights: 33,
   description:
-    '佛山市趣果网络科技有限公司扎根佛山顺德，服务大湾区及中国内地外贸工厂与 B2B 企业，提供外贸独立站建设、海外 GEO / Google SEO 获客优化、趣果私邮买断制 AI 企业邮箱、WhatsApp 接入及软硬件定制开发。',
+    '佛山市趣果网络科技有限公司扎根佛山顺德，服务大湾区及中国内地外贸工厂与 B2B 企业，提供外贸独立站建设、海外 GEO / Google SEO 获客优化、趣果私邮 AI 企业邮箱、WhatsApp 接入及软硬件定制开发。',
   slogan: '外贸独立站、海外 GEO / SEO、AI 企业邮箱与 WhatsApp 接入',
   // 联系方式（dustin@ 为对外咨询邮箱）
   email: 'dustin@quguonet.com',
@@ -187,14 +195,14 @@ export const BUSINESS = [
   {
     label: '企业邮箱', title: '趣果私邮 AI 企业邮箱', icon: 'mail', href: '/products/ai-email/',
     benefit: '用 AI 整理邮件中的采购要求',
-    desc: '依托 2 项企业邮箱发明专利，自动识别询盘、提炼型号数量交期并生成多语言回复草稿，支持自有服务器与 NAS 私有部署（¥6,800 / 50 用户）。',
-    link: '查看功能与买断授权',
+    desc: '依托 2 项企业邮箱发明专利，自动识别询盘、提炼型号数量交期并生成多语言回复草稿，邮件存放在自有服务器或 NAS，自助部署免费，海外中继按年订阅。',
+    link: '查看功能与中继价格',
   },
   {
-    label: 'WhatsApp 接入', title: 'WhatsApp 接入方案', icon: 'message', href: '/products/whatsapp/',
-    benefit: '规划 WhatsApp 客户接待',
-    desc: '针对外贸团队多号分散、下班漏复与客户沉淀痛点，提供 WhatsApp 接入评估与协同规划，逐步对接 AI 常规问答与业务员接管流程。',
-    link: '查看接入与智能回复规划',
+    label: 'WhatsApp AI 客服', title: 'WhatsApp AI 客服', icon: 'message', href: '/products/whatsapp/',
+    benefit: '让 AI 学会回答客户的新问题',
+    desc: WHATSAPP_SUMMARY,
+    link: '查看 AI 如何跟进客户',
   },
 ];
 
@@ -243,7 +251,7 @@ export const FOOTER_LINKS: Record<string, NavChild[]> = {
   ],
   '外贸软件与接入': [
     { label: '趣果私邮 AI 企业邮箱', href: '/products/ai-email/' },
-    { label: 'WhatsApp 接入方案', href: '/products/whatsapp/' },
+    { label: 'WhatsApp AI 客服', href: '/products/whatsapp/' },
     { label: '全部产品目录', href: '/products/' },
     { label: '趣果私邮官网', href: 'https://quguo.email' },
     { label: '趣果云物联网', href: IOT.url },

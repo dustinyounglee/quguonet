@@ -51,7 +51,7 @@ const primaryLinks = [
             </span>
             {product.offers && product.offers[0] && (
               <span class="text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 px-3 py-1 rounded-full">
-                私有部署 ¥{product.offers[0].price.toLocaleString('zh-CN')}
+                自助部署 ¥{product.offers[0].price.toLocaleString('zh-CN')}
               </span>
             )}
           </div>
@@ -88,7 +88,7 @@ const primaryLinks = [
             ))}
             {product.externalUrl && (
               <a href="#pricing" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-700 px-3 py-2 transition-colors">
-                使用与授权说明
+                {product.slug === 'ai-email' ? '查看费用说明' : '使用与授权说明'}
                 <Icon name="arrow-right" size={14} />
               </a>
             )}
@@ -308,7 +308,7 @@ const primaryLinks = [
     </section>
   )}
 
-  <!-- ── 使用与授权计费 ── -->
+  <!-- ── 使用与计费 ── -->
   {product.pricingNote && (
     <section id="pricing" class="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div class="relative overflow-hidden rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50/80 via-white to-white p-8 sm:p-10 shadow-[var(--shadow-card)]">
@@ -316,9 +316,9 @@ const primaryLinks = [
         <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="flex-1">
             <span class="section-eyebrow">
-              <Icon name="chart" size={14} /> 使用与授权
+              <Icon name="chart" size={14} /> {product.slug === 'ai-email' ? '使用与计费' : '使用与授权'}
             </span>
-            <h2 class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">透明清晰的计费与授权方式</h2>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">{product.slug === 'ai-email' ? '自助部署免费，海外中继按年订阅' : '透明清晰的计费与授权方式'}</h2>
             {product.offers && product.offers.length > 0 && (
               <div class="mt-4 flex flex-wrap gap-3">
                 {product.offers.map((offer) => (
@@ -369,7 +369,7 @@ const primaryLinks = [
       <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
         <h2 class="text-lg font-bold text-slate-900">延伸阅读：外贸企业邮箱选型与部署实操</h2>
         <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
-          <a href="/blog/buyout-vs-subscription-enterprise-email/" class="action-link">50 人公司买断制 vs 订阅制三年成本对比 →</a>
+          <a href="/blog/buyout-vs-subscription-enterprise-email/" class="action-link">50 人团队云邮箱与海外中继三年费用对比 →</a>
           <a href="/blog/quguo-email-private-deploy/" class="action-link">自有服务器 / NAS 私有部署实操说明 →</a>
           <a href="/blog/quguo-email-inquiry-workflow/" class="action-link">外贸英文询盘自动整理示例 →</a>
           <a href="/guides/foreign-trade-inquiry-system-guide/" class="action-link">外贸邮箱与询盘跟进选型指南 →</a>
@@ -383,8 +383,8 @@ const primaryLinks = [
     <ConsultSection
       id="consult"
       defaultTopic="趣果私邮 AI 企业邮箱"
-      title="评估 50 人买断制私有部署或申请演示"
-      subtitle="告诉我们当前团队人数、是否已有自有服务器或 NAS，以及主要往来邮件语种，扫码加 Dustin 微信快速沟通。"
+      title="评估邮箱迁移与海外中继方案"
+      subtitle="告诉我们账号数、年发信量、域名数量和现有服务器或 NAS 情况，扫码加 Dustin 微信快速沟通。"
       sourceLabel="趣果私邮产品页"
     />
   ) : (

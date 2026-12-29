@@ -7,7 +7,7 @@ import ClientWall from '../components/ClientWall.astro';
 import FAQ from '../components/FAQ.astro';
 import ConsultSection from '../components/ConsultSection.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, STATS } from '../lib/site';
+import { SITE, STATS, WHATSAPP_FAQ } from '../lib/site';
 
 const allGuides = await getCollection('guides', (g) => !g.data.draft);
 const exportGuides = allGuides
@@ -39,19 +39,16 @@ const homeFaqs = [
     a: '传统 Google SEO 解决的是“采购商在谷歌搜关键词时能否排到首页”；海外 GEO 解决的是“采购商直接问 ChatGPT、Google AI Overview、Perplexity 推荐供应商时，AI 会不会优先列出你并附官网链接”。两者都依赖清晰的产品信息和可验证的资料，可以共用一套内容，分别跟踪搜索表现和 AI 引用。',
   },
   {
-    q: '趣果私邮 AI 企业邮箱可以单独购买吗？怎么收费？',
-    a: '可以单独部署，无需绑定建站服务。趣果私邮私有部署标准软件授权为一次性 6,800 元，覆盖 1 台设备（企业服务器或 NAS）、1 个域名与 50 个用户，适合不想按人头每年高额续费、重视外贸客户数据主权的团队。',
+    q: '趣果私邮 AI 企业邮箱可以单独部署吗？怎么收费？',
+    a: '可以单独部署，无需绑定建站服务。本地服务端和电脑、手机客户端自助安装免费。海外中继按年订阅，¥2,980/年起。AI 算力按量充值，代部署和迁移按需另计。',
   },
-  {
-    q: 'WhatsApp 接入后，现在就能开启 AI 自动回复吗？',
-    a: '目前开放 WhatsApp 接入评估与方案咨询，AI 自动回复能力仍在规划与打磨阶段。我们坚持先梳理现有号码、接待分工和常见问题，未来上线后也将保持“常规产品问答由 AI 辅助、价格和交期由业务员确认”的严谨边界。',
-  },
+  WHATSAPP_FAQ,
 ];
 ---
 <BaseLayout
   title="外贸独立站建设、海外 GEO 优化与 AI 企业邮箱"
   description={SITE.description}
-  keywords="外贸独立站建设, 海外 GEO 优化, 外贸 Google SEO, 大湾区外贸建站, 佛山外贸独立站, 买断制 AI 企业邮箱, 趣果私邮, WhatsApp 外贸接入"
+  keywords="外贸独立站建设, 海外 GEO 优化, 外贸 Google SEO, 大湾区外贸建站, 佛山外贸独立站, 私有部署 AI 企业邮箱, 趣果私邮, WhatsApp 外贸接入"
 >
   <!-- ── 1. Hero 首屏 ── -->
   <section class="relative overflow-hidden hero-surface border-b border-slate-100">
@@ -73,7 +70,7 @@ const homeFaqs = [
           </h1>
 
           <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-            我们为大湾区工厂和外贸团队建设多语言独立站，用海外 GEO 和 SEO 提升产品在 Google 与 ChatGPT 上的曝光，再通过 <strong class="text-slate-900">AI 企业邮箱</strong>和 <strong class="text-slate-900">WhatsApp 接入</strong>跟进买家询盘。
+            我们为大湾区工厂和外贸团队建设多语言独立站，用海外 GEO 和 SEO 提升产品在 Google 与 ChatGPT 上的曝光，再通过 <strong class="text-slate-900">AI 企业邮箱</strong>和 <strong class="text-slate-900">WhatsApp AI 客服</strong>跟进买家询盘。
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3.5">
@@ -163,7 +160,7 @@ const homeFaqs = [
       <p class="mt-5 leading-7 text-slate-600">买家要 500 件产品，询问最早发货日，却没写型号。用趣果私邮先核对采购数量，再起草一封询问型号的英文邮件，交期留给业务员确认。</p>
       <div class="mt-6 flex flex-wrap gap-5">
         <a href="/cases/foreign-trade-email-inquiry/" class="action-link">查看处理步骤 →</a>
-        <a href="/products/ai-email/" class="action-link">买断授权 ¥6,800 / 50 用户 →</a>
+        <a href="/products/ai-email/" class="action-link">查看免费部署与海外中继方案 →</a>
       </div>
     </div>
     <a href="/products/ai-email/"><img class="rounded-2xl shadow-xl border border-slate-100" src="/images/sites/email.webp" width="1908" height="838" loading="lazy" alt="趣果私邮官网展示的本地存储和海外收发方案" /></a>
@@ -243,7 +240,7 @@ const homeFaqs = [
   <ConsultSection
     id="consult"
     title="把你的主营产品发给我们，先看海外搜索与询盘机会"
-    subtitle="无论你想新建外贸独立站、评估海外 GEO/SEO、部署 50 人买断制企业邮箱，还是咨询 WhatsApp 接入，扫码加 Dustin 微信最快对接。"
+    subtitle="无论你想新建外贸独立站、评估海外 GEO/SEO、部署企业邮箱，还是咨询 WhatsApp 接入，扫码加 Dustin 微信最快对接。"
     sourceLabel="官网首页"
   />
 </BaseLayout>
