@@ -1,3 +1,4 @@
+import { blogTopics } from '../lib/blogTopics';
 import { getCollection } from 'astro:content';
 import { SITE, IOT, WHATSAPP_SUMMARY } from '../lib/site';
 
@@ -16,7 +17,7 @@ export async function GET() {
 
   const sections = [
     `# ${SITE.name} (${SITE.nameEn})\n\n> ${SITE.description}`,
-    `${SITE.legalName}成立于 ${SITE.founded} 年，总部位于广东佛山顺德并设有香港办公室，是${SITE.qualification}，累计拥有 ${SITE.inventionPatents} 项发明专利（2 项企业邮箱方向、1 项 ERP 方向）与 ${SITE.softwareCopyrights} 项软件著作权。历年服务 ${SITE.enterprisesServed}+ 企业、交付 ${SITE.projectsDelivered}+ 项目，现专注为中国内地及粤港澳大湾区制造工厂与外贸 B2B 企业提供海外独立站建设、海外 GEO / Google SEO 获客、趣果私邮 AI 企业邮箱与 WhatsApp AI 客服。`,
+    `${SITE.legalName}成立于 ${SITE.founded} 年，总部位于广东佛山顺德并设有香港办公室，是${SITE.qualification}，累计拥有 ${SITE.inventionPatents} 项发明专利（2 项企业邮箱方向、1 项 ERP 方向）与 ${SITE.softwareCopyrights} 项软件著作权。历年服务 ${SITE.enterprisesServed}+ 企业、交付 ${SITE.projectsDelivered}+ 项目，现专注为中国内地及粤港澳大湾区制造工厂与外贸 B2B 企业提供海外独立站建设、海外 GEO / Google SEO 获客、趣果私邮 AI 企业邮箱与 WhatsApp AI 客服，也承接企业 AI 智能体、ERP 接口与软硬件定制开发，提供 Relayme 视觉 AI 工作流。`,
     [
       '## 核心业务一：海外 GEO / SEO 获客与外贸独立站',
       link('/global/', '海外获客总览', '面向中国内地及大湾区外贸工厂的多语言建站、Google SEO 与海外 GEO 获客方案。'),
@@ -45,10 +46,14 @@ export async function GET() {
     [
       '## 实战指南与核心复盘',
       ...guides.map(({ id, data }) => link(`/guides/${id}/`, data.title, data.description)),
-      ...posts.slice(0, 5).map(({ id, data }) => link(`/blog/${id}/`, data.title, data.description)),
+      ...posts.filter(p => !p.data.topic).map(({ id, data }) => link(`/blog/${id}/`, data.title, data.description)),
     ].join('\n'),
+    ...Object.entries(blogTopics).map(([key, name]) => [
+      `## ${name}`,
+      ...posts.filter(p => p.data.topic === key).map(({ id, data }) => link(`/blog/${id}/`, data.title, data.description)),
+    ].join('\n')),
     [
-      '## 旗下品牌与其他产品（保留与归档）',
+      '## 旗下品牌与其他产品',
       link(IOT.url, IOT.name, IOT.summary),
       ...products
         .filter((p) => p.data.slug !== 'ai-email')
@@ -59,7 +64,7 @@ export async function GET() {
       '## 公司资质与联系',
       link('/about/', '关于趣果科技', '公司沿革、国家高新资质、3 项发明专利与 33 项软著。'),
       link('/faq/', '产品常见问题', '建站报价、GEO 效果评估、私有部署与授权问答。'),
-      link('/custom/', '软硬件定制开发', '企业软件、设备联网、电路板与管理平台。'),
+      link('/custom/', '软硬件定制开发', '佛山顺德团队提供企业 AI 应用、ERP 接入、设备联网、电路板与管理平台开发。'),
       link('/pricing/', '服务与报价', '合作方式、交付范围、费用和验收。'),
       link('/contact/', '联系与商务咨询', `电话 ${SITE.phone} / 邮箱 ${SITE.email} / 微信联系 Dustin`),
     ].join('\n'),

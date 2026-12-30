@@ -19,6 +19,8 @@ jobs:
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Build the static site
+        env:
+          PUBLIC_BAIDU_VERIFICATION: ${{ vars.PUBLIC_BAIDU_VERIFICATION }}
         run: |
           set -eu
           npm exec --yes --package=node@22 --package=npm@10 -- sh -ec 'node --version; npm ci; npm run build'

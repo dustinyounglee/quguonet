@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { blogTopics, articleContacts } from './lib/blogTopics';
 import { glob } from 'astro/loaders';
 
 /**
@@ -6,6 +7,11 @@ import { glob } from 'astro/loaders';
  * - services：服务作为「数据」，单源驱动首页栏目、导航、服务详情页与 Service/FAQPage schema
  * - cases / guides / blog：Markdown 长内容，render() 渲染正文
  */
+
+function keysOf<T extends object>(values: T) {
+  type Key = Extract<keyof T, string>;
+  return Object.keys(values) as [Key, ...Key[]];
+}
 
 const faqItem = z.object({ q: z.string(), a: z.string() });
 
@@ -83,6 +89,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     author: z.string().default('趣果科技'),
+    topic: z.enum(keysOf(blogTopics)).optional(),
+    consult: z.enum(keysOf(articleContacts)).optional(),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
     keywords: z.string().optional(),

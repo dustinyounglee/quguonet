@@ -1,5 +1,5 @@
 // 仅发送页面路径、来源分类与操作类型，不包含表单字段、完整来源网址或用户标识。
-const channels = ['baidu','google','bing','douyin','zhihu','wechat','weixin','xiaohongshu'];
+const channels = ['baidu','google','bing','douyin','doubao','deepseek','toutiao','yuanbao','zhihu','wechat','weixin','xiaohongshu'];
 function channel() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
   const host = document.referrer ? new URL(document.referrer).hostname : '';

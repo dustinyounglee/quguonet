@@ -5,7 +5,7 @@ import ConsultSection from '../components/ConsultSection.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { serviceSchema } from '../lib/schema';
 import { SITE,IOT } from '../lib/site';
-const description = '佛山顺德软硬件定制开发，为大湾区制造企业提供企业管理软件、联网电路板、IoT 设备管理和小程序对接方案。';
+const description = '佛山顺德软硬件定制开发，为大湾区制造企业提供企业 AI 智能体与 ERP 接入、企业管理软件、联网电路板、IoT 设备管理和小程序对接方案。';
 const areas = [
   ['企业管理软件','已有 ERP 和业务系统之间需要重复录入？先梳理订单、库存、权限与数据接口，确定要保留的旧流程。','业务流程图、权限清单、接口文档'],
   ['联网硬件与电路板','从现有设备、接口协议和供电环境出发，评估联网板、数据采集、远程控制与样机联调。','硬件接口定义、样机与测试记录'],
@@ -13,7 +13,7 @@ const areas = [
   ['小程序与支付','从扫码使用、下单到售后，连接移动端、设备和后台订单，明确支付失败与退款流程。','小程序、订单对账与联调记录'],
 ];
 ---
-<BaseLayout title="佛山软硬件定制开发｜企业软件、联网电路板与物联网平台" description={description}>
+<BaseLayout title="佛山软硬件定制开发｜企业 AI、ERP 接入与物联网平台" description={description}>
   <section class="hero-surface border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-5 pt-8 pb-16">
       <Breadcrumbs items={[{name:'软硬件定制开发',url:'/custom/'}]} />
@@ -53,6 +53,15 @@ const areas = [
     <h2 class="mt-12 text-2xl font-bold">已有设备或旧系统，能否只改一部分？</h2>
     <p class="mt-4 leading-8 text-slate-600">可以先评估已有协议和接口。建议选一台设备或一条订单流程做验证，确认数据能双向传递、断网和重复请求能正确处理，再决定是否扩大范围。具体交付内容以项目约定为准。</p>
     <div class="flex flex-wrap gap-6 mt-6"><a class="action-link" href="/services/">历年定制项目与技术档案 →</a><a class="action-link" href="/about/#credentials">专利与软件著作权 →</a></div>
+  </section>
+  <section class="max-w-6xl mx-auto px-5 pb-12">
+    <h2 class="text-2xl font-bold mb-5">企业 AI 接入与项目预算</h2>
+    <p class="mt-4 mb-6 text-slate-600 leading-8">销售查库存、客服查手册、车间整理交班记录，可以先用脱敏样本验证。我们会核对现有 ERP 接口和员工权限，区分 AI 可以整理的信息与需要人工审批的操作，再按模块评估开发费用。</p>
+    <div class="flex flex-wrap gap-5">
+      <a class="action-link" href="/blog/doubao-erp-budget/">豆包接入 ERP 怎么算费用？ →</a>
+      <a class="action-link" href="/blog/foshan-factory-agent/">佛山工厂交接班试点 →</a>
+      <a class="action-link" href="/blog/ai-vendor-review/">开发团队验收题 →</a>
+    </div>
   </section>
   <ConsultSection defaultTopic="软硬件定制开发" sourceLabel="软硬件定制开发" eyebrow="项目评估" title="先说说设备或系统要解决的问题" subtitle="可提供设备类型、已有接口、预计数量和上线时间。请勿填写密码或未公开的技术资料。" />
   <JsonLd schema={serviceSchema({name:'软硬件定制开发',description,url:new URL('/custom/',SITE.url).href,serviceType:'企业软件与物联网硬件定制开发'})} />

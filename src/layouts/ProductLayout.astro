@@ -369,6 +369,7 @@ const primaryLinks = [
       <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
         <h2 class="text-lg font-bold text-slate-900">延伸阅读：外贸企业邮箱选型与部署实操</h2>
         <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
+          <a href="/blog/guangdong-export-mail-migration/" class="action-link">广东外贸团队邮箱迁移与回退清单 →</a>
           <a href="/blog/buyout-vs-subscription-enterprise-email/" class="action-link">50 人团队云邮箱与海外中继三年费用对比 →</a>
           <a href="/blog/quguo-email-private-deploy/" class="action-link">自有服务器 / NAS 私有部署实操说明 →</a>
           <a href="/blog/quguo-email-inquiry-workflow/" class="action-link">外贸英文询盘自动整理示例 →</a>
@@ -378,7 +379,10 @@ const primaryLinks = [
     </section>
   )}
 
-  <!-- ── CTA / 咨询 ── -->
+  {product.slug === 'relayme' && <div class="max-w-6xl mx-auto px-5 flex flex-wrap gap-5 py-8">
+    <a class="action-link" href="/blog/douyin-product-video/">抖音商品短片分镜示例 →</a>
+    <a class="action-link" href="/blog/foshan-furniture-visuals/">家具场景图审图清单 →</a>
+  </div>}
   {product.slug === 'ai-email' ? (
     <ConsultSection
       id="consult"

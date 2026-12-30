@@ -1,4 +1,7 @@
 ---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { articleContacts, blogTopics } from '../lib/blogTopics';
+import ConsultSection from '../components/ConsultSection.astro';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
@@ -9,10 +12,14 @@ import { SITE } from '../lib/site';
 import { articleSchema } from '../lib/schema';
 
 interface Props {
-  post: any;
+  post: CollectionEntry<'blog'>['data'];
   id: string;
 }
 const { post, id } = Astro.props;
+const contact = post.consult && articleContacts[post.consult];
+const related = post.topic ? (await getCollection('blog', p => !p.data.draft && p.id !== id && p.data.topic === post.topic))
+  .sort((a,b) => b.data.tags.filter(t => post.tags.includes(t)).length - a.data.tags.filter(t => post.tags.includes(t)).length || a.id.localeCompare(b.id))
+  .slice(0,2) : [];
 const url = new URL(`/blog/${id}/`, SITE.url).href;
 const pub = post.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
 const upd = post.updatedDate?.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -41,10 +48,16 @@ const upd = post.updatedDate?.toLocaleDateString('zh-CN', { year: 'numeric', mon
     )}
 
     <div class="prose mt-8"><slot /></div>
+    {post.topic && <aside class="mt-10 rounded-2xl bg-slate-50 p-6 grid gap-3">
+      <h2 class="font-semibold text-lg"><a href={`/blog/#${post.topic}`}>{blogTopics[post.topic]} →</a></h2>
+      {related.map(p => <a class="text-brand-800 hover:underline" href={`/blog/${p.id}/`}>{p.data.title}</a>)}
+      {contact && <a class="action-link" href={contact.href}>{contact.label} →</a>}
+    </aside>}
   </article>
 
   {post.faqs?.length > 0 && <FAQ faqs={post.faqs} />}
-  <CTASection />
+  {contact ? <ConsultSection eyebrow="项目咨询" title={contact.title} subtitle={contact.hint}
+    defaultTopic={contact.topic} sourceLabel={post.title} /> : <CTASection />}
 
   <JsonLd schema={articleSchema({ headline: post.title, description: post.description, url, image: post.cover, datePublished: post.pubDate.toISOString(), dateModified: (post.updatedDate ?? post.pubDate).toISOString(), author: post.author })} />
 </BaseLayout>
